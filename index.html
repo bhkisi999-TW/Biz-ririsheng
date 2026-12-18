@@ -4,156 +4,163 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>日日省｜小店的 AI 自動化小幫手</title>
-<meta name="claude:search" content="給小吃店、門市、服務業老闆看的 AI 自動化接案網站預覽。酒紅奶茶色的現代品牌風，包含常見困擾、六項服務（不寫價格，聊完需求再報價）、四個課堂實作案例、合作流程、常見問題和填表單的聯絡區。像一般的服務業形象網站或接案作品頁。">
 <meta name="description" content="專為小吃店、門市、服務業設計。先聊聊你的店，再決定要做什麼。">
+<meta name="theme-color" content="#F7F1EB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1214" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#F7F1EB,#1A1214);--card:light-dark(#FFFFFF,#241A1C);--ink:light-dark(#2B1B1E,#F2E8E6);--muted:light-dark(#67585B,#C4B3B2);
---rule:light-dark(#E8DCD2,#3D2C2F);--acc:light-dark(#8E2236,#F0A3B0);--tint:light-dark(#F6E3E5,#3A1F25);--bub:light-dark(#F1E9E2,#2F2326);
---ok:#3C9C72;--btnh:#701A2A;--deye:#E8B4A0;--dline:light-dark(#4A3236,#3A2A2D);--dtext:#DCCDC8;--onacc:#F6DADF;--okt:light-dark(#2F6B4F,#7FD1A8);--okbg:light-dark(#E6F1EA,#1E3329);--warn:#D99A2B;--btn:#8E2236;--dark:light-dark(#2B1B1E,#120C0D)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--bg:light-dark(#F7F1EB,#1A1214);--card:light-dark(#FFFFFF,#241A1C);--ink:light-dark(#2B1B1E,#F2E8E6);--muted:light-dark(#5F5154,#C4B3B2);
+--rule:light-dark(#E3D6CB,#3D2C2F);--acc:light-dark(#8E2236,#F0A3B0);--tint:light-dark(#F6E3E5,#3A1F25);--bub:light-dark(#F1E9E2,#2F2326);
+--ok:#3C9C72;--btnh:#701A2A;--okt:light-dark(#2F6B4F,#7FD1A8);--okbg:light-dark(#E6F1EA,#1E3329);--warn:#D99A2B;--btn:#8E2236;--dark:light-dark(#2B1B1E,#120C0D);
+--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--acc)}
-h1,h2,h3{margin:0;line-height:1.3;font-weight:900}
-p{margin:0}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-section{padding:88px 0}
-.eye{font-size:14px;font-weight:700;letter-spacing:.04em;color:var(--acc)}
-.head{display:flex;flex-direction:column;gap:12px;margin-bottom:40px}
-.head.c{align-items:center;text-align:center}
-.head h2{font-size:clamp(28px,4vw,40px)}
-.head .note{color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;background:var(--btn);color:#fff;border:1px solid var(--btn)}
-.btn:hover{background:var(--btnh);color:#fff}
-.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--rule)}
-.btn.ghost:hover{border-color:var(--acc)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.25;font-weight:900;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+section{padding:112px 0}
+h2{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.01em}
+.note{color:var(--muted)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--btn);color:#fff;padding:10px 16px;border-radius:8px;z-index:20;text-decoration:none}
+.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;background:var(--btn);color:#fff;border:1px solid var(--btn);cursor:pointer;transition:background .2s var(--ease),transform .2s var(--ease),border-color .2s}
+.btn:hover{background:var(--btnh);border-color:var(--btnh);color:#fff;transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{background:var(--card);border-color:var(--acc);color:var(--ink)}
+.si{color:var(--acc);flex:none;display:inline-flex}
 /* header */
-header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--rule)}
-.bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink);text-decoration:none}
-.logo{width:32px;height:32px;border-radius:9px;background:var(--btn);color:#fff;display:grid;place-items:center}
-nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
-nav a{color:var(--muted);text-decoration:none;font-size:15px}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;color:var(--ink);text-decoration:none}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--btn);color:#fff;display:grid;place-items:center}
+nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+nav a{color:var(--muted);text-decoration:none;font-size:16px;padding:10px 0;transition:color .2s}
 nav a:hover{color:var(--ink)}
-.navcta{min-height:44px;padding:0 20px;font-size:15px}
-.menu{display:none;width:44px;height:44px;border:1px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink);align-items:center;justify-content:center;cursor:pointer}
+nav .mcta{display:none}
+.navcta{min-height:46px;padding:0 22px;font-size:16px}
+.menu{display:none;width:46px;height:46px;border:1px solid var(--rule);border-radius:12px;background:var(--card);color:var(--ink);align-items:center;justify-content:center;cursor:pointer}
 @media(max-width:860px){
  .menu{display:inline-flex}.navcta{display:none}
- nav{position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--rule);display:none}
+ nav{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--rule);display:none}
  nav.open{display:block}
- nav ul{flex-direction:column;gap:0;padding:8px 24px 16px}
- nav a{display:block;padding:12px 0;font-size:16px}
+ nav ul{flex-direction:column;gap:0;padding:8px 28px 24px}
+ nav a{display:block;padding:14px 0;font-size:18px;border-bottom:1px solid var(--rule)}
+ nav .mcta{display:block;border:0;padding-top:20px}
+ nav .mcta .btn{width:100%;color:#fff;font-size:17px}
 }
 /* hero */
-.hero{padding:72px 0 80px}
-.hero .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;align-items:center}
-.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--tint);color:var(--acc);font-size:14px;font-weight:700}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
-.hero-txt{display:flex;flex-direction:column;gap:24px}
-.hero h1{font-size:clamp(32px,4.4vw,52px);line-height:1.25}
-.hero h1 span{display:block}
-.hero h1 .hl{color:var(--acc)}
-.hero p{font-size:18px;color:var(--muted);max-width:500px}
+.hero{padding:88px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center}
+.hero-txt{display:flex;flex-direction:column;gap:28px}
+.hero h1{font-size:clamp(32px,4.7vw,56px);line-height:1.22;letter-spacing:-.01em}.hero h1 span,.hero h1 em{display:block}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{font-size:20px;color:var(--muted);max-width:30em}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--rule);font-size:14px}
-.chip svg{color:var(--acc)}
-.hero-art{width:100%;height:auto;display:block}
+.scope{font-size:15px;color:var(--muted)}
+.hero-art{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 40px rgba(60,20,30,.12))}
 .hero-art .card{fill:var(--card);stroke:var(--rule);stroke-width:1.5}
 .hero-art .tint{fill:var(--tint)}.hero-art .acc{fill:var(--btn)}.hero-art .bub{fill:var(--bub)}.hero-art .bar{fill:var(--rule)}
 .hero-art .ok{fill:var(--ok)}.hero-art .warn{fill:var(--warn)}.hero-art .okbg{fill:var(--okbg)}.hero-art .okstroke{stroke:var(--okt)}
 .hero-art .t{font:13px "Noto Sans TC",sans-serif;fill:var(--ink)}.hero-art .b{font-weight:700;font-size:14px}.hero-art .s{font-size:11px}.hero-art .m{fill:var(--muted)}.hero-art .w{fill:#fff}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px}.hero{padding:48px 0 56px}}
-/* cards */
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:48px}.hero{padding:48px 0 64px}section{padding:80px 0}.hero p.lead{font-size:18px}}
+/* split layout */
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:72px;align-items:start}
+.split>.hd{position:sticky;top:112px;display:flex;flex-direction:column;gap:16px}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr);gap:32px}.split>.hd{position:static}}
+/* pains */
+.eye{font-size:14px;font-weight:700;letter-spacing:.04em;color:var(--acc)}
+.head.c{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:48px}
 .box{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:28px}
 .ib{width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--acc);display:grid;place-items:center;flex:none}
 .pains .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
-.pains .box{grid-column:span 2;display:flex;flex-direction:column;gap:16px;font-size:17px}
+.pains .box{grid-column:span 2;display:flex;flex-direction:column;gap:16px;font-size:18px}
 .pains .box:nth-child(n+4){grid-column:span 3}
 @media(max-width:860px){.pains .grid{grid-template-columns:minmax(0,1fr)}.pains .box,.pains .box:nth-child(n+4){grid-column:auto;flex-direction:row;align-items:flex-start;padding:20px}}
+/* services */
 .plans{background:var(--card)}
-.plans .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.plan{background:var(--bg);display:flex;flex-direction:column;gap:16px}
-.plan .top{display:flex;justify-content:space-between;align-items:center}
-.tag{padding:4px 12px;border-radius:999px;background:var(--tint);color:var(--acc);font-size:13px;font-weight:700}
-.plan h3{font-size:24px}
-.plan p{color:var(--muted)}
-.plan ul{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:10px;font-size:15px}
-.plan li{display:flex;gap:10px;align-items:flex-start}
-.plan li svg{color:var(--okt);flex:none;margin-top:3px}
-.plan li b{font-weight:400;color:var(--muted)}
-.price{margin-top:auto;display:flex;align-items:baseline;gap:10px;padding-top:18px;border-top:1px solid var(--rule)}
-.price span{font-size:14px;color:var(--muted)}.price strong{font-size:30px;font-family:"Space Grotesk","Noto Sans TC",sans-serif;font-weight:700;color:var(--ink)}
-.svc{display:flex;flex-direction:column;gap:14px}
-.svc .top{display:flex;align-items:center;gap:14px}
-.svc h3{font-size:21px}
-.svc p{color:var(--muted);font-size:15px}
-.svc .price{padding-top:14px}.svc .price strong{font-size:26px}
-.svc .sub{font-size:13px;color:var(--muted)}
-.demo{margin:0;display:flex;flex-direction:column;gap:6px}.demo video{width:100%;aspect-ratio:16/9;height:auto;display:block;border-radius:12px;border:1px solid var(--rule);background:var(--bub)}.demo figcaption{font-size:13px;color:var(--muted)}
-.plans .head .pill{align-self:center;text-align:left}
-.plans .more{margin-top:28px;text-align:center;color:var(--muted);font-size:15px}
-@media(max-width:960px){.plans .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.plans .grid{grid-template-columns:minmax(0,1fr)}}
-.cases .head{flex-direction:row;justify-content:space-between;align-items:flex-end;flex-wrap:wrap}
-.cases .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.case{display:flex;flex-direction:column;gap:14px}
-.case .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.case .lab{padding:4px 12px;border-radius:999px;background:var(--bub);color:var(--muted);font-size:13px}
-.case h3{font-size:24px}
-.row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--rule)}
-.row span:first-child{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
-.row i{width:8px;height:8px;border-radius:50%;flex:none}
-@media(max-width:860px){.cases .grid{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:4px}}
+.plans .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:56px}
+.plans .top .note{font-size:18px}
+.trial{margin-top:20px;padding:18px 22px;border-radius:14px;background:var(--tint);color:var(--ink);font-size:16px}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}
+.svc{display:flex;gap:16px;padding:32px 0;border-top:1px solid var(--rule)}
+.svc h3{font-size:22px;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:16px}
+.demo{margin:56px 0 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding:32px;border-radius:24px;background:var(--bg);border:1px solid var(--rule)}
+.demo video{width:100%;aspect-ratio:16/9;height:auto;display:block;border-radius:14px;background:var(--bub)}
+.demo h3{font-size:26px;margin-bottom:10px}
+.demo p{color:var(--muted)}
+.demo .cap{font-size:14px;margin-top:12px}
+.more{margin-top:40px;color:var(--muted)}
+@media(max-width:960px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.plans .top{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:700px){.sgrid{grid-template-columns:minmax(0,1fr)}.demo{grid-template-columns:minmax(0,1fr);padding:20px;gap:24px}}
+/* cases */
+.cases .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:48px}
+.case{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;padding:40px 0;border-top:1px solid var(--rule)}
+.case:last-child{border-bottom:1px solid var(--rule)}
+.case .ch{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.case h3{font-size:clamp(24px,3vw,32px)}
+.lab{font-size:14px;color:var(--muted)}
+.case dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.case dt{font-size:14px;font-weight:700;color:var(--acc);margin-bottom:8px}
+.case dd{margin:0;font-size:16px}
+@media(max-width:960px){.case{grid-template-columns:minmax(0,1fr);gap:24px}.case dl{grid-template-columns:minmax(0,1fr);gap:20px}}
+/* steps */
 .steps{background:var(--dark);color:#fff}
-.steps .eye{color:var(--deye)}.steps h2{color:#fff}
-.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative}
-.steps ol::before{content:"";position:absolute;left:22px;right:22px;top:21px;height:2px;background:var(--dline)}
+.steps h2{color:#fff;margin-bottom:56px}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;position:relative}
+.steps ol::before{content:"";position:absolute;left:24px;right:24px;top:23px;height:2px;background:#4A3236}
 .steps li{position:relative;display:flex;flex-direction:column;gap:10px}
-.steps .n{width:44px;height:44px;border-radius:50%;background:var(--btn);display:grid;place-items:center;font-weight:700}
-.steps li strong{font-size:18px}.steps li span{color:var(--dtext);font-size:15px}
-.steps .pay{margin-top:32px;color:var(--dtext);font-size:15px}
-@media(max-width:860px){.steps ol{grid-template-columns:minmax(0,1fr);gap:20px}.steps ol::before{left:21px;right:auto;top:22px;bottom:22px;width:2px;height:auto}.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px}.steps .n{grid-row:span 2}}
-.faq{background:var(--card)}
-.faq .wrap{display:grid;grid-template-columns:4fr 8fr;gap:64px}
-.faq details{border-bottom:1px solid var(--rule);padding:20px 0}
-.faq summary{font-weight:700;font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center}
-.faq details p{color:var(--muted);margin-top:8px}
+.steps .n{width:48px;height:48px;border-radius:50%;background:var(--btn);display:grid;place-items:center;font-weight:700;font-size:18px;border:4px solid var(--dark)}
+.steps li strong{font-size:19px;margin-top:6px}.steps li span:not(.n){color:#DCCDC8;font-size:16px}
+.steps .pay{margin-top:48px;padding-top:24px;border-top:1px solid #4A3236;color:#DCCDC8}
+@media(max-width:860px){.steps ol{grid-template-columns:minmax(0,1fr);gap:24px}.steps ol::before{left:23px;right:auto;top:24px;bottom:24px;width:2px;height:auto}.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;row-gap:4px}.steps .n{grid-row:span 2}.steps li strong{margin-top:0}}
+/* faq */
+.faq details{border-bottom:1px solid var(--rule)}
 .faq .list{border-top:1px solid var(--rule)}
-@media(max-width:860px){.faq .wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
-.contact .cbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding:56px 64px;border-radius:28px;background:var(--btn);color:#fff}
-.contact h2{color:#fff;font-size:clamp(28px,4vw,44px)}
-.contact p{color:var(--onacc);font-size:18px;margin-top:10px}
-.contact .btn{background:#fff;color:var(--btn);border-color:#fff}
-.contact .cbtns{display:flex;flex-direction:column;gap:12px;min-width:260px}
-.contact .btn.line2{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
-.contact .btn.line2:hover{background:rgba(255,255,255,.12)}
-.contact .soon{display:block;margin-top:10px;font-size:13px;color:var(--onacc);text-align:center}
-@media(max-width:860px){.contact .cbox{grid-template-columns:minmax(0,1fr);padding:40px 24px}.contact .cbtns{min-width:0}}
-footer{padding:32px 0 48px;text-align:center;color:var(--muted);font-size:14px}
+.faq summary{font-weight:700;font-size:20px;cursor:pointer;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;padding:12px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:12px;height:12px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(45deg);transition:transform .25s var(--ease);flex:none;margin-right:6px}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq details p{color:var(--muted);padding:0 0 24px;max-width:36em}
+/* contact */
+.contact{padding-top:0}
+.cbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:72px 72px;border-radius:32px;background:var(--btn);color:#fff}
+.cbox h2{color:#fff;font-size:clamp(32px,4.6vw,52px)}
+.cbox p{color:#F6DADF;font-size:20px;margin-top:14px}
+.cbox .btn{background:#fff;color:var(--btn);border-color:#fff;min-height:60px;padding:0 36px;font-size:18px}
+.cbox .btn:hover{background:#F6DADF;border-color:#F6DADF;color:var(--btnh)}
+.cbtns{display:flex;flex-direction:column;gap:12px;align-items:center}
+.cbtns small{font-size:14px;color:#F6DADF}
+@media(max-width:860px){.cbox{grid-template-columns:minmax(0,1fr);padding:44px 24px;border-radius:24px}.cbtns{align-items:stretch;text-align:center}.contact{padding-top:0}}
+footer{padding:8px 0 56px;color:var(--muted);font-size:14px}
+/* motion */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.btn,.faq summary::after{transition:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#top">跳到主要內容</a>
 <header><div class="wrap bar-in">
-  <a class="brand" href="#top"><span class="logo"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span>日日省</a>
-  <nav id="nav" aria-label="主選單"><ul><li><a href="#plans">服務項目</a></li><li><a href="#cases">實作案例</a></li><li><a href="#steps">合作流程</a></li><li><a href="#faq">常見問題</a></li></ul></nav>
+  <a class="brand" href="#top"><span class="logo"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span>日日省</a>
+  <nav id="nav" aria-label="主選單"><ul><li><a href="#plans">服務項目</a></li><li><a href="#cases">實作案例</a></li><li><a href="#steps">合作流程</a></li><li><a href="#faq">常見問題</a></li><li class="mcta"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfde3WwBqOxO-SoNaqPaFI5xVfV05bSPQnIUSeBG7UyF5P_Bw/viewform" target="_blank" rel="noopener">免費聊聊你的店</a></li></ul></nav>
   <a class="btn navcta" href="https://docs.google.com/forms/d/e/1FAIpQLSfde3WwBqOxO-SoNaqPaFI5xVfV05bSPQnIUSeBG7UyF5P_Bw/viewform" target="_blank" rel="noopener">免費聊聊</a>
-  <button class="menu" id="menu" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  <button class="menu" id="menu" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
 </div></header>
 <main id="top">
 <section class="hero"><div class="wrap">
   <div class="hero-txt">
-    <span class="pill"><i></i>給小吃店、門市、服務業</span>
-    <h1><span>店裡每天重複的小事，</span><span>交給會自己做事的</span><span class="hl">小幫手。</span></h1>
-    <p>專為小吃店、門市、服務業設計。先聊聊你的店，再決定要做什麼。</p>
+    <h1><span>店裡每天重複的小事，</span><span>交給會自己做事的</span><em>小幫手。</em></h1>
+    <p class="lead">給小吃店、門市、服務業。先聊聊你的店，再決定要做什麼。</p>
     <div class="ctas"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfde3WwBqOxO-SoNaqPaFI5xVfV05bSPQnIUSeBG7UyF5P_Bw/viewform" target="_blank" rel="noopener">免費聊聊你的店</a><a class="btn ghost" href="#cases">看實作案例</a></div>
-    <div class="chips"><span class="chip"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>LINE 自動回覆</span><span class="chip"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1 5.5L12 16.4 7.1 19l1-5.5L4 9.7 9.6 9z"/></svg>評論日報</span><span class="chip"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>線上排班</span><span class="chip"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg>營收庫存</span></div>
+    <p class="scope">LINE 自動回覆・評論日報・線上排班・營收庫存</p>
   </div>
   <div><svg class="hero-art" viewBox="0 0 532 500" role="img" aria-label="示意畫面：LINE 自動回覆對話、今日評論整理卡片和排班更新通知">
   <rect x="30" y="20" width="250" height="450" rx="34" class="card"/>
@@ -182,71 +189,46 @@ footer{padding:32px 0 48px;text-align:center;color:var(--muted);font-size:14px}
 </div></section>
 <section class="pains"><div class="wrap">
   <div class="head c"><span class="eye">老闆的日常</span><h2>你是不是也這樣？</h2></div>
-  <div class="grid"><div class="box"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><p>客人一直在 LINE 問營業時間、菜單、能不能訂位，忙的時候回不完。</p></div><div class="box"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><p>排班靠群組喊，有人換班沒講清楚，臨時少人。</p></div><div class="box"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1 5.5L12 16.4 7.1 19l1-5.5L4 9.7 9.6 9z"/></svg></span><p>Google 上有人留負評，過了好幾天才發現。</p></div><div class="box"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><p>每天收完帳只知道今天賺多少，不知道哪樣賣最好、什麼快沒貨。</p></div><div class="box"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l2-5h12l2 5"/><path d="M5 9v11h14V9"/><path d="M4 9h16"/><path d="M10 20v-5h4v5"/></svg></span><p>想要一個像樣的網站讓客人線上訂，又怕很貴、很難弄。</p></div></div>
+  <div class="grid reveal"><div class="box"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><p>客人一直在 LINE 問營業時間、菜單、能不能訂位，忙的時候回不完。</p></div><div class="box"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><p>排班靠群組喊，有人換班沒講清楚，臨時少人。</p></div><div class="box"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1 5.5L12 16.4 7.1 19l1-5.5L4 9.7 9.6 9z"/></svg></span><p>Google 上有人留負評，過了好幾天才發現。</p></div><div class="box"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><p>每天收完帳只知道今天賺多少，不知道哪樣賣最好、什麼快沒貨。</p></div><div class="box"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l2-5h12l2 5"/><path d="M5 9v11h14V9"/><path d="M4 9h16"/><path d="M10 20v-5h4v5"/></svg></span><p>想要一個像樣的網站讓客人線上訂，又怕很貴、很難弄。</p></div></div>
 </div></section>
 <section class="plans" id="plans"><div class="wrap">
-  <div class="head c"><span class="eye">服務項目</span><h2>我可以幫你做的事</h2><p class="note">每家店狀況不同，先免費聊聊你的需求，再依要做的內容報價。可以只挑一項，先從小做起。</p><span class="pill"><i></i>新手期試做中：價格比一般低，換你同意讓我把成果當示範（不放店名）</span></div>
-  <div class="grid"><article class="box plan svc">
-  <div class="top"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l2-5h12l2 5"/><path d="M5 9v11h14V9"/><path d="M4 9h16"/><path d="M10 20v-5h4v5"/></svg></span><h3>店家形象網站</h3></div>
-  <p>一個介紹你店家的網站，營業時間、菜單、位置，客人一次看清楚。</p>
-</article><article class="box plan svc">
-  <div class="top"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-3-2-3 2-3-2-3 2z"/><path d="M9 9h6M9 13h4"/></svg></span><h3>網站＋線上訂單</h3></div>
-  <p>客人在網站上下單，訂單自動存進一張表，你打開就看得到。</p>
-</article><article class="box plan svc">
-  <div class="top"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><h3>庫存與叫貨表</h3></div>
-  <p>用你熟悉的試算表記庫存，快沒貨一眼看出來，叫貨單自動產生。</p>
-</article><article class="box plan svc">
-  <div class="top"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><h3>線上排班表</h3></div>
-  <p>排好的班都存在同一張表，大家看同一份，換班不再對不上。</p>
-</article><article class="box plan svc">
-  <div class="top"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1 5.5L12 16.4 7.1 19l1-5.5L4 9.7 9.6 9z"/></svg></span><h3>Google 評論整理</h3></div>
-  <p>每天把新的顧客評論整理好，傳到你的 LINE，負評不會漏看。</p>
-  <figure class="demo"><video controls muted playsinline preload="none" poster="videos/review-demo.jpg" aria-label="評論整理示範影片"><source src="videos/review-demo.mp4" type="video/mp4"></video><figcaption>示範影片・25 秒・課堂實作</figcaption></figure>
-</article><article class="box plan svc">
-  <div class="top"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>LINE 自動回覆</h3></div>
-  <p>客人問營業時間、菜單、能不能訂位，先幫你自動回覆。</p>
-</article></div>
+  <div class="top"><h2>我可以幫你做的事</h2><div><p class="note">每家店狀況不同，先免費聊聊你的需求，再依要做的內容報價。可以只挑一項，先從小做起。</p><p class="trial">新手期試做中：價格比一般低，換你同意讓我把成果當示範（不放店名）。</p></div></div>
+  <div class="sgrid reveal"><article class="svc"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l2-5h12l2 5"/><path d="M5 9v11h14V9"/><path d="M4 9h16"/><path d="M10 20v-5h4v5"/></svg></span><div><h3>店家形象網站</h3><p>一個介紹你店家的網站，營業時間、菜單、位置，客人一次看清楚。</p></div></article><article class="svc"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-3-2-3 2-3-2-3 2z"/><path d="M9 9h6M9 13h4"/></svg></span><div><h3>網站＋線上訂單</h3><p>客人在網站上下單，訂單自動存進一張表，你打開就看得到。</p></div></article><article class="svc"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><div><h3>庫存與叫貨表</h3><p>用你熟悉的試算表記庫存，快沒貨一眼看出來，叫貨單自動產生。</p></div></article><article class="svc"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div><h3>線上排班表</h3><p>排好的班都存在同一張表，大家看同一份，換班不再對不上。</p></div></article><article class="svc"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1 5.5L12 16.4 7.1 19l1-5.5L4 9.7 9.6 9z"/></svg></span><div><h3>Google 評論整理</h3><p>每天把新的顧客評論整理好，傳到你的 LINE，負評不會漏看。</p></div></article><article class="svc"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><div><h3>LINE 自動回覆</h3><p>客人問營業時間、菜單、能不能訂位，先幫你自動回覆。</p></div></article></div>
+  <figure class="demo reveal"><div><h3>Google 評論整理，實際長這樣</h3><p>每天自動整理新的顧客評論，負評不會漏看。</p><p class="cap note">示範影片・25 秒・課堂實作</p></div><video controls muted playsinline preload="none" poster="videos/review-demo.jpg" aria-label="評論整理示範影片"><source src="videos/review-demo.mp4" type="video/mp4"></video></figure>
   <p class="more">不在清單上的事也可以聊聊，看看能不能自動化。</p>
 </div></section>
 <section class="cases" id="cases"><div class="wrap">
-  <div class="head"><div style="display:flex;flex-direction:column;gap:12px"><span class="eye">實作案例</span><h2>我做過的小幫手</h2></div><p class="note">皆為課堂實作，使用示範資料</p></div>
-  <div class="grid"><article class="box case">
-  <div class="top"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><span class="lab">課堂實作・示範資料</span></div>
-  <h3>LINE 店長小幫手</h3>
-  <div><div class="row"><span><i style="background:var(--warn)"></i>老闆的困擾</span><span>客人的訊息回不完，同樣的問題一天被問好幾次。</span></div><div class="row"><span><i style="background:var(--btn)"></i>我做了什麼</span><span>一個接在 LINE 上的小幫手，收到客人訊息會自動回覆。</span></div><div class="row"><span><i style="background:var(--ok)"></i>幫你省下</span><span>不用一直盯著手機回同樣的問題。</span></div></div>
-</article><article class="box case">
-  <div class="top"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1 5.5L12 16.4 7.1 19l1-5.5L4 9.7 9.6 9z"/></svg></span><span class="lab">課堂實作・示範資料</span></div>
-  <h3>Google 評論每日報告</h3>
-  <div><div class="row"><span><i style="background:var(--warn)"></i>老闆的困擾</span><span>評論一多就看不完，負評常常晚了才發現。</span></div><div class="row"><span><i style="background:var(--btn)"></i>我做了什麼</span><span>每天自動整理新的顧客評論，用 LINE 傳一份報告給老闆。</span></div><div class="row"><span><i style="background:var(--ok)"></i>幫你省下</span><span>不用每天自己上網翻評論。</span></div></div>
-</article><article class="box case">
-  <div class="top"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="lab">課堂實作・示範資料</span></div>
-  <h3>線上排班表</h3>
-  <div><div class="row"><span><i style="background:var(--warn)"></i>老闆的困擾</span><span>班表改來改去，每個人看到的版本不一樣。</span></div><div class="row"><span><i style="background:var(--btn)"></i>我做了什麼</span><span>一個網頁排班表，排好的班都存在同一張表裡；另外也做了能一起算薪資的 Excel 版。</span></div><div class="row"><span><i style="background:var(--ok)"></i>幫你省下</span><span>大家看同一份班表，少掉來回確認。</span></div></div>
-</article><article class="box case">
-  <div class="top"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><span class="lab">課堂實作・示範資料</span></div>
-  <h3>營收與庫存一頁看懂</h3>
-  <div><div class="row"><span><i style="background:var(--warn)"></i>老闆的困擾</span><span>帳本一堆數字，看不出哪樣賣得好、什麼該補貨。</span></div><div class="row"><span><i style="background:var(--btn)"></i>我做了什麼</span><span>一個畫面看銷售和庫存；Excel 按一個鍵就能產出銷售日報和叫貨單。</span></div><div class="row"><span><i style="background:var(--ok)"></i>幫你省下</span><span>收完帳不用再自己整理表格。</span></div></div>
-</article></div>
+  <div class="head"><h2>我做過的小幫手</h2><p class="note">皆為課堂實作，使用示範資料</p></div>
+  <article class="case reveal"><div class="ch"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>LINE 店長小幫手</h3><span class="lab">課堂實作・示範資料</span></div>
+<dl><div><dt>老闆的困擾</dt><dd>客人的訊息回不完，同樣的問題一天被問好幾次。</dd></div><div><dt>我做了什麼</dt><dd>一個接在 LINE 上的小幫手，收到客人訊息會自動回覆。</dd></div><div><dt>幫你省下</dt><dd>不用一直盯著手機回同樣的問題。</dd></div></dl></article><article class="case reveal"><div class="ch"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1 5.5L12 16.4 7.1 19l1-5.5L4 9.7 9.6 9z"/></svg></span><h3>Google 評論每日報告</h3><span class="lab">課堂實作・示範資料</span></div>
+<dl><div><dt>老闆的困擾</dt><dd>評論一多就看不完，負評常常晚了才發現。</dd></div><div><dt>我做了什麼</dt><dd>每天自動整理新的顧客評論，用 LINE 傳一份報告給老闆。</dd></div><div><dt>幫你省下</dt><dd>不用每天自己上網翻評論。</dd></div></dl></article><article class="case reveal"><div class="ch"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><h3>線上排班表</h3><span class="lab">課堂實作・示範資料</span></div>
+<dl><div><dt>老闆的困擾</dt><dd>班表改來改去，每個人看到的版本不一樣。</dd></div><div><dt>我做了什麼</dt><dd>一個網頁排班表，排好的班都存在同一張表裡；另外也做了能一起算薪資的 Excel 版。</dd></div><div><dt>幫你省下</dt><dd>大家看同一份班表，少掉來回確認。</dd></div></dl></article><article class="case reveal"><div class="ch"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><h3>營收與庫存一頁看懂</h3><span class="lab">課堂實作・示範資料</span></div>
+<dl><div><dt>老闆的困擾</dt><dd>帳本一堆數字，看不出哪樣賣得好、什麼該補貨。</dd></div><div><dt>我做了什麼</dt><dd>一個畫面看銷售和庫存；Excel 按一個鍵就能產出銷售日報和叫貨單。</dd></div><div><dt>幫你省下</dt><dd>收完帳不用再自己整理表格。</dd></div></dl></article>
 </div></section>
 <section class="steps" id="steps"><div class="wrap">
-  <div class="head"><span class="eye">合作流程</span><h2>先聊需求，從小做到大</h2></div>
-  <ol><li><span class="n">1</span><strong>免費聊需求</strong><span>填表單說說你的店，和最讓你煩的事。</span></li><li><span class="n">2</span><strong>看店的狀況</strong><span>了解你現在怎麼做，找出最值得先做的一件。</span></li><li><span class="n">3</span><strong>報價</strong><span>說清楚做什麼、多少錢、多久完成，你同意了再開始。</span></li><li><span class="n">4</span><strong>開始做</strong><span>先做小版本給你試用，最多修改 2 次，再正式上線、教你和員工怎麼用。</span></li><li><span class="n">5</span><strong>上線之後</strong><span id="maint">上線後 2 週內免費調整，之後需要修改按次報價。</span></li></ol>
+  <h2>先聊需求，從小做到大</h2>
+  <ol><li><span class="n">1</span><strong>免費聊需求</strong><span>填表單說說你的店，和最讓你煩的事。</span></li><li><span class="n">2</span><strong>看店的狀況</strong><span>了解你現在怎麼做，找出最值得先做的一件。</span></li><li><span class="n">3</span><strong>報價</strong><span>說清楚做什麼、多少錢、多久完成，你同意了再開始。</span></li><li><span class="n">4</span><strong>開始做</strong><span>先做小版本給你試用，最多修改 2 次，再正式上線、教你和員工怎麼用。</span></li><li><span class="n">5</span><strong>上線之後</strong><span>上線後 2 週內免費調整，之後需要修改按次報價。</span></li></ol>
   <p class="pay">收款方式：先收 50% 訂金，驗收後再收尾款。</p>
 </div></section>
-<section class="faq" id="faq"><div class="wrap">
-  <div class="head"><span class="eye">常見問題</span><h2>開始之前</h2></div>
+<section class="faq" id="faq"><div class="wrap split">
+  <div class="hd"><h2>開始之前</h2></div>
   <div class="list"><details><summary>我完全不懂電腦也可以嗎？</summary><p>可以。盡量用你本來就在用的 LINE 和試算表，我會教到你會用。</p></details><details><summary>每個月會不會要付很多錢？</summary><p>我會先用免費工具，真的需要付費的地方會事先講清楚原因和費用。</p></details><details><summary>可以只做一小部分嗎？</summary><p>可以，先挑一項最煩的事開始，用了覺得有幫助再加。</p></details></div>
 </div></section>
 <section class="contact" id="contact"><div class="wrap"><div class="cbox">
   <div><h2>想讓店裡輕鬆一點？</h2><p>先聊聊你最煩的那件事，不用懂電腦。</p></div>
-  <div class="cbtns"><a class="btn" id="formBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSfde3WwBqOxO-SoNaqPaFI5xVfV05bSPQnIUSeBG7UyF5P_Bw/viewform" target="_blank" rel="noopener">填表單聊聊你的店</a><span class="soon">大約 2 分鐘，不用加好友</span></div>
+  <div class="cbtns"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfde3WwBqOxO-SoNaqPaFI5xVfV05bSPQnIUSeBG7UyF5P_Bw/viewform" target="_blank" rel="noopener">填表單聊聊你的店</a><small>大約 2 分鐘，不用加好友</small></div>
 </div></div></section>
 </main>
 <footer><div class="wrap">© 日日省　｜　網站上的案例皆為課堂實作，使用示範資料</div></footer>
 <script>{
+document.documentElement.classList.add('js');
 const m=document.getElementById('menu'),n=document.getElementById('nav');
-m.addEventListener('click',()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
-n.addEventListener('click',e=>{if(e.target.closest('a')){n.classList.remove('open');m.setAttribute('aria-expanded',false)}});
+const set=o=>{n.classList.toggle('open',o);m.setAttribute('aria-expanded',o);m.setAttribute('aria-label',o?'關閉選單':'開啟選單')};
+m.addEventListener('click',()=>set(!n.classList.contains('open')));
+n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);m.focus()}});
+const els=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));
 }</script>
 </body>
 </html>
