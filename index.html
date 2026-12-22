@@ -1,234 +1,1923 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>日日省｜小店的 AI 自動化小幫手</title>
-<meta name="description" content="專為小吃店、門市、服務業設計。先聊聊你的店，再決定要做什麼。">
-<meta name="theme-color" content="#F7F1EB" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1A1214" media="(prefers-color-scheme: dark)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>日日省｜超能商店街</title>
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#F7F1EB,#1A1214);--card:light-dark(#FFFFFF,#241A1C);--ink:light-dark(#2B1B1E,#F2E8E6);--muted:light-dark(#5F5154,#C4B3B2);
---rule:light-dark(#E3D6CB,#3D2C2F);--acc:light-dark(#8E2236,#F0A3B0);--tint:light-dark(#F6E3E5,#3A1F25);--bub:light-dark(#F1E9E2,#2F2326);
---ok:#3C9C72;--btnh:#701A2A;--okt:light-dark(#2F6B4F,#7FD1A8);--okbg:light-dark(#E6F1EA,#1E3329);--warn:#D99A2B;--btn:#8E2236;--dark:light-dark(#2B1B1E,#120C0D);
---ease:cubic-bezier(.2,.7,.2,1)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:var(--acc)}
-h1,h2,h3{margin:0;line-height:1.25;font-weight:900;text-wrap:balance}
-p{margin:0;text-wrap:pretty}
-.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
-section{padding:112px 0}
-h2{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.01em}
-.note{color:var(--muted)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:12px;top:-60px;background:var(--btn);color:#fff;padding:10px 16px;border-radius:8px;z-index:20;text-decoration:none}
-.skip:focus{top:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;background:var(--btn);color:#fff;border:1px solid var(--btn);cursor:pointer;transition:background .2s var(--ease),transform .2s var(--ease),border-color .2s}
-.btn:hover{background:var(--btnh);border-color:var(--btnh);color:#fff;transform:translateY(-1px)}
-.btn:active{transform:none}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
-.btn.ghost:hover{background:var(--card);border-color:var(--acc);color:var(--ink)}
-.si{color:var(--acc);flex:none;display:inline-flex}
-/* header */
-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
-.bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;color:var(--ink);text-decoration:none}
-.logo{width:34px;height:34px;border-radius:10px;background:var(--btn);color:#fff;display:grid;place-items:center}
-nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
-nav a{color:var(--muted);text-decoration:none;font-size:16px;padding:10px 0;transition:color .2s}
-nav a:hover{color:var(--ink)}
-nav .mcta{display:none}
-.navcta{min-height:46px;padding:0 22px;font-size:16px}
-.menu{display:none;width:46px;height:46px;border:1px solid var(--rule);border-radius:12px;background:var(--card);color:var(--ink);align-items:center;justify-content:center;cursor:pointer}
-@media(max-width:860px){
- .menu{display:inline-flex}.navcta{display:none}
- nav{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--rule);display:none}
- nav.open{display:block}
- nav ul{flex-direction:column;gap:0;padding:8px 28px 24px}
- nav a{display:block;padding:14px 0;font-size:18px;border-bottom:1px solid var(--rule)}
- nav .mcta{display:block;border:0;padding-top:20px}
- nav .mcta .btn{width:100%;color:#fff;font-size:17px}
+*{box-sizing:border-box}html{scroll-snap-type:y mandatory;scroll-padding-top:74px}body{margin:0;color:#0a3332;font:17px/1.55 "PingFang TC",sans-serif;background:#fff6e6}button,a{font:inherit;color:inherit;font-weight:700;border:0;background:none;cursor:pointer;text-decoration:none;touch-action:manipulation;padding:10px 14px}button:hover,a:hover{filter:brightness(.9);text-decoration:underline}button:focus-visible,a:focus-visible{outline:3px solid #ef6324}
+header,footer{display:flex;align-items:center;padding:0 4vw;position:fixed;left:0;right:0;z-index:10;background:#fff8eefa;gap:10px}header{height:74px;top:0;border-bottom:1px solid #7147111c}footer{height:62px;bottom:0;border-top:1px solid #71471125;justify-content:space-between}.brand,#ask{display:flex;align-items:center;gap:8px}.brand{margin-right:auto;font-size:26px;font-weight:900;padding:0}.brand svg{width:47px}#ask img{height:43px}#ask{padding:0 12px 0 0}#ask:hover img{transform:rotate(-10deg)}.talk{border:1px solid;border-radius:40px;padding:7px 17px}
+main{padding:74px 0 62px}section{scroll-snap-align:start;scroll-snap-stop:always;min-height:calc(100svh - 136px);display:flex;align-items:center;justify-content:center;gap:5vw;padding:26px 5vw;background:radial-gradient(ellipse at 24% 40%,var(--glow,#ffdfab),var(--bg,#fff6e6) 68%)}#home{background:linear-gradient(115deg,#fff9eb,#ffe6c0);gap:1vw}
+h1,h2,p{margin:0}h1{font-size:min(6.8vw,10svh);line-height:1.12;letter-spacing:-.05em;-webkit-text-stroke:.03em}strong{color:#d7400c}#home p{margin:19px 0;max-width:19em}#home article{width:32vw}#stage{position:relative;width:min(56vw,97svh);aspect-ratio:1000/855;perspective:900px}
+#ground{left:0;width:100%;position:absolute;bottom:0;filter:drop-shadow(0 14px 12px #63340842)}.house{top:0;position:absolute;transform:translate(-50%,-100%);padding:0;transition:translate .26s}.house:hover,.house:focus-visible{translate:0 -8px}.house img{width:100%;display:block;filter:drop-shadow(0 5px 3px #4828134d)}.house span{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff8dc;border:1px solid #b46e2d;padding:3px 9px;border-radius:21px;font-size:clamp(12px,1.2vw,18px);box-shadow:0 3px 5px #64230933}.house:hover span{background:#ffd95d}
+#mapHint{position:absolute;bottom:8%;right:3%;width:29%;text-align:center;font-size:clamp(12px,1.3vw,18px);font-weight:bold}
+.shop{width:min(39vw,61svh);filter:drop-shadow(0 14px 10px #57291126);transition:transform .65s,opacity .5s;transform:translateY(22px) scale(.92);opacity:.65}.active .shop{transform:none;opacity:1}article{width:min(44vw,580px)}h2{font-size:clamp(32px,4.4vw,76px);letter-spacing:-.045em;line-height:1.15;font-weight:900}.lead{margin:14px 0 22px;font-size:clamp(17px,1.55vw,23px);font-weight:600}.example{background:#fffaf0;color:#173837;box-shadow:0 10px 35px #67360c12;border:1px solid #9d612b40;border-radius:15px;padding:20px 24px}.label{font-size:13px;font-weight:700;color:#795339;letter-spacing:.08em;display:block;margin-bottom:8px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:9px 0}.row b{margin-right:auto}.cta{display:inline-block;background:#ce3c0d;color:white;border-radius:30px;padding:11px 20px}.small{border-radius:25px;background:#efe4cf;padding:8px 14px}.result{border-top:1px dashed #aa977a;padding-top:12px;margin-top:14px;font-size:16px}.done{color:#0b624d;font-weight:700}.result table{width:100%;text-align:left;border-collapse:collapse}th{font-size:13px;color:#7d5842}.cinema{color:#fff4d8}.cinema .cta{background:#ffd15a;color:#152b2a}.cinema small{display:block;margin-top:14px}dialog{border:0;border-radius:18px;width:min(530px,94vw);padding:24px;color:#123634;background:#fff9ec;max-height:90svh}dialog::backdrop{background:#082026ab;backdrop-filter:blur(6px)}dialog h2{font-size:25px;margin:10px 0 16px}.x{float:right;font-size:26px;padding:0 6px}#choices button{display:flex;width:100%;align-items:center;text-align:left;border-top:1px solid #bd935352;padding:10px 0;gap:14px}#choices img{width:56px}#choices button:after{content:'→';margin-left:auto}#movie{width:min(880px,94vw);background:#092e32;color:white}video{width:100%;max-height:60svh}#movie p{margin:7px 0}#progress{height:3px;background:#d34918;position:absolute;left:0;top:0}#next{color:#aa320d}footer button{padding:10px 0}
+@media(max-width:800px){html{scroll-padding-top:60px}header{height:60px;gap:6px}.brand{font-size:19px;gap:4px}.brand svg{width:32px}#ask{padding:0;gap:2px;font-size:14px}#ask img{height:32px}.talk{font-size:14px;padding:6px 9px}footer{height:55px;font-size:14px}main{padding:60px 0 55px}section{min-height:calc(100svh - 115px);flex-direction:column;gap:10px;padding:15px 5vw}article,#home article{width:100%;max-width:500px}#home{text-align:center;gap:20px}h1{font-size:min(10vw,7svh)}h1 br:first-child{display:none}#home p{margin:11px auto}#stage{width:min(96vw,59svh)}.house span{padding:3px 5px}.shop{width:min(49vw,25svh)}body{font-size:16px}h2{font-size:clamp(26px,7.4vw,38px)}.lead{margin:9px 0 12px;font-size:16px}.example{padding:13px 15px}.small,.cta{padding:9px 13px}.result{font-size:15px;margin-top:10px;padding-top:9px}.row{gap:6px}.cinema .shop{width:min(72vw,39svh)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+html{scroll-padding:0}body{background:#fff0d6}.stop{height:100svh;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}#view{position:fixed;inset:0;overflow:hidden;background:linear-gradient(130deg,#fff9ec,#ffebca)}
+header,footer{background:none;border:0}header{height:11svh;min-height:55px;max-height:96px}footer{height:9svh;min-height:50px}#stage,#back,#veil{position:absolute;inset:0;width:100%;height:100%;perspective:none}#back{opacity:0;background:linear-gradient(#8f5751,#ffba60 60%,#492514);overflow:hidden}#back img{position:absolute;width:345%;height:246%;top:-133%;left:-9%;filter:blur(11px);opacity:.76}
+#veil{pointer-events:none;background:linear-gradient(90deg,#031a23d9,transparent 66%),linear-gradient(#08232bb0,transparent 26%,transparent 62%,#041721dc);opacity:0}
+#ground,.house{left:0;top:0;bottom:auto;transform-origin:0 0;width:1000px}.house{width:360px;height:320px;transition:none}.house img{height:100%;transition:translate .3s;filter:drop-shadow(0 9px 5px #32190866)}.house:hover{translate:none}.house:hover img{translate:0 -5px}.house span{font-size:21px;padding:4px 12px}.dark{color:#fff8e7}.dark #next{color:#ffda79}.dark .house span{color:#052f30}.dark .cta{background:#ffcc51;color:#062e32;text-shadow:none}.dark header,.dark footer{text-shadow:0 1px 6px #082128}.dark #progress{background:#ffd05d}#progress{top:auto;bottom:0}
+#copy{position:absolute;left:5%;top:49%;transform:translateY(-50%);width:32%;pointer-events:none}#copy button{pointer-events:auto}#copy p{margin:18px 0 24px;font-size:clamp(17px,1.48vw,23px)}.dark #copy{width:38%;text-shadow:0 2px 8px #19171699}.dark h1{font-size:min(4.35vw,8svh);line-height:1.24;letter-spacing:-.04em}.dark #copy p{max-width:19em}#kicker{color:#ffdb80;font-weight:bold;letter-spacing:.12em;margin-bottom:12px}.cta{font-size:18px;padding:13px 24px}dialog{color:#123634}#demo .example{padding:12px 0;border:0;box-shadow:none}#demo .cta{background:#ce3c0d;color:white}#ask img{filter:drop-shadow(0 2px 5px #0003)}#ask{min-height:44px}
+@media(max-width:800px) and (orientation:portrait){header{height:62px}footer{height:56px}#copy,.dark #copy{width:92%;left:4%;top:11%;transform:none;text-align:center}.dark #copy{top:auto;bottom:11%}#copy p,.dark #copy p{font-size:16px;margin:8px auto 14px;max-width:24em}.dark h1{font-size:8vw}.cta{font-size:16px;padding:10px 16px}#kicker{display:none}#veil{background:linear-gradient(#081e2bba,transparent 22%,transparent 43%,#041722ed 70%,#061f27)}.house span{font-size:29px;padding:4px 6px}}
+@media(max-height:500px) and (orientation:landscape){#copy p{font-size:14px;margin:8px 0}.cta{font-size:14px;padding:8px 12px}#kicker{display:none}}
+#watch,.dark #ask{display:flex}body:not(.dark) #ask,.dark #watch,.dark #helper{display:none}
+#helper{position:absolute;padding:0;transform-origin:0 0;left:0;top:0;width:240px;height:265px;z-index:580;color:#10302b}
+#helper img{display:block;width:160px;margin:4px auto 0;filter:drop-shadow(0 8px 5px #653d1670);transition:transform .3s}
+#helper:hover img,#helper.look img{transform:rotate(-9deg) translateY(-7px)}
+#bubble{position:relative;background:#fffdf2;border:2px solid #984a1d;border-radius:20px;box-shadow:0 4px 7px #39180b26;display:block;font-size:22px;line-height:1.28;padding:9px 4px;margin-bottom:8px}
+#bubble:after{content:'';position:absolute;background:#fffdf2;bottom:-8px;left:46%;width:14px;height:14px;border:solid #984a1d;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#guidebox .intro{display:flex;align-items:center;gap:15px;margin-bottom:15px}#guidebox .intro img{width:62px}#guidebox h2{margin:6px 0}#guidebox p{font-size:16px}#guidebox .cta{background:#bc3c0d;color:white;margin-top:16px}#suggest h3{font-size:26px;margin:10px 0}#suggest img{width:42%;display:block;margin:auto}
+body:not(.dark) #kicker{display:block;color:#976231;font-size:clamp(13px,1.25vw,19px);letter-spacing:.16em;margin-bottom:13px}
+body:not(.dark) h1{font-size:min(8.5vw,11.6svh);line-height:1.1;font-weight:950;letter-spacing:-.05em}
+strong{display:inline-block;position:relative;isolation:isolate}strong:after{position:absolute;content:'';left:1%;right:-5%;bottom:-.02em;height:.14em;background:#ffbe34;transform:rotate(-3deg);z-index:-1;border-radius:100% 30% 60% 25%}
+body:not(.dark) #copy p{font-size:clamp(15px,1.5vw,24px);margin-top:1.5em}
+#view{background:radial-gradient(ellipse at 72% 64%,#ffcf87,transparent 57%),linear-gradient(120deg,#fffaf0,#ffefd1)}
+@media(max-width:800px) and (orientation:portrait){
+body:not(.dark) h1{font-size:min(10vw,5.2svh)}body:not(.dark) #kicker{display:none}body:not(.dark) #copy p{margin:11px auto}#watch{padding:5px;font-size:14px}#bubble{font-size:30px}#helper img{width:149px}.house span{font-size:31px}#guidebox .intro img{width:40px}#guidebox h2{font-size:19px}#guidebox .intro p{font-size:14px}#choices img{width:42px}}
+@media(max-height:520px){body:not(.dark) #kicker{display:none}body:not(.dark) #copy p{margin:10px 0}}
+
+body:not(.dark) #copy{top:3.4svh;left:0;width:100%;text-align:center;transform:none}
+body:not(.dark) #heading{font-size:min(4.85vw,8.35svh);white-space:nowrap;line-height:1.16}
+body:not(.dark) #copy p{margin:1.6svh 0 0;font-size:clamp(15px,1.35vw,23px);letter-spacing:.08em}
+body:not(.dark) #action,body:not(.dark) #kicker{display:none}
+body:not(.dark) footer button{background:#fff6e5ef;color:#153531;padding:8px 17px;border-radius:24px;box-shadow:0 3px 15px #60380020}
+body:not(.dark) footer #next{color:white;background:#bf410d}
+#land{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#helper{height:274px;touch-action:manipulation;will-change:transform}
+#walker{display:block;position:relative;width:158px;height:194px;margin:10px auto 0;isolation:isolate}
+#walker img{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;filter:none;transition:none;transform:none}
+#walker:after{content:"";position:absolute;bottom:0;left:10%;width:79%;height:10%;background:#58210766;filter:blur(6px);border-radius:50%;z-index:-1}
+#walker .body{transform-origin:50% 78%}
+#walker .footA{transform-origin:34% 80%}
+#walker .footB{transform-origin:75% 87%}
+#helper.look #bubble,#helper:hover #bubble{background:#ffedb3}
+#helper.look #bubble:after,#helper:hover #bubble:after{background:#ffedb3}
+#helper #walker{position:absolute;top:69px;left:41px;margin:0}
+#bubble{position:absolute;left:50%;bottom:210px;transform:translateX(-50%);width:max-content;white-space:pre;font-size:29px;line-height:1.32;padding:11px 20px;margin:0}
+#helper:not(.look) #bubble::first-line{color:#a33d17;font-size:.92em}
+#bubble:after{left:calc(50% - 7px)}
+@media(max-aspect-ratio:122/100){#bubble{font-size:32px;padding-inline:14px;left:53%}#bubble:after{left:calc(48% - 7px)}}
+@media(max-width:1000px){body:not(.dark) #copy{top:max(60px,8svh)}body:not(.dark) #heading{font-size:min(8.6vw,7svh)}body:not(.dark) #copy p{margin-top:1svh;font-size:14px}body:not(.dark) footer button{font-size:13px;padding:7px 11px}}
+@media(max-height:540px) and (orientation:landscape){body:not(.dark) #copy{top:3svh}body:not(.dark) #copy p{display:none}body:not(.dark) #heading{font-size:4.1vw}body:not(.dark) #watch{display:none}}
+#studio:not([hidden]){position:fixed;inset:11% 4% 10%;z-index:6;display:grid;grid-template-columns: minmax(0,1.86fr) minmax(0,1fr);gap:3vw;align-items:center;overflow:auto;color:#fff6db;animation:tune .48s ease-out}
+@keyframes tune{from{opacity:0;transform:translateY(20px)}}
+.broadcast #copy,.broadcast #stage{visibility:hidden}.broadcast #veil{background:radial-gradient(ellipse at 25% 45%,#9e541a80,#041d25ed 71%)}
+#station{padding:6px 0;max-width:min(100%,117svh);width:100%;margin:auto}
+#tv{--rim:#eac18a;--case:linear-gradient(150deg,#d96a45,#8f220e);--radius:28px;position:relative;isolation:isolate;background:var(--case);border:4px solid var(--rim);border-radius:var(--radius);padding:2.45%;display:flex;gap:2.2%;box-shadow:inset 0 3px 3px #fffffd70,inset 0 -6px 5px #0005,0 8px 0 #301e1c,0 25px 34px #0008;align-items:stretch}
+.tube{position:relative;flex:1;min-width:0;align-self:center;border:clamp(4px,.55vw,10px) solid #221e1c;border-radius:8% / 12%;background:black;box-shadow:0 0 0 3px #c09e71,0 0 0 6px #291b16,inset 0 0 19px #000;overflow:hidden}
+.tube:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(148deg,#fffc 0%,#fff1 8%,transparent 26%);box-shadow:inset 0 0 13px #0007}
+#film{display:block;width:100%;aspect-ratio:16/9;max-height:none;object-fit:contain}
+.panel{width:clamp(68px,10.7%,104px);flex:none;display:flex;flex-direction:column;align-items:center;gap:clamp(5px,1svh,12px);background:#171a18c9;border:2px solid var(--rim);border-radius:9px;padding:1.4% 0;color:var(--rim)}
+.dial{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:4px 0;width:100%;font-size:clamp(12px,1.03vw,16px);line-height:1.2;white-space:nowrap;border-radius:8px;color:#fff0cb}
+.dial i{display:block;width:62%;aspect-ratio:1;border-radius:50%;position:relative;flex:none;background:radial-gradient(circle,transparent 59%,#46240975 62%,#fff5bd 68%,#73481d 70%),conic-gradient(from 20deg,#785132,#ffedaa,#855027,#ffeec2,#9f7244,#ffdf90,#785132);box-shadow:0 3px 4px #000a,0 0 0 2px #251c16,inset 0 0 0 1px #ffd690;transform:rotate(-46deg);transition:transform .32s cubic-bezier(.24,1.55,.5,1)}
+.dial i:before{content:"";position:absolute;inset:10% 43%;background:linear-gradient(90deg,#5b381a,#ffe49f 28%,#ca974b 70%,#583312);border-radius:4px;box-shadow:1px 1px 2px #422106}
+.dial i:after{content:"";position:absolute;top:11%;left:44%;width:12%;aspect-ratio:1;border-radius:50%;background:#512715}
+.dial.on i{transform:rotate(46deg)}
+.dial.on i:after{background:#fffde1;box-shadow:0 0 4px 2px #ffb300}
+.dial:hover{filter:brightness(1.16);text-decoration:none}
+.dial:active i{scale:.91}
+.dial:focus-visible{outline:3px solid white;outline-offset:1px;box-shadow:0 0 0 5px #391c0a}
+.dial:disabled{cursor:default;filter:saturate(.52)}
+.dial:disabled span{display:none}
+#sound span{min-inline-size:4em;text-align:center}
+.panel b{color:#ffdb92}
+#tv[data-skin="1"] .panel :is(button,b),#tv[data-skin="4"] .panel :is(button,b){color:#142924}
+#station.empty .panel em{box-shadow:none;background:#542e20}
+@media(prefers-reduced-motion:reduce){.dial i{transition:none}}
+.panel b{font:700 clamp(10px,1vw,16px) serif}.grille{flex:1;width:74%;background:repeating-linear-gradient(#160f0a 0 3px,#ba805c 4px 6px);border-radius:4px}.panel em{width:8px;height:8px;border-radius:50%;background:#ff6029;box-shadow:0 0 8px #ff4200}
+#tv[data-skin="0"]{--case:linear-gradient(#ff9872,#cb2c19 60%,#771305);--rim:#fff0cd;--radius:55px 55px 32px 32px}
+#tv[data-skin="0"] .panel{border-radius:48px}.panel b{white-space:nowrap}
+#tv[data-skin="1"]{--case:repeating-linear-gradient(100deg,#637983,#6f8993 4px,#607881 6px);--rim:#222d33;--radius:7px;flex-direction:row-reverse}
+#tv[data-skin="1"] .panel{background:#e4aa32}.panel .grille{min-height:14px}
+#tv[data-skin="1"] .grille{background:radial-gradient(#161514 43%,transparent 50%) 0 0/6px 6px}
+#tv[data-skin="2"]{--case:linear-gradient(120deg,#f4f1d8,#aca686);--rim:#7b654b;--radius:14px;display:block;padding:2.7% 4% 1.5%}
+#tv[data-skin="2"] .panel{margin-top:2%;width:100%;height:clamp(44px,5.6svh,56px);flex-direction:row;padding:0 4%;gap:3%}
+#tv[data-skin="2"] .dial{flex-direction:row;width:auto;height:100%;gap:10px;padding:0 6px}#tv[data-skin="2"] i{width:auto;height:72%}#tv[data-skin="2"] .grille{background:repeating-linear-gradient(90deg,#110e09 0 2px,#bea26d 3px 5px)}
+#tv[data-skin="3"]{--case:repeating-linear-gradient(3deg,#6a321d,#995536 4px,#733721 7px);--rim:#e7ad6c;--radius:18px;flex-direction:row-reverse}
+#tv[data-skin="3"] .panel{background:#322118}.panel em{flex-shrink:0}
+#tv[data-skin="3"] .grille{background:repeating-linear-gradient(90deg,#160e09 0 3px,#986043 4px 7px)}
+#tv[data-skin="4"]{--case:linear-gradient(145deg,#9eecce,#218c78 60%,#125751);--radius:9% / 16%;--rim:#ffefd2;padding:2.8%}
+#tv[data-skin="4"] .panel{background:none;border:none;justify-content:center}#tv[data-skin="4"] .grille{width:87%;aspect-ratio:1;border-radius:50%;flex:none;background:radial-gradient(#063732 38%,#ffedc4 42%) 0 0/5px 5px}
+#tv[data-skin="5"]{--case:linear-gradient(135deg,#70371c,#31160d);--radius:23px;--rim:#f8ca72;padding:clamp(25px,3.6%,44px) 2.5%;outline:1px solid #4a2519}
+#tv[data-skin="5"]:before{content:'';position:absolute;inset:3px;border-radius:15px;pointer-events:none;background:radial-gradient(circle,#fffee0 0 2px,#ffb539 3px,transparent 6px) 0 0/20px 16px repeat-x,radial-gradient(circle,#fffee0 0 2px,#ffb539 3px,transparent 6px) left bottom/20px 16px repeat-x;filter:drop-shadow(0 0 3px orange)}
+#tv[data-skin="5"] .panel{border-radius:4px;background:#172929}
+#tv[data-skin="5"] .grille{background:repeating-linear-gradient(90deg,#bc9557 0 2px,#191810 3px 6px)}
+#skins,.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#skins{justify-content:center;margin-top:26px}#skins button,.tools button:not(.cta){padding:7px 10px;border:1px solid #ffffff59;border-radius:8px;font-size:14px}#skins button[aria-pressed=true]{background:#ffda87;color:#221818}
+.tools{margin-top:13px}.tools small{margin-left:auto;color:#efe0c4;font-size:13px}
+#serviceTitle{font-size:clamp(26px,3.5vw,59px);margin-bottom:13px}#activity p{max-width:24em;margin-bottom:16px}
+#report{background:#fff6dd;color:#132e29;padding:12px 17px;border-radius:14px;line-height:1.55;font-size:clamp(14px,1.15vw,19px)}#report div{border-top:1px solid #503b212b;padding:6px 0}#report b{display:block;margin-bottom:5px}#report span{display:inline-block;width:5.6em;color:#b64814;letter-spacing:.05em}
+#report .alert{color:#a93412;font-weight:bold}#activity .example{margin:0}
+@media(max-width:820px) and (orientation:portrait){#studio:not([hidden]){inset:61px 4% 55px;display:flex;flex-direction:column;gap:14px;align-items:stretch;justify-content:safe center}#station{margin:0 auto;max-width:480px}#skins{gap:4px;margin-top:16px}#skins button,.tools button:not(.cta){font-size:13px;padding:6px 8px}.tools{margin-top:7px}#serviceTitle{font-size:24px;margin-bottom:4px}#activity p{font-size:14px;margin-bottom:6px}#report{padding:8px 12px}#report div{padding:3px 0}#tv[data-skin="5"]:before{inset:1px;background-size:15px 11px}#studio{overscroll-behavior:contain}}
+#lights{width:100%;height:100%}
+#timebox{left:65%;bottom:11%}
+@media(max-width:820px) and (orientation:portrait){
+#timebox{left:auto;right:4%;bottom:17%}
+#skins{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:14px}
+#skins button{padding:5px 2px}
+#studio:not([hidden]){gap:9px;inset:58px 4% 54px}
+#station{padding:0}
+#report{font-size:14px}
+#activity .cta{font-size:15px;padding:8px 12px}
+#experience{padding-bottom:4px}
 }
-/* hero */
-.hero{padding:88px 0 96px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center}
-.hero-txt{display:flex;flex-direction:column;gap:28px}
-.hero h1{font-size:clamp(32px,4.7vw,56px);line-height:1.22;letter-spacing:-.01em}.hero h1 span,.hero h1 em{display:block}
-.hero h1 em{font-style:normal;color:var(--acc)}
-.hero p.lead{font-size:20px;color:var(--muted);max-width:30em}
-.ctas{display:flex;flex-wrap:wrap;gap:12px}
-.scope{font-size:15px;color:var(--muted)}
-.hero-art{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 40px rgba(60,20,30,.12))}
-.hero-art .card{fill:var(--card);stroke:var(--rule);stroke-width:1.5}
-.hero-art .tint{fill:var(--tint)}.hero-art .acc{fill:var(--btn)}.hero-art .bub{fill:var(--bub)}.hero-art .bar{fill:var(--rule)}
-.hero-art .ok{fill:var(--ok)}.hero-art .warn{fill:var(--warn)}.hero-art .okbg{fill:var(--okbg)}.hero-art .okstroke{stroke:var(--okt)}
-.hero-art .t{font:13px "Noto Sans TC",sans-serif;fill:var(--ink)}.hero-art .b{font-weight:700;font-size:14px}.hero-art .s{font-size:11px}.hero-art .m{fill:var(--muted)}.hero-art .w{fill:#fff}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:48px}.hero{padding:48px 0 64px}section{padding:80px 0}.hero p.lead{font-size:18px}}
-/* split layout */
-.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:72px;align-items:start}
-.split>.hd{position:sticky;top:112px;display:flex;flex-direction:column;gap:16px}
-@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr);gap:32px}.split>.hd{position:static}}
-/* pains */
-.eye{font-size:14px;font-weight:700;letter-spacing:.04em;color:var(--acc)}
-.head.c{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:48px}
-.box{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:28px}
-.ib{width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--acc);display:grid;place-items:center;flex:none}
-.pains .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
-.pains .box{grid-column:span 2;display:flex;flex-direction:column;gap:16px;font-size:18px}
-.pains .box:nth-child(n+4){grid-column:span 3}
-@media(max-width:860px){.pains .grid{grid-template-columns:minmax(0,1fr)}.pains .box,.pains .box:nth-child(n+4){grid-column:auto;flex-direction:row;align-items:flex-start;padding:20px}}
-/* services */
-.plans{background:var(--card)}
-.plans .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:56px}
-.plans .top .note{font-size:18px}
-.trial{margin-top:20px;padding:18px 22px;border-radius:14px;background:var(--tint);color:var(--ink);font-size:16px}
-.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}
-.svc{display:flex;gap:16px;padding:32px 0;border-top:1px solid var(--rule)}
-.svc h3{font-size:22px;margin-bottom:8px}
-.svc p{color:var(--muted);font-size:16px}
-.demo{margin:56px 0 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding:32px;border-radius:24px;background:var(--bg);border:1px solid var(--rule)}
-.demo video{width:100%;aspect-ratio:16/9;height:auto;display:block;border-radius:14px;background:var(--bub)}
-.demo h3{font-size:26px;margin-bottom:10px}
-.demo p{color:var(--muted)}
-.demo .cap{font-size:14px;margin-top:12px}
-.more{margin-top:40px;color:var(--muted)}
-@media(max-width:960px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.plans .top{grid-template-columns:minmax(0,1fr);gap:20px}}
-@media(max-width:700px){.sgrid{grid-template-columns:minmax(0,1fr)}.demo{grid-template-columns:minmax(0,1fr);padding:20px;gap:24px}}
-/* cases */
-.cases .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:48px}
-.case{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;padding:40px 0;border-top:1px solid var(--rule)}
-.case:last-child{border-bottom:1px solid var(--rule)}
-.case .ch{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.case h3{font-size:clamp(24px,3vw,32px)}
-.lab{font-size:14px;color:var(--muted)}
-.case dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.case dt{font-size:14px;font-weight:700;color:var(--acc);margin-bottom:8px}
-.case dd{margin:0;font-size:16px}
-@media(max-width:960px){.case{grid-template-columns:minmax(0,1fr);gap:24px}.case dl{grid-template-columns:minmax(0,1fr);gap:20px}}
-/* steps */
-.steps{background:var(--dark);color:#fff}
-.steps h2{color:#fff;margin-bottom:56px}
-.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;position:relative}
-.steps ol::before{content:"";position:absolute;left:24px;right:24px;top:23px;height:2px;background:#4A3236}
-.steps li{position:relative;display:flex;flex-direction:column;gap:10px}
-.steps .n{width:48px;height:48px;border-radius:50%;background:var(--btn);display:grid;place-items:center;font-weight:700;font-size:18px;border:4px solid var(--dark)}
-.steps li strong{font-size:19px;margin-top:6px}.steps li span:not(.n){color:#DCCDC8;font-size:16px}
-.steps .pay{margin-top:48px;padding-top:24px;border-top:1px solid #4A3236;color:#DCCDC8}
-@media(max-width:860px){.steps ol{grid-template-columns:minmax(0,1fr);gap:24px}.steps ol::before{left:23px;right:auto;top:24px;bottom:24px;width:2px;height:auto}.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;row-gap:4px}.steps .n{grid-row:span 2}.steps li strong{margin-top:0}}
-/* faq */
-.faq details{border-bottom:1px solid var(--rule)}
-.faq .list{border-top:1px solid var(--rule)}
-.faq summary{font-weight:700;font-size:20px;cursor:pointer;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;padding:12px 0}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";width:12px;height:12px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(45deg);transition:transform .25s var(--ease);flex:none;margin-right:6px}
-.faq details[open] summary::after{transform:rotate(-135deg)}
-.faq details p{color:var(--muted);padding:0 0 24px;max-width:36em}
-/* contact */
-.contact{padding-top:0}
-.cbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:72px 72px;border-radius:32px;background:var(--btn);color:#fff}
-.cbox h2{color:#fff;font-size:clamp(32px,4.6vw,52px)}
-.cbox p{color:#F6DADF;font-size:20px;margin-top:14px}
-.cbox .btn{background:#fff;color:var(--btn);border-color:#fff;min-height:60px;padding:0 36px;font-size:18px}
-.cbox .btn:hover{background:#F6DADF;border-color:#F6DADF;color:var(--btnh)}
-.cbtns{display:flex;flex-direction:column;gap:12px;align-items:center}
-.cbtns small{font-size:14px;color:#F6DADF}
-@media(max-width:860px){.cbox{grid-template-columns:minmax(0,1fr);padding:44px 24px;border-radius:24px}.cbtns{align-items:stretch;text-align:center}.contact{padding-top:0}}
-footer{padding:8px 0 56px;color:var(--muted);font-size:14px}
-/* motion */
-.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.js .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.btn,.faq summary::after{transition:none}}
-</style>
-</head>
-<body>
-<a class="skip" href="#top">跳到主要內容</a>
-<header><div class="wrap bar-in">
-  <a class="brand" href="#top"><span class="logo"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span>日日省</a>
-  <nav id="nav" aria-label="主選單"><ul><li><a href="#plans">服務項目</a></li><li><a href="#cases">實作案例</a></li><li><a href="#steps">合作流程</a></li><li><a href="#faq">常見問題</a></li><li class="mcta"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfde3WwBqOxO-SoNaqPaFI5xVfV05bSPQnIUSeBG7UyF5P_Bw/viewform" target="_blank" rel="noopener">免費聊聊你的店</a></li></ul></nav>
-  <a class="btn navcta" href="https://docs.google.com/forms/d/e/1FAIpQLSfde3WwBqOxO-SoNaqPaFI5xVfV05bSPQnIUSeBG7UyF5P_Bw/viewform" target="_blank" rel="noopener">免費聊聊</a>
-  <button class="menu" id="menu" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-</div></header>
-<main id="top">
-<section class="hero"><div class="wrap">
-  <div class="hero-txt">
-    <h1><span>店裡每天重複的小事，</span><span>交給會自己做事的</span><em>小幫手。</em></h1>
-    <p class="lead">給小吃店、門市、服務業。先聊聊你的店，再決定要做什麼。</p>
-    <div class="ctas"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfde3WwBqOxO-SoNaqPaFI5xVfV05bSPQnIUSeBG7UyF5P_Bw/viewform" target="_blank" rel="noopener">免費聊聊你的店</a><a class="btn ghost" href="#cases">看實作案例</a></div>
-    <p class="scope">LINE 自動回覆・評論日報・線上排班・營收庫存</p>
-  </div>
-  <div><svg class="hero-art" viewBox="0 0 532 500" role="img" aria-label="示意畫面：LINE 自動回覆對話、今日評論整理卡片和排班更新通知">
-  <rect x="30" y="20" width="250" height="450" rx="34" class="card"/>
-  <path d="M64 20 H246 A34 34 0 0 1 280 54 V88 H30 V54 A34 34 0 0 1 64 20 Z" class="tint"/>
-  <circle cx="68" cy="56" r="16" class="acc"/>
-  <path d="M61 56l5 5 9-10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="94" y="52" class="t b">店長小幫手</text>
-  <text x="94" y="71" class="t s m">自動回覆中</text>
-  <rect x="50" y="112" width="160" height="40" rx="14" class="bub"/>
-  <text x="64" y="137" class="t">請問今天有營業嗎？</text>
-  <rect x="86" y="168" width="176" height="84" rx="14" class="acc"/>
-  <text class="t w"><tspan x="100" y="193">有喔！營業時間和菜單</tspan><tspan x="100" y="214">都在這裡，要訂位請直</tspan><tspan x="100" y="235">接回覆人數和時間。</tspan></text>
-  <rect x="50" y="268" width="120" height="40" rx="14" class="bub"/>
-  <text x="64" y="293" class="t">好，謝謝！</text>
-  <rect x="268" y="248" width="246" height="196" rx="20" class="card"/>
-  <text x="290" y="280" class="t b">今日評論整理</text>
-  <text x="290" y="300" class="t s m">每天自動傳到老闆的 LINE</text>
-  <circle cx="300" cy="318" r="5" class="ok"/><rect x="314" y="313" width="140" height="10" rx="5" class="bar"/><circle cx="300" cy="348" r="5" class="ok"/><rect x="314" y="343" width="110" height="10" rx="5" class="bar"/><circle cx="300" cy="378" r="5" class="warn"/><rect x="314" y="373" width="150" height="10" rx="5" class="bar"/><circle cx="300" cy="408" r="5" class="ok"/><rect x="314" y="403" width="90" height="10" rx="5" class="bar"/>
-  <rect x="300" y="110" width="214" height="62" rx="16" class="card"/>
-  <circle cx="330" cy="141" r="14" class="okbg"/>
-  <path d="M323 141l5 5 9-9" fill="none" class="okstroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="354" y="137" class="t b">排班表已更新</text>
-  <text x="354" y="156" class="t s m">大家看同一份</text>
-  <text x="290" y="488" class="t s m">示意畫面</text>
-</svg></div>
-</div></section>
-<section class="pains"><div class="wrap">
-  <div class="head c"><span class="eye">老闆的日常</span><h2>你是不是也這樣？</h2></div>
-  <div class="grid reveal"><div class="box"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><p>客人一直在 LINE 問營業時間、菜單、能不能訂位，忙的時候回不完。</p></div><div class="box"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><p>排班靠群組喊，有人換班沒講清楚，臨時少人。</p></div><div class="box"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1 5.5L12 16.4 7.1 19l1-5.5L4 9.7 9.6 9z"/></svg></span><p>Google 上有人留負評，過了好幾天才發現。</p></div><div class="box"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><p>每天收完帳只知道今天賺多少，不知道哪樣賣最好、什麼快沒貨。</p></div><div class="box"><span class="ib"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l2-5h12l2 5"/><path d="M5 9v11h14V9"/><path d="M4 9h16"/><path d="M10 20v-5h4v5"/></svg></span><p>想要一個像樣的網站讓客人線上訂，又怕很貴、很難弄。</p></div></div>
-</div></section>
-<section class="plans" id="plans"><div class="wrap">
-  <div class="top"><h2>我可以幫你做的事</h2><div><p class="note">每家店狀況不同，先免費聊聊你的需求，再依要做的內容報價。可以只挑一項，先從小做起。</p><p class="trial">新手期試做中：價格比一般低，換你同意讓我把成果當示範（不放店名）。</p></div></div>
-  <div class="sgrid reveal"><article class="svc"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l2-5h12l2 5"/><path d="M5 9v11h14V9"/><path d="M4 9h16"/><path d="M10 20v-5h4v5"/></svg></span><div><h3>店家形象網站</h3><p>一個介紹你店家的網站，營業時間、菜單、位置，客人一次看清楚。</p></div></article><article class="svc"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-3-2-3 2-3-2-3 2z"/><path d="M9 9h6M9 13h4"/></svg></span><div><h3>網站＋線上訂單</h3><p>客人在網站上下單，訂單自動存進一張表，你打開就看得到。</p></div></article><article class="svc"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><div><h3>庫存與叫貨表</h3><p>用你熟悉的試算表記庫存，快沒貨一眼看出來，叫貨單自動產生。</p></div></article><article class="svc"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div><h3>線上排班表</h3><p>排好的班都存在同一張表，大家看同一份，換班不再對不上。</p></div></article><article class="svc"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1 5.5L12 16.4 7.1 19l1-5.5L4 9.7 9.6 9z"/></svg></span><div><h3>Google 評論整理</h3><p>每天把新的顧客評論整理好，傳到你的 LINE，負評不會漏看。</p></div></article><article class="svc"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><div><h3>LINE 自動回覆</h3><p>客人問營業時間、菜單、能不能訂位，先幫你自動回覆。</p></div></article></div>
-  <figure class="demo reveal"><div><h3>Google 評論整理，實際長這樣</h3><p>每天自動整理新的顧客評論，負評不會漏看。</p><p class="cap note">示範影片・25 秒・課堂實作</p></div><video controls muted playsinline preload="none" poster="videos/review-demo.jpg" aria-label="評論整理示範影片"><source src="videos/review-demo.mp4" type="video/mp4"></video></figure>
-  <p class="more">不在清單上的事也可以聊聊，看看能不能自動化。</p>
-</div></section>
-<section class="cases" id="cases"><div class="wrap">
-  <div class="head"><h2>我做過的小幫手</h2><p class="note">皆為課堂實作，使用示範資料</p></div>
-  <article class="case reveal"><div class="ch"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>LINE 店長小幫手</h3><span class="lab">課堂實作・示範資料</span></div>
-<dl><div><dt>老闆的困擾</dt><dd>客人的訊息回不完，同樣的問題一天被問好幾次。</dd></div><div><dt>我做了什麼</dt><dd>一個接在 LINE 上的小幫手，收到客人訊息會自動回覆。</dd></div><div><dt>幫你省下</dt><dd>不用一直盯著手機回同樣的問題。</dd></div></dl></article><article class="case reveal"><div class="ch"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1 5.5L12 16.4 7.1 19l1-5.5L4 9.7 9.6 9z"/></svg></span><h3>Google 評論每日報告</h3><span class="lab">課堂實作・示範資料</span></div>
-<dl><div><dt>老闆的困擾</dt><dd>評論一多就看不完，負評常常晚了才發現。</dd></div><div><dt>我做了什麼</dt><dd>每天自動整理新的顧客評論，用 LINE 傳一份報告給老闆。</dd></div><div><dt>幫你省下</dt><dd>不用每天自己上網翻評論。</dd></div></dl></article><article class="case reveal"><div class="ch"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><h3>線上排班表</h3><span class="lab">課堂實作・示範資料</span></div>
-<dl><div><dt>老闆的困擾</dt><dd>班表改來改去，每個人看到的版本不一樣。</dd></div><div><dt>我做了什麼</dt><dd>一個網頁排班表，排好的班都存在同一張表裡；另外也做了能一起算薪資的 Excel 版。</dd></div><div><dt>幫你省下</dt><dd>大家看同一份班表，少掉來回確認。</dd></div></dl></article><article class="case reveal"><div class="ch"><span class="si"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><h3>營收與庫存一頁看懂</h3><span class="lab">課堂實作・示範資料</span></div>
-<dl><div><dt>老闆的困擾</dt><dd>帳本一堆數字，看不出哪樣賣得好、什麼該補貨。</dd></div><div><dt>我做了什麼</dt><dd>一個畫面看銷售和庫存；Excel 按一個鍵就能產出銷售日報和叫貨單。</dd></div><div><dt>幫你省下</dt><dd>收完帳不用再自己整理表格。</dd></div></dl></article>
-</div></section>
-<section class="steps" id="steps"><div class="wrap">
-  <h2>先聊需求，從小做到大</h2>
-  <ol><li><span class="n">1</span><strong>免費聊需求</strong><span>填表單說說你的店，和最讓你煩的事。</span></li><li><span class="n">2</span><strong>看店的狀況</strong><span>了解你現在怎麼做，找出最值得先做的一件。</span></li><li><span class="n">3</span><strong>報價</strong><span>說清楚做什麼、多少錢、多久完成，你同意了再開始。</span></li><li><span class="n">4</span><strong>開始做</strong><span>先做小版本給你試用，最多修改 2 次，再正式上線、教你和員工怎麼用。</span></li><li><span class="n">5</span><strong>上線之後</strong><span>上線後 2 週內免費調整，之後需要修改按次報價。</span></li></ol>
-  <p class="pay">收款方式：先收 50% 訂金，驗收後再收尾款。</p>
-</div></section>
-<section class="faq" id="faq"><div class="wrap split">
-  <div class="hd"><h2>開始之前</h2></div>
-  <div class="list"><details><summary>我完全不懂電腦也可以嗎？</summary><p>可以。盡量用你本來就在用的 LINE 和試算表，我會教到你會用。</p></details><details><summary>每個月會不會要付很多錢？</summary><p>我會先用免費工具，真的需要付費的地方會事先講清楚原因和費用。</p></details><details><summary>可以只做一小部分嗎？</summary><p>可以，先挑一項最煩的事開始，用了覺得有幫助再加。</p></details></div>
-</div></section>
-<section class="contact" id="contact"><div class="wrap"><div class="cbox">
-  <div><h2>想讓店裡輕鬆一點？</h2><p>先聊聊你最煩的那件事，不用懂電腦。</p></div>
-  <div class="cbtns"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfde3WwBqOxO-SoNaqPaFI5xVfV05bSPQnIUSeBG7UyF5P_Bw/viewform" target="_blank" rel="noopener">填表單聊聊你的店</a><small>大約 2 分鐘，不用加好友</small></div>
-</div></div></section>
-</main>
-<footer><div class="wrap">© 日日省　｜　網站上的案例皆為課堂實作，使用示範資料</div></footer>
-<script>{
-document.documentElement.classList.add('js');
-const m=document.getElementById('menu'),n=document.getElementById('nav');
-const set=o=>{n.classList.toggle('open',o);m.setAttribute('aria-expanded',o);m.setAttribute('aria-label',o?'關閉選單':'開啟選單')};
-m.addEventListener('click',()=>set(!n.classList.contains('open')));
-n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);m.focus()}});
-const els=document.querySelectorAll('.reveal');
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));
-}</script>
-</body>
-</html>
+@media(max-height:710px) and (orientation:portrait){
+#station{max-width:320px}
+#studio:not([hidden]){gap:5px}
+#report div{padding:2px 0}
+#activity p{font-size:13px}
+#serviceTitle{font-size:21px}
+}
+@media(prefers-reduced-motion:no-preference){
+body:not(.dark) .house:is(:hover,:focus-visible) i{animation:pop .32s ease-out,lift 1.65s .32s infinite ease-in-out}
+@keyframes lift{50%{translate:-50% -10px}}
+}
+.dark #timebox{display:none}
+#timebox{display:flex;align-items:center;gap:8px;position:absolute;bottom:12%;left:67%;z-index:4;background:#fff9e4ee;padding:6px 13px;border-radius:30px;box-shadow:0 4px 14px #43190033;font-size:14px;color:#5e3716}
+#timebox b{font-size:20px;line-height:1.25}#land{transition:filter 1.2s}
+.dusk:not(.dark) #land{filter:brightness(.49) saturate(1.15) hue-rotate(174deg)}
+.dusk:not(.dark){color:#ffedbe}.dusk:not(.dark) strong{color:#ffce58}
+.dusk:not(.dark) .house img{filter:drop-shadow(0 9px 12px #000b) drop-shadow(0 0 10px #ffa622bb) saturate(1.16)}
+.dusk:not(.dark) .house span{color:#402419}
+.house img{transition:filter .4s,translate .3s,scale .35s,rotate .4s}
+body:not(.dark) .house:is(:hover,:focus-visible) img{scale:1.09;rotate:var(--turn,0deg);filter:drop-shadow(0 12px 10px #743a16a3) drop-shadow(0 0 6px #ffcf44);translate:0 -8px}
+.house i{display:none}
+body:not(.dark) .house:is(:hover,:focus-visible) i{display:block;position:absolute;top:22%;left:50%;translate:-50%;font-size:25px;white-space:nowrap;background:#063831;color:#ffecb1;padding:5px 16px;border-radius:18px;font-style:normal;pointer-events:none;animation:pop .35s ease-out}
+@keyframes pop{from{transform:translateY(18px) scale(.6);opacity:0}}
+#lights{position:absolute;inset:0;pointer-events:none}.dark #lights{display:none}
+#walker{pointer-events:none}
+@media(max-width:820px) and (orientation:portrait){#timebox{left:auto;right:2%;bottom:10.5%;font-size:clamp(11px,3.25vw,13px);padding:6px 1.4vw;gap:2px}}
+#venue{position:relative;display:block;width:min(45svh,95%);height:32svh;background:radial-gradient(ellipse,#ffb44d55,transparent 71%);border:0;padding:0;margin:0 auto 5px;container-type:size}
+#venue .model,#stillShop{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 6px 5px #0006)}
+#venue .model{opacity:0}
+#serviceTitle{font-size:clamp(22px,min(3vw,5svh),48px);margin-bottom:5px}
+#activity p{margin-bottom:10px}
+@media(max-width:820px) and (orientation:portrait){
+#venue{float:right;width:29%;height:min(12svh,26vw);margin:0 0 5px 5px}
+#serviceTitle{padding-top:1svh}
+#report{clear:both}
+#skins{display:flex;flex-wrap:nowrap;overflow:auto;scrollbar-width:none;justify-content:flex-start}
+#skins button{flex:1 0 auto;padding:6px}
+#activity p{margin-bottom:4px}
+}
+@media(max-height:720px) and (orientation:portrait){#venue{height:10svh}#serviceTitle{padding:0}}
+
+.house .model{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 12px 9px #32190870)}
+.house.modeled img{visibility:hidden}
+#activity .example{padding:12px 16px;clear:both}
+#activity .row{margin:4px 0}
+#activity .result{margin-top:8px;padding-top:8px}
+#activity .small{padding:8px 11px}
+#activity .cta{padding:9px 16px;font-size:16px}
+#homeLink{display:none}
+.dark #homeLink{display:inline-flex;align-items:center;gap:10px;color:#ffe3a4;font-weight:700;min-height:44px}
+#homeLink kbd{border:1px solid #ffe3a477;padding:2px 6px;border-radius:5px;font-size:12px}
+@media(max-width:740px){
+ .dark .brand,.dark #homeLink kbd{display:none}
+ .dark #homeLink{font-size:14px;margin-right:auto}
+ .dark footer button{padding:7px 8px;font-size:12px}
+ #activity .example{padding:9px 12px}
+}
+#station.empty #film{visibility:hidden}
+
+#station.empty .tube{background:radial-gradient(ellipse at 50% 42%,#293132,#101416 85%)}
+@media(orientation:landscape){
+ #tv[data-skin="2"]{max-width:min(107svh,calc(139svh - 265px));margin-inline:auto}
+}
+@media(max-width:820px) and (orientation:portrait){
+ #station{max-width:min(100%,57svh)}
+ #tv[data-skin]{display:block;padding:12px 12px 6px;border-radius:21px}
+ #tv[data-skin="5"]{padding:18px 12px 11px}
+ #tv[data-skin] .panel{flex-direction:row;width:100%;height:46px;gap:8px;margin-top:9px;padding:0 9px;border-radius:10px}
+ #tv[data-skin] .dial{width:auto;height:100%;padding:0 3px;flex-direction:row;gap:7px;font-size:13px}
+ #tv[data-skin] .dial i{width:30px;height:30px}
+ #tv[data-skin] .grille{flex:1;height:16px;border-radius:3px}
+ #tv[data-skin] .panel b{font-size:11px}
+ #tv[data-skin] .panel em{flex:none}
+ #skins{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
+ #skins button{font-size:13px}
+}
+@media(max-width:360px){#tv[data-skin] .panel b{display:none}}
+@media(orientation:landscape) and (max-height:600px){
+ #tv[data-skin] .panel b,#tv[data-skin] .grille{display:none}
+ #tv[data-skin] .panel{gap:4px;justify-content:center}
+ #tv[data-skin] .dial i{width:29px;height:29px}
+ #skins button{font-size:12px;padding:4px}
+}
+@media(max-height:750px) and (orientation:portrait){
+ #skins{display:flex;overflow-x:auto;gap:3px;margin-top:12px}
+ #skins button{font-size:12px;padding:6px 2px;flex:1 0 auto}
+ #studio:not([hidden]){justify-content:safe center}
+ #report{padding:5px 10px;line-height:1.4}
+ #report b{margin-bottom:2px}
+ #activity p{line-height:1.35}
+ #reviewsUI .tools{margin-top:5px}
+ #tv[data-skin] .panel{margin-top:7px}
+}
+#tv[data-skin="4"] .panel .dial span{background:#103932;color:#fff7d6;padding:3px 5px;border-radius:5px}
+
+.little-timer{display:block;position:relative;height:43px;aspect-ratio:375/460;pointer-events:none;isolation:isolate}
+#ask .little-timer img,#rooftopTimer img{position:absolute;inset:0;width:100%;height:100%;margin:0;transform-origin:45% 80%}
+.little-timer:before{content:"";position:absolute;bottom:0;left:6%;width:75%;height:7%;border-radius:50%;background:#26140485;filter:blur(1.3px)}
+#rooftopTimer{position:fixed;z-index:8;bottom:100%;left:0;display:none}
+.broadcast #rooftopTimer.on{display:block}
+@media(max-width:800px){#ask .little-timer{height:32px}}
+@media(prefers-reduced-motion:reduce){#rooftopTimer.on{visibility:hidden}}
+#studio.orderShop #experience{min-width:0;display:grid;grid-template-columns:1fr 39%;align-items:center;row-gap:10px}
+#studio.orderShop #venue{grid-column:2;grid-row:1;width:100%;height:min(20svh,13vw);margin:0}
+#studio.orderShop #serviceTitle{grid-column:1;grid-row:1;font-size:clamp(20px,2vw,38px);line-height:1.28;margin:0;padding:0;text-wrap:balance}
+.orderShop #serviceTitle:after{content:attr(data-cue);display:block;font-size:clamp(14px,1.12vw,19px);font-weight:500;color:#ffdfa6;line-height:1.5;margin-top:8px}
+.orderShop #activity{grid-column:1/-1}
+#activity .shopSlip{background:#fff8e8;color:#203d36;border-radius:13px;box-shadow:0 7px 0 #b48a56,0 15px 25px #170c0633;overflow:clip;border:0;font-size:clamp(14px,1.1vw,18px);padding:0 clamp(14px,1.35vw,24px) 13px;line-height:1.45;position:relative;font-variant-numeric:tabular-nums}
+.shopSlip:before{content:"";display:block;background:repeating-linear-gradient(105deg,#b23b21 0 13px,#ffedcd 13px 26px);height:7px;margin:0 -30px}
+.shopSlip:focus{outline:none}
+.shopSlip :is(button,a){font-size:inherit;line-height:1.35}
+.shopSlip :is(button,a):focus-visible{outline:3px solid #bf3e1b;outline-offset:2px}
+.shopSlip button:disabled{cursor:default;opacity:.45}
+.shopSlip :is(.slipHead,.dishLine,.slipFoot,.counter,.pickup,.again){display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shopSlip .slipHead{padding:11px 0 9px;border-bottom:1px dashed #c5a781}
+.shopSlip .slipHead strong{font-size:1.25em;letter-spacing:.04em}
+.shopSlip .slipHead b{color:#aa391e;font-size:.96em}
+.shopSlip .dishLine{padding:12px 0}
+.shopSlip .dish{width:20%;max-width:86px}
+.shopSlip .dishLine strong{font-size:1.15em}
+.shopSlip small{display:block;font-size:.92em;color:#68543d}
+.shopSlip .counter{margin-left:auto}
+.shopSlip .counter button{width:2.55em;height:2.55em;padding:0;background:#f3e6cf;border-radius:50%;font-size:1.1em}
+.shopSlip .pickup button,.shopSlip .secondary,.shopSlip .choice{padding:8px 10px;border:1px solid #ccba99;border-radius:8px;background:#fffdf6}
+.shopSlip .pickup button{flex:1;padding:8px 0}
+.shopSlip .pickup button[aria-pressed=true]{background:#145548;color:#fff;border-color:#145548}
+.shopSlip .slipFoot{border-top:1px dashed #c5a781;padding-top:12px;margin-top:13px}
+.shopSlip .slipFoot>b{font-size:1.15em}
+.shopSlip .primary{background:#b53919;color:white;display:inline-block;border-radius:24px;padding:11px 16px;text-decoration:none;box-shadow:inset 0 -3px #84290d}
+.shopSlip .secondary{color:#155547;padding:10px 12px}
+.shopSlip .plain{padding:5px 0;font-size:.94em;text-decoration:underline;text-underline-offset:3px}
+.shopSlip .notice{margin:9px 0;color:#166148;font-weight:bold}
+.shopSlip .request{margin-top:10px;background:#f6e6cc;padding:8px 10px;border-radius:10px}
+.shopSlip .ledger{max-height:10em;overflow:auto;position:relative}
+.shopSlip table{width:100%;border-collapse:collapse;text-align:left}
+.shopSlip :is(td,th){padding:.33em .44em}
+.shopSlip th{background:#254d45;color:#fff7e8;position:sticky;top:0}
+.shopSlip .mine{background:#ffe09a;font-weight:bold;color:#72280b}
+.shopSlip .history{margin-top:5px}
+.shopSlip .again{margin-top:6px;margin-bottom:-6px}
+.shopSlip h3{margin:12px 0 8px;font-size:1.18em;line-height:1.4}
+.shopSlip .choice{display:flex;justify-content:space-between;width:100%;margin:8px 0;padding:10px 12px}
+.shopSlip .choice:hover{border-color:#b53919}
+#activity .shopSlip p{max-width:none;font-size:inherit;line-height:1.55;margin:8px 0}
+.shopSlip p+p{color:#185246;font-weight:600}
+@media(min-width:821px) and (max-height:780px){
+ #studio.orderShop #venue{height:17svh}
+ .shopSlip .dishLine{padding:8px 0}
+ .shopSlip .slipHead{padding:8px 0}
+}
+@media(max-width:1080px){
+ #studio.orderShop #experience{grid-template-columns:1fr 34%;row-gap:6px}
+ .shopSlip .slipFoot{gap:5px}
+ .shopSlip .primary,.shopSlip .secondary{padding:10px 9px}
+ .shopSlip .counter{gap:4px}
+ .shopSlip .counter button{width:2.2em;height:2.2em}
+}
+@media(max-width:820px) and (orientation:portrait){
+ #studio.orderShop #experience{padding-bottom:10px}
+ #studio.orderShop #venue{height:min(12svh,25vw)}
+ #studio.orderShop #serviceTitle{font-size:22px}
+ .orderShop #serviceTitle:after{margin-top:4px;font-size:13px}
+ .shopSlip .dishLine{padding:8px 0}
+ .shopSlip .slipHead{padding:7px 0}
+ .shopSlip .notice{margin:5px 0}
+ .shopSlip :is(td,th){padding:.22em .4em}
+ .shopSlip .again{margin-top:2px}
+ #studio.orderShop #experience:has([data-step="book"]) #venue{height:9svh}
+ #studio.orderShop #experience:has([data-step="book"]){row-gap:3px}
+ .shopSlip .slipFoot{padding-top:9px;margin-top:9px}
+ #studio.orderShop #skins{display:flex;overflow-x:auto;gap:3px}
+ #studio.orderShop #skins button{font-size:12px;padding:6px 2px}
+}
+@media(max-width:360px),(max-width:920px) and (orientation:landscape){
+ .shopSlip .dish{display:none}
+ .shopSlip .slipFoot{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:no-preference){
+ .shopSlip .mine{animation:arrive .6s ease-out}
+ @keyframes arrive{from{background:#ffa237;opacity:.4}}
+}
+@media(max-height:735px) and (orientation:portrait){
+ #studio.orderShop #station{display:contents}
+ #studio.orderShop #tv{width:min(100%,46svh);margin:3px auto 5px}
+ #studio.orderShop #skins{order:3;margin:0 auto 8px;max-width:100%;flex:none}
+ #studio.orderShop #experience{row-gap:2px}
+ #studio.orderShop #venue{height:8.5svh}
+ #studio.orderShop #serviceTitle{font-size:19px}
+ #studio.orderShop #serviceTitle:after{margin-top:1px}
+ .shopSlip .dishLine{padding:4px 0}
+ .shopSlip .slipHead{padding:5px 0}
+ .shopSlip .slipFoot{padding-top:6px;margin-top:6px}
+}
+.shopSlip{--stripe:#b23b21;--paper:#ffedcd}
+.shopSlip:before{background:repeating-linear-gradient(105deg,var(--stripe) 0 13px,var(--paper) 13px 26px)}
+#service2{--stripe:#40565e;--paper:#ffce65}
+#service3{--stripe:#8f412d;--paper:#f9d899}
+#service4{--stripe:#774027;--paper:#f1cc95}
+#service5{--stripe:#146452;--paper:#b4e9cd}
+#service6{--stripe:#824221;--paper:#ffc553}
+.shopSlip .inventory{display:grid;grid-template-columns:auto 1fr 3.3em;align-items:center;gap:10px;padding:5px 0}
+.inventory output{text-align:right;font-weight:700}
+.inventory input{width:100%;accent-color:#17604f;height:32px;margin:0;min-width:0;cursor:pointer}
+.shopSlip .pickup{margin:10px 0 6px;gap:5px}
+#orders .pickup{margin:0;gap:8px}
+#activity .shopSlip .conflict{color:#a32c11;font-weight:700}
+.shopSlip .storefront{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#20564a;color:#fff4db;padding:12px;border-radius:9px;margin-top:10px;gap:4px}
+.storefront span{font-size:.92em;color:#ffe099}
+.shopSlip .menuPrices{display:grid;grid-template-columns:1fr auto;gap:5px;margin-top:12px}
+.shopSlip .chatLog{display:grid;gap:6px;padding:10px;background:#dbece4;border-radius:10px;margin-top:9px}
+.shopSlip .chatLog div{border-radius:12px;padding:7px 11px;max-width:94%}
+.shopSlip .outgoing{justify-self:end;background:#16624d;color:white;border-bottom-right-radius:2px}
+.shopSlip .incoming{justify-self:start;background:#fffef9;border-bottom-left-radius:2px}
+.shopSlip .ratingList div{display:flex;gap:14px;align-items:center;padding:9px 0}
+.ratingList div+div{border-top:1px solid #dbcbb8}
+.ratingList span{color:#ad4d03;letter-spacing:.08em}
+.shopSlip textarea,.shopSlip .draftText{width:100%;background:#fffcf6;border:1px solid #bba683;border-radius:8px;font:inherit;color:inherit;padding:7px 10px;display:block;resize:vertical;overflow-wrap:anywhere}
+.shopSlip .draftText{max-height:6em;overflow:auto;white-space:pre-wrap}
+.shopSlip .slipFoot{flex-wrap:wrap}
+.shopSlip .slipHead button{color:#165745}
+#activity .shopSlip .pickup button{min-height:38px}
+@media(max-width:400px){
+ #service5 .pickup button{font-size:13px}
+ .shopSlip .slipFoot{gap:4px}
+}
+@media(max-width:350px){
+ #service5 .pickup{display:grid;grid-template-columns:1fr}
+}
+.shopSlip .storefront strong{color:#fff1cc}
+.shopSlip .storefront strong:after{display:none}
+@media(max-width:820px) and (orientation:portrait){
+ #studio.orderShop #experience:has([data-task]) #venue{height:min(9svh,21vw)}
+ #studio.orderShop #experience:has([data-task]){row-gap:3px}
+ .shopSlip .inventory{padding:2px 0}
+ .shopSlip .storefront{margin-top:7px;padding:8px}
+ .shopSlip:not(#orders) .pickup{margin:6px 0 4px}
+ .shopSlip .slipHead{padding:6px 0}
+ #activity .shopSlip:not(#orders) p{margin:6px 0}
+}
+.shopSlip .syncBox{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;text-align:left;background:#d9efe2;color:#124e42;padding:9px 11px;border-radius:8px;border-left:4px solid #18715e;margin-top:9px}
+.shopSlip .syncBox small{color:#285648;font-size:.93em;margin-top:2px}
+.shopSlip .syncBox strong{color:#11483d;white-space:nowrap;font-size:.96em;text-decoration:underline;text-underline-offset:3px}
+.shopSlip .syncBox strong:after{display:none}
+#service2 .syncBox{display:block}
+#service2 [data-task="tryOrder"]{color:#116151}
+#service2[data-step="start"] [data-task="tryOrder"]{margin-top:7px}
+@media(prefers-reduced-motion:no-preference){
+ .syncBox{animation:syncStock .52s ease-out}
+ @keyframes syncStock{from{background:#ffe3a0;transform:translateY(3px)}}
+}
+@media(max-width:820px) and (orientation:portrait){
+ .shopSlip .syncBox{padding:6px 8px;margin-top:6px;font-size:13px}
+ #orders[data-step="book"] .ledger{max-height:8em}
+ #orders[data-step="book"] .slipFoot,#service2 .slipFoot{padding-top:5px;margin-top:6px}
+}
+#studio.orderShop:has(#service2[data-step="deep"] .syncBox) #venue{height:14svh}
+@media(max-width:820px) and (orientation:portrait){
+ #studio.orderShop:has(#service2 .syncBox) #tv{max-width:min(100%,34svh);margin-inline:auto}
+ #studio.orderShop:has(#service2[data-step="deep"] .syncBox) #venue{height:8svh}
+ #studio.orderShop:has(.syncBox):not([hidden]){gap:5px}
+ #studio.orderShop:has(#orders .syncBox) #experience{row-gap:0}
+ #studio.orderShop:has(#orders .syncBox) #venue{height:8svh}
+ #orders[data-step="book"] .notice{margin:3px 0}
+ #orders[data-step="book"] .history{margin-top:2px}
+ #orders[data-step="book"] .slipHead{padding:4px 0}
+ #orders[data-step="book"] .syncBox{margin-top:4px;padding:4px 8px}
+ #orders[data-step="book"] .again{margin-top:0}
+}
+
+#lesson,#launchTour,.onTour #launchTour{display:none}
+#tourAll,#launchTour{align-items:center;justify-content:center;gap:8px;font-weight:800;border-radius:24px;font-size:15px;background:#ffdb76;color:#382508;padding:10px 16px;box-shadow:inset 0 -3px #df9c34}
+#tourAll{display:flex;margin:10px auto 16px;width:100%}
+#studio.orderShop #launchTour{display:flex;grid-column:1/-1;grid-row:2;justify-self:stretch}
+.onTour #studio.orderShop #launchTour{display:none}
+.onTour #studio #station,.onTour #rooftopTimer,.onTour #ask,.onTour footer,.onTour .talk,.onTour #serviceTitle:after{display:none}
+.onTour #studio.orderShop:not([hidden]){
+ inset:11% 5% 5%;margin:auto;max-width:1160px;
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:6%;align-items:center;justify-content:center;
+ overscroll-behavior:contain
+}
+.onTour #studio.orderShop #experience{grid-template-columns:1fr 37%;gap:10px 0;padding:10px 12px 17px;min-width:0}
+.onTour #studio.orderShop #experience #venue{height:clamp(102px,20svh,180px)}
+.onTour #studio.orderShop #serviceTitle{font-size:clamp(21px,2.5vw,36px)}
+.onTour #lesson{display:flex;flex-direction:column;align-items:stretch;gap:18px;color:#fff6da;padding:12px}
+.onTour #veil{background:radial-gradient(ellipse at 25% 63%,#81491c66,#04232bfa 76%)}
+#lessonBar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#lessonCount{font-weight:800;letter-spacing:.05em;color:#ffdc83}
+#lessonExit{font-size:14px;padding:7px 13px;border:1px solid #fff6dc77;border-radius:25px}
+#lessonProgress{display:flex;gap:6px;margin-top:-12px}
+#lessonProgress i{height:4px;border-radius:5px;background:#fff3;flex:1}
+#lessonProgress .passed{background:#ffcc57}
+#speech{position:relative;padding:22px 26px;border-radius:24px;background:#fff8e8;box-shadow:0 6px #d1a367,0 15px 28px #06130f40;color:#123e37}
+#speech:before{content:'';position:absolute;width:23px;height:23px;bottom:-11px;left:22%;transform:rotate(45deg);background:inherit;box-shadow:4px 4px #d1a367}
+#lessonTitle{font-size:clamp(21px,2vw,30px);line-height:1.32;color:#aa371b;margin:0 0 7px}
+#lessonText{font-size:clamp(17px,1.5vw,22px);line-height:1.6;font-weight:600;margin:0}
+#lessonPet{align-self:flex-start;width:fit-content;margin:6px 0 0 7%;transition:margin-left .6s ease}
+#lessonPet .little-timer{height:clamp(110px,24svh,220px)}
+#lessonPet img{position:absolute;inset:0;width:100%;height:100%;transform-origin:45% 80%}
+#lessonPet .footA{transform:translateY(3%)}
+#lessonFinish:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+#lessonFinish button{border-radius:22px;font-size:15px;padding:10px 14px}
+#lessonContinue,#lessonAdvice{color:#fff;background:#af371c}
+#lessonAgain{color:#175045;text-decoration:underline}
+.onTour #activity [data-rest]{opacity:.65}
+.onTour #activity :is(.again,.slipFoot:has([data-do="edit"])){display:none}
+.onTour #activity [data-coach]{position:relative;isolation:isolate;z-index:2;outline:3px solid #ed7314;outline-offset:2px;box-shadow:0 0 0 7px #ffca50aa}
+.onTour #activity [data-coach]:before{content:"";position:absolute;left:50%;top:-21px;margin-left:-10px;border-top:13px solid #b23b15;border-inline:10px solid transparent;filter:drop-shadow(0 -1px 1px #fff6dc);pointer-events:none}
+.onTour #activity [data-do="inventory"]{margin-block:18px 4px}
+.onTour #activity [data-coach="送出"]{margin-top:5px}
+.onTour #activity .slipFoot:has([data-task="deep"]){margin-top:21px}
+.onTour #activity .pickup{margin-block:16px 8px}
+.onTour[data-lesson="6"] #service2 :is(.slipFoot,.pickup){display:none}
+.onTour[data-lesson="6"] #service2 .mine{background:#bdebd0}
+.onTour[data-lesson="6"] #service2 .history{font-weight:bold;color:#0d604c;font-size:1.05em}
+.onTour[data-lesson="2"] #lessonPet,.onTour[data-lesson="4"] #lessonPet{margin-left:12%}
+@media(prefers-reduced-motion:no-preference){
+ #lessonPet .body{animation:timerNod 1.15s ease-in-out infinite alternate}
+ @keyframes timerNod{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-2%)}}
+ .onTour #activity [data-coach]{animation:lightStep 1s ease-in-out infinite alternate}
+ @keyframes lightStep{to{box-shadow:0 0 0 8px #ffbd30aa,0 0 18px 6px #ed92177a}}
+ .onTour #activity [data-coach]:before{animation:pointStep .55s ease-in-out infinite alternate}
+ @keyframes pointStep{to{transform:translateY(-5px)}}
+}
+@media(max-width:820px) and (orientation:portrait){
+ .onTour #studio.orderShop:not([hidden]){display:flex;flex-direction:column;align-items:stretch;justify-content:safe center;inset:63px 3% 8px;gap:4px;max-width:520px}
+ .onTour #lesson{display:grid;grid-template-columns:19% 1fr;gap:9px;align-items:center;padding:0 7px 8px}
+ #lessonBar,#lessonProgress{grid-column:1/-1}
+ #lessonProgress{margin:0}
+ #speech{grid-column:2;grid-row:3;padding:14px 15px;border-radius:16px}
+ #speech:before{width:14px;height:14px;left:-6px;top:48%;box-shadow:none}
+ #lessonPet{grid-column:1;grid-row:3;align-self:center;margin:0!important}
+ #lessonPet .little-timer{height:min(21vw,102px)}
+ #lessonTitle{font-size:18px;margin-bottom:4px}
+ #lessonText{font-size:15px;line-height:1.45}
+ #lessonFinish button{font-size:13px;padding:7px 9px}
+ .onTour #studio.orderShop #experience{padding:0 7px 14px;row-gap:4px}
+ .onTour #studio.orderShop #experience #venue{height:min(12svh,25vw)}
+ #studio.orderShop #launchTour{padding:7px 10px;margin:3px 0;font-size:14px}
+}
+@media(max-height:650px) and (orientation:landscape){
+ #lessonPet .little-timer{height:86px}
+ #speech{padding:14px 16px}
+ .onTour #studio.orderShop:not([hidden]){align-items:safe center;gap:2%}
+}
+@media(prefers-reduced-motion:reduce){#lessonPet{transition:none}}
+.onTour[data-lesson="5"] [data-task="consult"]{display:none}
+.onTour[data-lesson="5"] #service2 .slipFoot{justify-content:center}
+.onTour #activity [data-task="deep"]{width:100%}
+@media(max-height:725px) and (orientation:portrait){
+ .onTour #studio.orderShop #experience #venue{height:9svh}
+ .onTour #studio.orderShop #experience{padding-bottom:10px}
+ .onTour #speech{padding:10px 12px}
+ .onTour #lessonText{font-size:14px}
+}
+@media(min-width:821px){
+ #lessonPet{margin-top:16px}
+}
+#guidebox [hidden],#lessonFinish [hidden]{display:none}
+#guidebox #guideTitle{font-size:clamp(19px,4.6vw,25px);line-height:1.3}
+#guidebox .route{width:100%;display:flex;align-items:center;text-align:left;gap:14px;background:#fffaf0;border:1px solid #dbbd87;border-radius:16px;padding:9px 14px;margin:9px 0;font-weight:800;font-size:18px;color:#173c35}
+#guidebox .route img{width:65px;height:61px;object-fit:contain}
+#guidebox .route small{display:block;font-weight:500;color:#735137;margin-top:4px;font-size:14px}
+#guidebox .route:after{content:'›';font-size:26px;margin-left:auto;color:#a64b22}
+#guidebox .route:is(:hover,:focus-visible){border-color:#be5f20;background:#ffebbd}
+.guideLinks{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.guideLinks button{padding:8px;color:#73401e;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#guidebox #tourAll{padding:13px;font-size:17px}
+#lessonRoutes{color:#175045;text-decoration:underline}
+#lessonContinue:not([hidden])+#lessonAdvice{background:transparent;color:#873514;text-decoration:underline}
+#activity .lunchLink{background:#d1f1d9;color:#12563f;border-radius:12px;padding:12px;width:100%;margin-top:12px;font-weight:bold}
+.onTour #activity .slipFoot:not(:has([data-coach])),.onTour #activity .slipFoot [data-task][data-rest]{display:none}
+.onTour #activity :is(.slipFoot,.pickup):has([data-coach]),.onTour #activity .lunchLink{margin-top:24px}
+@media(max-width:520px){
+ #guidebox .route{font-size:15px;padding:8px;gap:8px}
+ #guidebox .route img{width:46px;height:49px}
+ #guidebox .route small{font-size:12px}
+ #guidebox .intro p{font-size:14px}
+ #lessonCount{font-size:14px}
+}
+
+#guidebox .intro strong{font-size:16px;color:#ab411d}
+#guidebox .intro img{width:76px;transform-origin:50% 95%}
+#guidebox .x{position:absolute;right:14px;top:14px}
+#guidebox::backdrop{background:#08202680;backdrop-filter:blur(3px)}
+#guidebox .intro{padding-right:12px}
+#guidebox #browse{color:#155548;font-weight:700}
+#studio.orderShop #launchTour:hover{background:#ffe9a5}
+@media(prefers-reduced-motion:no-preference){
+ #guidebox[open] .intro img{animation:helloHour .85s ease-out}
+ @keyframes helloHour{25%{transform:translateY(-8px) rotate(-10deg)}55%{transform:rotate(7deg)}80%{transform:rotate(-4deg)}}
+}
+@media(max-width:520px){
+ #guidebox{padding:18px 14px}
+ #guidebox .intro{gap:8px}
+ #guidebox .intro img{width:55px}
+ #guidebox .intro strong{font-size:14px}
+ #guidebox .intro p{font-size:13px}
+ #guidebox .x{top:8px;right:8px}
+ #studio.orderShop #launchTour{font-size:clamp(12px,3.5vw,14px)}
+}
+
+header button,header a{white-space:nowrap}
+body:not(.dark) #copy{max-width:none}
+body:not(.dark) #copy #heading,body:not(.dark) #copy #desc{margin-inline:auto;max-width:none;text-align:center}
+@media(max-width:360px){
+ header{padding-inline:3vw;gap:3px}
+ header .brand{font-size:16px;gap:2px}
+ header .brand svg{width:27px}
+ header #watch,header #ask,header .talk,.dark #homeLink{font-size:12px;padding-inline:4px}
+ body:not(.dark) footer button{font-size:12px;padding-inline:9px}
+}
+@media(min-aspect-ratio:122/100){
+ #timebox{left:65%;bottom:4%;transform:translateX(-50%);font-size:13px;padding:5px 10px}
+}
+@media(max-aspect-ratio:122/100) and (min-width:821px){
+ #timebox{left:auto;right:5%;bottom:12%}
+ body:not(.dark) #copy{top:9svh}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #timebox{left:70%;bottom:2%;font-size:12px;padding:3px 6px}
+ #studio.orderShop:not([hidden]){top:56px;bottom:51px;align-items:safe center;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ #studio.orderShop #launchTour{font-size:13px;padding:6px}
+ body:not(.onTour) #studio.orderShop #experience{row-gap:5px;padding-bottom:10px}
+ body:not(.onTour) #studio.orderShop #venue{height:13svh}
+ #studio.orderShop #station{max-width:98svh;justify-self:center;width:100%}
+ #studio.orderShop #skins{margin-top:9px;gap:3px}
+ #studio.orderShop #skins button{padding:5px 2px;font-size:12px}
+ #studio.orderShop #serviceTitle:after{display:none}
+ #activity .shopSlip{font-size:13px;padding:0 10px 8px}
+ .shopSlip :is(.dishLine,.slipHead){padding:4px 0}
+ .shopSlip .slipFoot{margin-top:5px;padding-top:5px}
+ .shopSlip .pickup{margin:4px 0}
+ .shopSlip .inventory{padding:2px 0}
+}
+@media(max-width:750px) and (orientation:landscape){
+ header .brand{font-size:16px}
+ header .brand svg{width:27px}
+ header .talk{font-size:12px}
+ #timebox{left:67%}
+}
+@media(prefers-reduced-motion:reduce){#studio:not([hidden]){animation:none}}
+</style><meta name="theme-color" content="#103832">
+<meta name="apple-mobile-web-app-title" content="日日省">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<script>
+if('serviceWorker' in navigator && location.port!=='8746'){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn))
+}
+</script>
+
+<header><button class="brand" onclick="go(0)"><svg viewBox="0 0 60 56" fill="currentColor"><path d="M4 26h36v26H4zM42 32l17-8v30l-17-8z"/><g fill="none" stroke="currentColor" stroke-width="5"><circle cx="12" cy="14" r="9"/><circle cx="34" cy="12" r="10"/></g><circle cx="22" cy="39" r="10" fill="#ffcc69"/><path d="M16 35l6 5 5-8" stroke="#073635" stroke-width="3" fill="none"/></svg>日日省</button><button id="homeLink" onclick="returnHome()">← 回商店街 <kbd>Esc</kbd></button><button id="watch" onclick="play()">▶　看示範影片</button><button id="ask" onclick="guide()">小時帶路</button><a class="talk" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfde3WwBqOxO-SoNaqPaFI5xVfV05bSPQnIUSeBG7UyF5P_Bw/viewform">免費聊聊 ↗</a></header>
+<div id="view"><canvas id="land"></canvas><div id="back"></div><canvas id="lights"></canvas><button id="timebox"><b>☾</b> 點亮夜景</button><div id="stage"><canvas id="ground" width="1800" height="1116"></canvas><button id="helper" onclick="guide()" aria-label="老闆好，我是小時！最近開店有什麼困擾？點我選導覽路線" aria-haspopup="dialog"><span id="bubble">老闆好，我是小時！
+最近開店有什麼困擾？</span></button></div><div id="veil"></div><article id="copy"><div id="kicker"></div><h1 id="heading"></h1><p id="desc"></p><button id="action" class="cta"></button></article></div>
+<footer><div id="progress"></div><button id="prev"></button><b id="count"></b><button id="next"></button></footer>
+<dialog id="guidebox" aria-labelledby="guideTitle">
+<button class="x" aria-label="關閉" onclick="this.parentElement.close()">×</button>
+<div class="intro"><div><strong>老闆好！我是小時</strong><h2 id="guideTitle">最近開店有什麼困擾？</h2><p>選一個，我帶你到日日鍋貼店試試！</p></div></div>
+<div id="routes">
+<button class="route" id="tourChoice" data-route="0"><span>接單忙，沒空算庫存<small>線上訂單 → 庫存叫貨</small></span></button>
+<button class="route" data-route="1"><span>客人總在問同樣的事<small>形象網站 → LINE 自動回覆</small></span></button>
+<button class="route" data-route="2"><span>客人嫌等太久，怎麼改善？<small>Google 評論 → 線上排班</small></span></button>
+<button id="tourAll">全部帶我逛一遍　→</button>
+</div>
+<div class="guideLinks"><button id="oneShop">直接找服務</button><button id="browse" onclick="this.closest('dialog').close()">我先自己逛</button></div>
+<div id="choices" hidden></div><div id="suggest" hidden></div></dialog>
+<div id="studio" hidden>
+<aside id="lesson" aria-label="小時導覽">
+ <div id="lessonBar"><span id="lessonCount"></span><button id="lessonExit">退出導覽</button></div>
+ <div id="lessonProgress" aria-hidden="true"></div>
+ <div id="speech"><div aria-live="polite" aria-atomic="true"><h2 id="lessonTitle"></h2><p id="lessonText"></p></div>
+ <div id="lessonFinish" hidden><button id="lessonContinue" hidden></button><button id="lessonAdvice">看我的改善建議 →</button><button id="lessonAgain">再玩一次</button><button id="lessonRoutes">換條路線</button></div></div>
+ <div id="lessonPet" aria-hidden="true"></div>
+</aside>
+<div id="station">
+<div id="tv" data-skin="5">
+<div class="tube"><video id="film" loop muted playsinline controls preload="none"></video></div>
+<div class="panel">
+<button id="sound" class="dial"><i aria-hidden="true"></i><span>開啟聲音</span></button>
+<button id="switch" class="dial"><i aria-hidden="true"></i><span>暫停</span></button>
+<b>日日省</b><div class="grille"></div><em></em></div>
+</div>
+<div id="skins" aria-label="試換電視外觀"></div>
+
+</div>
+<div id="experience"><button id="venue"><img id="stillShop" alt=""></button><h2 id="serviceTitle"></h2><button id="launchTour">小時帶我試試看　接單 → 扣庫存</button><div id="activity"></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),reduced=matchMedia('(prefers-reduced-motion: reduce)'),layers=[]
+function skin(i){
+ $('tv').dataset.skin=i
+ Array.from($('skins').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ if(!reduced.matches){
+  $('rooftopTimer')?.classList.remove('on')
+  $('tv').animate([{opacity:.45,scale:.96},{opacity:1,scale:1}],{duration:300})
+   .onfinish=()=>$('tv').dispatchEvent(new Event('settled'))
+ }
+}
+const filmEl=$('film'),names=['美式餐車','工業鐵灰','翻頁桌鐘','胡桃木','薄荷綠','金色戲院']
+const channels=names.map((label,index)=>({label,skin:index,source:'',poster:''}))
+names.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>skin(i);$('skins').append(b)})
+$('sound').onclick=()=>{filmEl.muted=!filmEl.muted;syncVideo();if(filmEl.paused)filmEl.play().catch(syncVideo)}
+$('switch').onclick=()=>filmEl.paused?filmEl.play().catch(syncVideo):filmEl.pause()
+function syncVideo(){
+ filmEl.loop=filmEl.muted
+ $('sound').classList.toggle('on',!filmEl.muted)
+ $('switch').classList.toggle('on',!filmEl.paused)
+ $('sound').querySelector('span').textContent=filmEl.muted?'開啟聲音':'靜音'
+ $('switch').querySelector('span').textContent=filmEl.ended?'重播':filmEl.paused?'播放':'暫停'
+}
+for(const ev of ['play','pause','ended','volumechange'])filmEl.addEventListener(ev,syncVideo)
+// Small renderer for this model's indexed, uncompressed glTF primitives.
+const models=new Map()
+function selectModel(k,tv){
+ for(const [id,item] of models){
+  item.canvas.hidden=id!==k
+  item.venue.classList.remove('modeled')
+ }
+ if(!k)return
+ const venue=tv?$('venue'):buildings[k-1]
+ if(tv){
+  $('stillShop').src=buildings[k-1].querySelector('img').src
+  $('stillShop').hidden=false
+ }
+ if(models.has(k)){
+  models.get(k).wake()
+  return
+ }
+ const canvas=document.createElement('canvas')
+ canvas.className='model'
+ canvas.setAttribute('aria-hidden','true')
+ venue.insertBefore(canvas,venue.lastChild)
+ const item={canvas,venue,wake:()=>{}}
+ models.set(k,item)
+ const path=k===6?'cinema.glb':'shop'+k+'.glb'
+ const gl=canvas.getContext('webgl2',{alpha:true,antialias:true})
+ if(!gl)return
+ const shader=(type,source)=>{
+  const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh)
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh))
+  return sh
+ }
+ async function load(){
+  const res=await fetch(path+'?v=1797945911287662000')
+  if(!res.ok)throw Error(path+' '+res.status)
+  const raw=await res.arrayBuffer(),size=new DataView(raw).getUint32(12,true)
+  const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,20,size)))
+  function bytes(i){let d=doc.bufferViews[i];return new Uint8Array(raw,28+size+d.byteOffset,d.byteLength)}
+  const program=gl.createProgram()
+  gl.attachShader(program,shader(gl.VERTEX_SHADER,`#version 300 es
+  layout(location=0) in vec3 position;
+  layout(location=1) in vec3 normal;
+  layout(location=2) in vec2 uv;
+  uniform float angle,zoom,aspect;
+  uniform bool lightPass;out vec3 sunUV;out vec2 st;out vec3 n;out vec3 pos;
+  void main(){
+   float c=cos(angle),s=sin(angle);
+   mat3 turn=mat3(c,0.,-s,0.,1.,0.,s,0.,c);
+   mat3 tilt=mat3(1.,0.,0.,0.,.996,.087,0.,-.087,.996);
+   vec3 p=tilt*turn*(position-vec3(0.,.426,0.));
+   pos=position*500.;n=tilt*turn*normal;st=uv;
+   vec3 q=turn*(position-vec3(0.,.443,0.));
+   vec3 sun=normalize(vec3(-.48,.95,.62)),right=normalize(cross(vec3(0,1,0),sun));
+   vec3 lightP=vec3(dot(q,right),dot(q,cross(sun,right)),-dot(q,sun))*1.29;
+   sunUV=lightP*.5+.5;
+   gl_Position=lightPass?vec4(lightP,1.):vec4(p.x*zoom/aspect,p.y*zoom,-p.z,1.-p.z*.108);
+  }`))
+  gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`#version 300 es
+  precision highp float;
+  uniform sampler2D tex;
+  uniform highp sampler2DShadow depthTex;
+  uniform bool lightPass;
+  uniform float rough;
+  in vec3 sunUV;
+  float noise(vec2 p){
+   vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);
+   return fract((q.x+q.y)*q.z);
+  }
+  uniform vec3 base;
+  uniform float metal,glow;
+  uniform bool mapped;
+  in vec2 st;in vec3 n;in vec3 pos;out vec4 result;
+  void main(){
+   if(lightPass){result=vec4(1.);return;}vec3 N=normalize(n);if(!gl_FrontFacing)N=-N;
+   vec3 L=normalize(vec3(-.48,.86,.73)),V=vec3(0,0,1);
+   float d=max(0.,dot(N,L));
+   float sun=0.;
+   float bias=.0012+.0028*(1.-d);
+   for(int i=0;i<8;i++){
+    float t=float(i)*2.4;
+    sun+=texture(depthTex,vec3(sunUV.xy+vec2(cos(t),sin(t))*.00132*sqrt(float(i)),sunUV.z-bias));
+   }
+   sun/=8.;
+   vec3 R=reflect(-V,N);
+   float refl=.05+.75*smoothstep(-.25,.68,R.y)+.45*exp(-abs(R.y+.3)*12.);
+   float silk=pow(max(0.,dot(R,normalize(vec3(-.55,.65,.62)))),32.);
+   float strip=pow(max(0.,dot(R,normalize(vec3(.8,.22,.53)))),16.);
+   float fres=pow(1.-abs(N.z),3.);
+   float grain=noise(floor((pos.xy+pos.z*vec2(.42,.83))*2.));
+   vec3 warm=vec3(1.,.79,.52);
+   vec3 albedo=mapped?texture(tex,st).rgb:base;
+   vec3 color=albedo*(mapped?.96+.105*d*sun:.63+.14*N.y+.38*d*sun);
+   if(!mapped){
+    color+=albedo*(grain-.5)*rough*.07;
+    color+=albedo*metal*(refl-.38)*.86;
+    color+=(silk*(.38+.62*sun)+.55*strip+fres*.26)*mix(vec3(1.),warm,metal)*(1.08-rough);
+    color+=warm*glow*.64;
+    if(pos.z>130.&&pos.y>140.&&pos.y<190.&&rough>.6){
+     float stripe=fract((pos.x+216.)/18.);
+     color*=.87+.13*sin(stripe*3.14159);
+     color+=warm*.18*exp(-abs(pos.y-162.)*.6);
+    }
+   }
+   if(${k===6?'true':'false'}&&pos.z>138.&&pos.y>318.){
+    float lamp=length(vec2(abs(pos.x)-61.,(pos.y-413.)*.78));
+    color+=vec3(1.,.54,.12)*.52*exp(-lamp*.053);
+   }
+   if(${k===6?'true':'false'}&&pos.y>185.&&pos.y<334.&&pos.z>142.){
+    vec2 m=abs(vec2(pos.x,pos.y-259.));
+    float line=min(abs(m.x-133.),abs(m.y-59.));
+    color+=vec3(1.,.46,.06)*exp(-line*.18)*.34;
+   }
+   if(pos.y>0.&&pos.y<172.){
+    float windowLight=exp(-abs(pos.z-133.)*.032)*smoothstep(0.,62.,pos.y);
+    color+=vec3(1.,.55,.14)*windowLight*(mapped?.10:.22);
+    if(${k===6?'true':'false'}&&mapped&&pos.z>145.&&pos.x>58.&&pos.x<149.&&pos.y<108.)
+     color+=vec3(1.,.9,.68)*(.21*silk+.12*strip);
+   
+   }
+   if(pos.y<18.&&pos.y>13.){
+    float contact=length((pos.xz-vec2(95.,169.))/vec2(35.,16.));
+    if(${k===6?"true":"false"})color*=1.-.53*exp(-contact*contact);
+    color*=.77+.23*smoothstep(0.,36.,max(abs(pos.x)-190.,abs(pos.z+10.)-140.));
+   }
+   if(pos.z>125.&&pos.z<152.&&pos.y<170.)color*=1.-.39*smoothstep(125.,170.,pos.y);
+   result=vec4(color,1.);
+  }`))
+  gl.linkProgram(program)
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+  gl.useProgram(program)
+  const u=Object.fromEntries(['lightPass','depthTex','rough','angle','zoom','aspect','base','metal','glow','mapped'].map(k=>[k,gl.getUniformLocation(program,k)]))
+  const textures=await Promise.all(doc.images.map(async img=>{
+   let bitmap=await createImageBitmap(new Blob([bytes(img.bufferView)],{type:img.mimeType}))
+   const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t)
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bitmap)
+   gl.generateMipmap(gl.TEXTURE_2D);bitmap.close();return t
+  }))
+  const pieces=doc.meshes.flatMap(mesh=>mesh.primitives.map(p=>{
+   const vao=gl.createVertexArray();gl.bindVertexArray(vao)
+   function buffer(target,id){
+    gl.bindBuffer(target,gl.createBuffer());gl.bufferData(target,bytes(doc.accessors[id].bufferView),gl.STATIC_DRAW)
+   }
+   ;['POSITION','NORMAL','TEXCOORD_0'].forEach((key,i)=>{
+    buffer(gl.ARRAY_BUFFER,p.attributes[key]);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i===2?2:3,gl.FLOAT,false,0,0)
+   })
+   buffer(gl.ELEMENT_ARRAY_BUFFER,p.indices)
+   const mat=doc.materials[p.material],pbr=mat.pbrMetallicRoughness
+   return {vao,count:doc.accessors[p.indices].count,color:pbr.baseColorFactor.slice(0,3).map(v=>v**(1/2.2)),rough:pbr.roughnessFactor,metal:pbr.metallicFactor,glow:mat.emissiveFactor[0],texture:textures[pbr.baseColorTexture?.index]}
+  }))
+  const depth=gl.createTexture(),fbo=gl.createFramebuffer(),resShadow=canvas.clientWidth<155?512:1024
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,depth)
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,resShadow,resShadow,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL)
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo)
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,depth,0)
+  gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE)
+  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Shadow buffer unavailable')
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.uniform1i(u.depthTex,1)
+  gl.activeTexture(gl.TEXTURE0)
+  const shadowProgram=gl.createProgram()
+  const vs=gl.getAttachedShaders(program).find(s=>gl.getShaderParameter(s,gl.SHADER_TYPE)===gl.VERTEX_SHADER)
+  gl.attachShader(shadowProgram,vs)
+  gl.attachShader(shadowProgram,shader(gl.FRAGMENT_SHADER,`#version 300 es
+  precision highp float;void main(){}`))
+  gl.linkProgram(shadowProgram)
+  const shadowAngle=gl.getUniformLocation(shadowProgram,'angle')
+  gl.useProgram(shadowProgram);gl.uniform1i(gl.getUniformLocation(shadowProgram,'lightPass'),1)
+  gl.useProgram(program)
+  gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0)
+  let frame=0,last=0,angle=0
+  function render(t){
+   frame=0
+   if(document.hidden||current!==k||canvas.hidden||!canvas.clientWidth){last=0;return}
+   const ratio=Math.min(2.6,window.devicePixelRatio*1.5)
+   const w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio)
+   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+   gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+   const still=venue.hasAttribute('data-still')
+   if(last&&!still)angle-=Math.min(250,t-last)*Math.PI/12000
+   last=still?0:t
+   gl.useProgram(shadowProgram);gl.uniform1f(shadowAngle,angle)
+   gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,resShadow,resShadow);gl.clear(gl.DEPTH_BUFFER_BIT)
+   for(const obj of pieces){gl.bindVertexArray(obj.vao);gl.drawElements(gl.TRIANGLES,obj.count,gl.UNSIGNED_INT,0)}
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.useProgram(program);gl.viewport(0,0,w,h)
+   gl.uniform1f(u.angle,angle);gl.uniform1f(u.aspect,w/h);gl.uniform1f(u.zoom,Math.min(1.83,1.54*w/h))
+   for(const obj of pieces){
+    gl.bindVertexArray(obj.vao);gl.uniform3fv(u.base,obj.color)
+    gl.uniform1f(u.rough,obj.rough);gl.uniform1f(u.metal,obj.metal);gl.uniform1f(u.glow,obj.glow)
+    gl.uniform1i(u.mapped,obj.texture?1:0)
+    gl.bindTexture(gl.TEXTURE_2D,obj.texture||textures[0])
+    gl.drawElements(gl.TRIANGLES,obj.count,gl.UNSIGNED_INT,0)
+   }
+   canvas.style.opacity=1;venue.classList.add('modeled');if(tv)$('stillShop').hidden=true
+   if(!still)wake()
+  }
+  function wake(){if(!frame)frame=requestAnimationFrame(render)}
+  item.wake=wake;new ResizeObserver(wake).observe(canvas)
+  new MutationObserver(wake).observe(venue,{attributes:true,attributeFilter:['data-still','hidden']})
+  document.addEventListener('visibilitychange',wake)
+  wake()
+ }
+ canvas.addEventListener('webglcontextlost',e=>{if(current===k){venue.classList.remove('modeled');if(tv)$('stillShop').hidden=false}canvas.style.opacity=0})
+ 
+ load().catch(console.error)
+}
+function pauseRide(still){
+ const venue=$('venue')
+ venue.toggleAttribute('data-still',still)
+ venue.title=still?'繼續旋轉小屋':'暫停旋轉小屋'
+ venue.setAttribute('aria-label',venue.title)
+}
+pauseRide(reduced.matches)
+reduced.addEventListener('change',()=>pauseRide(reduced.matches))
+$('venue').onclick=()=>pauseRide(!$('venue').hasAttribute('data-still'))
+function broadcast(k){
+ const ch=channels[k-1],showTV=!!ch
+ document.body.classList.toggle('broadcast',showTV)
+ $('studio').classList.toggle('orderShop',showTV)
+ if(showTV)tour.offer(k)
+ $('studio').hidden=!showTV;filmEl.pause()
+ selectModel(k,showTV)
+ if(!showTV)return
+ $('venue').hidden=false
+ $('studio').scrollTop=0;$('serviceTitle').textContent=data[k-1][1];skin(ch.skin)
+ openExperience(k)
+ const hasFilm=Boolean(ch.source)
+ $('station').classList.toggle('empty',!hasFilm)
+ $('sound').disabled=$('switch').disabled=!hasFilm
+ filmEl.controls=hasFilm
+ if(!hasFilm){
+  filmEl.muted=true;syncVideo()
+  filmEl.removeAttribute('src')
+  filmEl.removeAttribute('poster')
+  delete filmEl.dataset.channel
+  filmEl.load()
+  return
+ }
+ if(filmEl.dataset.channel!==String(k)){filmEl.src=ch.source;filmEl.dataset.channel=k}
+ if(ch.poster)filmEl.poster=ch.poster;else filmEl.removeAttribute('poster')
+ filmEl.currentTime=0;filmEl.muted=true;syncVideo();filmEl.play().catch(syncVideo)
+}
+function play(){go(6)}
+const lights=$('lights'),pen=lights.getContext('2d')
+let activeStore=-1,fxFrame=0
+function shopEffect(j,x,y,w,t){
+ const f=(t%1900)/1900
+ pen.save();pen.translate(x,y);pen.scale(w/300,w/300)
+ pen.shadowBlur=8;pen.shadowColor='#ffb340'
+ pen.fillStyle='#fff4c6';pen.strokeStyle='#ffd86a';pen.lineWidth=2
+ for(let i=0;i<3;i++){
+ const a=(f+i/3)%1;pen.save();pen.globalAlpha=Math.sin(Math.PI*a)
+ pen.translate((i-1)*56+Math.sin(6*a)*8,-201-a*79)
+ pen.rotate((i-1)*.16)
+ if(j===5){
+ pen.beginPath()
+ for(let z=0;z<10;z++){let angle=z*Math.PI/5-Math.PI/2,r=z%2?8:18;pen.lineTo(Math.cos(angle)*r,Math.sin(angle)*r)}
+ pen.closePath();pen.fill();pen.stroke()
+ }else if(j===3){
+ pen.beginPath();pen.moveTo(0,0);pen.bezierCurveTo(-18,-10,18,-25,0,-40);pen.strokeStyle='#fff';pen.lineWidth=5;pen.stroke()
+ }else{
+ let color=['#bd3619','#d2882f','#be3217','#804c21','#12634b'][j]
+ pen.beginPath();pen.roundRect(-20,-15,40,j===0?46:30,j===4?14:3);pen.fillStyle=j===4?color:'#fff4d7';pen.fill();pen.stroke()
+ pen.fillStyle=color
+ if(j===0){for(let z=0;z<5;z++)pen.fillRect(-14,z*7-8,26-3*(z%2),2)}
+ if(j===1){pen.fillRect(-18,-13,36,26);pen.fillStyle='#f7c072';pen.fillRect(-4,-13,8,13)}
+ if(j===2){pen.fillRect(-20,-15,40,9);pen.font='bold 18px sans-serif';pen.fillText(i+1,-5,11)}
+ if(j===4){pen.fillStyle='#fff';for(let z=-1;z<=1;z++){pen.beginPath();pen.arc(z*9,0,2.8,0,7);pen.fill()}}
+ }
+ pen.restore()
+ }
+ pen.restore()
+}
+function animateStreet(t){
+ fxFrame=0;if(current||document.hidden)return
+ const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2),night=document.body.classList.contains('dusk')
+ if(lights.width!==Math.round(w*d)||lights.height!==Math.round(h*d)){lights.width=w*d;lights.height=h*d}
+ pen.setTransform(d,0,0,d,0,0);pen.clearRect(0,0,w,h)
+ const fixed=reduced.matches
+ if(fixed)t=1000
+ const dot=(x,y,r,c)=>{pen.fillStyle=c;pen.beginPath();pen.arc(x,y,r,0,7);pen.fill()}
+ const u=Math.min(w/1300,h/730)
+ if(night){
+ for(let j=0;j<64;j++){pen.globalAlpha=.55+.42*Math.sin(t/620+j);dot(w*((j*73)%99)/99,h*.28*((j*31)%61)/61,j%2+.6,'#ffe9b5')}
+ pen.globalAlpha=1
+ }
+ const city=layout(w,h)
+ for(let j=0;j<6;j++){
+ const [x,y,size]=city[data[j][0]]
+ if(night||j===activeStore){
+ const r=size*.54,g=pen.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#fff396ba');g.addColorStop(1,'#ff9f2200');dot(x,y,r,g)
+ }
+ }
+ if(activeStore>=0){
+ const [x,y]=city[data[activeStore][0]]
+ pen.save();pen.lineCap='round';pen.lineWidth=4;pen.strokeStyle='#fff2a8';pen.shadowBlur=7;pen.shadowColor='#ff9400'
+ pen.setLineDash([4,12]);pen.lineDashOffset=-t/40;pen.beginPath();pen.moveTo(w*.5,h*.55);pen.quadraticCurveTo(x,h*.55,x,y);pen.stroke();pen.restore();shopEffect(activeStore,x,y,city[data[activeStore][0]][2],t)
+ }
+ for(let j=0;j<9;j++){
+ const f=(t/1300+j/9)%1
+ dot(w*.5+Math.sin(j*4)*u*25*f,h*.544-34*u*4*f*(1-f),2*u,'#fffce6')
+ }
+ if(!fixed)fxFrame=requestAnimationFrame(animateStreet)
+}
+function fx(){if(!fxFrame)fxFrame=requestAnimationFrame(animateStreet)}
+$('timebox').onclick=()=>{
+ const state=document.body.classList.toggle('dusk')
+ $('timebox').innerHTML=state?'<b>☀</b> 切回白天':'<b>☾</b> 點亮夜景'
+ fx()
+}
+document.addEventListener('visibilitychange',fx)
+function ground(){
+ const c=$('ground').getContext('2d');c.scale(1.8,1.8)
+ for(let i=16;i>=0;i--){c.fillStyle=i?'#bd8450':'#e8c38f';c.beginPath();c.roundRect(12,5+i,976,590,135);c.fill()}
+ c.clip();c.strokeStyle='#b9865344';c.lineWidth=1
+ for(let y=0;y<600;y+=14){c.strokeRect(0,y,1000,14);for(let x=y%28;x<1000;x+=32)c.strokeRect(x,y,32,14)}
+ let road=new Path2D('M525 620 C523 499 679 462 510 357 S378 222 500 135 L500 0')
+ for(let [w,col] of [[124,'#c99c6b'],[114,'#fff0c9'],[99,'#826f63'],[91,'#9d8d7f'],[3,'#fff0cb']]){c.lineJoin="round";c.lineWidth=w;c.strokeStyle=col;if(w===3)c.setLineDash([15,16]);c.stroke(road)}
+ c.fillStyle='#fff3cc';for(let i=0;i<8;i++)c.fillRect(480+i*11,571,6,19)
+ c.setLineDash([]);for(let [r,col] of [[106,'#fff3cd'],[100,'#ad7955'],[95,'#e2bb8d'],[48,'#b08454'],[45,'#fff0bb'],[36,'#71b9bb'],[10,'#ffdb81']]){c.fillStyle=col;c.beginPath();c.ellipse(508,130,r,r*.61,0,0,7);c.fill()}
+ const dot=(x,y,r,k,color)=>{c.beginPath();c.ellipse(x,y,r,k,0,0,7);c.fillStyle=color;c.fill()}
+ const gold=c.createLinearGradient(479,0,537,0);['#724220','#ffc55b','#fff4ad','#ab5827','#efb352'].forEach((v,i)=>gold.addColorStop(i/4,v))
+ dot(508,131,43,24,'#439eaa');dot(508,133,38,20,'#76d7d6')
+ for(const y of [117,91]){c.fillStyle=gold;c.fillRect(502,y-15,12,33);dot(508,y+10,12,5,gold);dot(508,y,y===117?29:20,9,gold);dot(508,y-3,y===117?25:16,5,'#8bdbdd')}
+ dot(508,75,7,9,gold)
+ for(const [x,y] of [[365,90],[650,83],[627,245],[305,328],[415,456],[945,544],[38,352],[70,565],[927,357],[362,551],[711,557]]){
+ dot(x+4,y+7,27,12,'#64361450');dot(x,y,24,11,'#935431');dot(x,y-6,25,13,'#de8f4d')
+ for(let i=0;i<34;i++){const a=i*2.4,r=19*Math.sqrt(i/34);dot(x+Math.cos(a)*r,y-16+Math.sin(a)*r*.7,i<26?8:5,i<26?9:5,['#688431','#819d3b','#496821','#95ab39'][i%4])}
+ for(let i=0;i<10;i++)dot(x+Math.cos(i*2.4)*i*2,y-21+Math.sin(i*2.4)*i*1.4,4,4,['#ff9d95','#fff3bb','#ec6251'][i%3])
+ }
+}
+ground()
+const coords=[[163,278,270],[242,574,312],[825,295,285],[209,23,242],[508,31,304],[788,24,246]]
+function sprite(img,x,y,w,h,isPet=false){
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,x,y,w,h,0,0,w,h)
+ const pixels=ctx.getImageData(0,0,w,h),d=pixels.data,q=[]
+ function check(n){if(n<0||n>=w*h)return;const i=n*4;if(!d[i+3])return
+ if(d[i]>211&&d[i+1]> (isPet?178:182)&&d[i+2]>(isPet?130:150)&&d[i]-d[i+1]<52){d[i+3]=0;q.push(n)}}
+ for(let i=0;i<w;i++){check(i);check(i+w*(h-1))}
+ for(let i=0;i<h;i++){check(i*w);check(i*w+w-1)}
+ while(q.length){let n=q.pop();check(n-1);check(n+1);check(n+w);check(n-w)}
+ ctx.putImageData(pixels,0,0)
+ if(isPet){ctx.save();ctx.beginPath();ctx.arc(166,246,130,0,7);ctx.clip();ctx.drawImage(img,x,y,w,h,0,0,w,h);ctx.restore()}else{
+ ctx.save();ctx.beginPath();ctx.rect(62,170,379,h-226);if(x===512&&y>0)ctx.rect(85,115,320,284);if(x===512&&y===0){ctx.roundRect(100,77,295,115,36);ctx.moveTo(208,96);ctx.lineTo(246,22);ctx.lineTo(365,20);ctx.lineTo(332,95);ctx.closePath()}
+ ctx.clip();ctx.drawImage(img,x,y,w,h,0,0,w,h);ctx.restore()
+ }
+ return cv
+}
+const data=[
+[1,'網站＋線上訂單','線上訂單','訂單散在訊息裡，還要一筆筆抄？','客人從網站點餐，品項、數量和取餐時間會自動排進同一張訂單表。','#ffc18c','#fff4e1'],
+[2,'庫存與叫貨表','庫存叫貨','打烊後還在算明天要叫多少貨？','輸入剩下的數量，試算表會依備貨目標算出要補幾包。','#b6d4d3','#f9f5e8'],
+[3,'線上排班表','線上排班','換班後，大家看的還是舊班表？','改一次班表，店長和員工都能看到最新安排。試試把小安的晚班換給小晴。','#ffbd86','#ffedda'],
+[0,'店家形象網站','形象網站','客人一直問菜單、地址和營業時間？','把店家資訊放在同一個網站。傳一個連結，客人就能自己查。','#ffc488','#ffecd7'],
+[5,'LINE 自動回覆','自動回覆','忙著招呼現場客人，沒空回 LINE？','先設定常見問題的答案。點一則顧客訊息，看看小幫手怎麼回。','#abd6bb','#eef3df'],
+[4,'Google 評論整理','評論整理','沒時間逐則翻 Google 評論？','每天把新評論整理成重點，傳到你的 LINE，讓你先看到需要回覆的負評。','#915633','#052a34']]
+let current=-1
+// The sample order book lives only in the current tab.
+function setupOrders(root){
+ const times=['11:50','12:20','12:50']
+ const seed=()=>[
+  {id:1,time:'12:00',qty:2,item:'招牌鍋貼'},
+  {id:2,time:'12:30',qty:1,item:'鮮蝦鍋貼'}
+ ]
+ let book=seed(),qty=1,time=times[1],mode='menu',issue=0
+ const last=()=>book[book.length-1]
+ const num=n=>'#'+String(n).padStart(3,'0')
+ const action=(id,label,css='')=>`<button class="${css}" data-do="${id}">${label}</button>`
+ const advice=[
+  ['怕漏單','把接單入口放在客人找得到的地方','把同一個點餐連結放進 LINE 選單和店家網站。每筆訂單自動編號，忙完只要對照訂單表，就能逐筆確認。'],
+  ['改單容易出錯','用單號追蹤每次修改','用單號找到原訂單，保留更新時間和修改前的內容。讓櫃檯和廚房共用最新一列，避免新舊兩份都做。'],
+  ['尖峰備餐太趕','按取餐時段安排下鍋順序','先把取餐時間設成固定選項，讓廚房按時段查看要做的份數。再依每鍋產量，決定每個時段能接幾份。']
+ ]
+ const plate=`<svg class="dish" viewBox="0 0 90 68" aria-hidden="true">
+ <defs>
+ <linearGradient id="crust" x2="0" y2="1"><stop stop-color="#fff6ce"/><stop offset=".58" stop-color="#ffd68a"/><stop offset="1" stop-color="#be540d"/></linearGradient>
+ <g id="potsticker" stroke-linecap="round"><path d="M0 19Q2 10 12 6L15 3 20 4Q28 0 33 3L39 3 43 7Q51 8 55 18Q30 27 0 19Z" fill="url(#crust)" stroke="#9b4e18" stroke-width="1.6"/><path d="M10 8l6 5m2-9 5 6m3-7 4 6m4-6 4 7m2-5 6 7M6 18q22 5 43-1" fill="none" stroke="#bd6828" stroke-width="2"/></g>
+ </defs>
+ <ellipse cx="45" cy="41" rx="43" ry="24" fill="#cab899"/>
+ <ellipse cx="45" cy="37" rx="43" ry="24" fill="#fff" stroke="#20635c" stroke-width="2"/>
+ <ellipse cx="45" cy="37" rx="37" ry="19" fill="#e7ede3" stroke="#4e968c"/>
+ <use href="#potsticker" transform="translate(5 23) rotate(-18)"/>
+ <use href="#potsticker" transform="translate(15 32) rotate(-18)"/>
+ <use href="#potsticker" transform="translate(25 41) rotate(-18)"/>
+ <path d="M20 36l4-3m28-13 4 3m-22 9 4 1m8 10 4-3m17-2 3 3" stroke="#548137" stroke-width="3"/>
+ </svg>`
+ function menu(edit){
+  const order=last()
+  return `<div class="slipHead"><strong>日日鍋貼店</strong><b>${edit?'修改 '+num(order.id):'外帶點餐'}</b></div>
+  ${edit?`<div class="request">客人說「${order.qty===10?'份數不變，':'再加一份，'}改成 ${order.suggest} 取餐。」</div>`:''}
+  <div class="dishLine">${plate}<div><strong>鮮蝦鍋貼</strong><small>每份 10 顆 · $90</small></div>
+  <div class="counter"><button data-do="less" aria-label="減少份數">−</button><b aria-live="polite" id="servings"></b><button data-do="more" aria-label="增加份數">＋</button></div></div>
+  <div class="pickup" role="group" aria-label="取餐時間"><b>取餐</b>${times.map(t=>action(t,t)).join('')}</div>
+  <div class="slipFoot">${edit?action('cancel','取消修改','plain'):'<b id="bill"></b>'}
+  ${action('submit',edit?'更新原訂單 →':'試送一筆訂單 →','primary')}</div>`
+ }
+ function refreshMenu(){
+  $('servings').textContent=qty+' 份'
+  if($('bill'))$('bill').textContent='合計 $'+qty*90
+  root.querySelector('[data-do="less"]').disabled=qty===1
+  root.querySelector('[data-do="more"]').disabled=qty===(mode==='edit'?10:9)
+  for(const b of root.querySelectorAll('.pickup button'))b.setAttribute('aria-pressed',b.dataset.do===time)
+  const original=last()
+  root.querySelector('[data-do="submit"]').disabled=mode==='edit'&&qty===original.qty&&time===original.time
+ }
+ function ledger(){
+  const order=last(),changed=order.previous
+  const total=book.reduce((n,o)=>n+o.qty,0)
+  const rows=[...book].sort((a,b)=>a.time.localeCompare(b.time)||a.id-b.id)
+  return `<div class="slipHead"><strong>店家備餐表</strong><b>${book.length} 筆 · 共 ${total} 份</b></div>
+  <div class="notice" role="status">✓ ${num(order.id)} ${changed?'已更新，訂單筆數不變':'已自動入表，按取餐時間排好'}</div>
+  <div class="ledger"><table aria-label="午餐訂單"><thead><tr><th>取餐</th><th>單號</th><th>品項</th><th>份數</th></tr></thead><tbody>
+  ${rows.map(o=>`<tr ${o===order?'class="mine"':''}><td>${o.time}</td><td>${num(o.id)}</td><td>${o.item}</td><td>${o.qty} 份</td></tr>`).join('')}</tbody></table></div>
+  ${changed?`<small class="history">原訂 ${changed.time}、${changed.qty} 份 → 現在 ${order.time}、${order.qty} 份</small>`:''}
+  <button class="syncBox" data-do="inventory">
+   <span role="status"><b>鮮蝦鍋貼　${pantry.movement}</b>
+   <small>${pantry.change}，平日${pantry.required(12)?'需補 '+pantry.required(12)+' 包':'免補貨'}</small></span>
+   <strong>看補貨量 →</strong>
+  </button>
+  <div class="slipFoot">${action('edit',changed?'再修改':'深入試改單','secondary')}${action('ask','看我的改善建議 →','primary')}</div>
+  <div class="again">${action('add','再點一筆','plain')}${action('reset','重新體驗','plain')}</div>`
+ }
+ function consult(){
+  return `<div class="slipHead"><strong>小時幫你想辦法</strong>${action('back','回備餐表','plain')}</div>
+  <h3>你店裡接單時，最常遇到什麼？</h3>
+  ${advice.map(([label],i)=>action('issue'+i,label+'<span>→</span>','choice')).join('')}`
+ }
+ function result(){
+  const o=last(),[label,title,tip]=advice[issue]
+  const origin=o.previous
+  const example=[
+   `剛才的 ${num(o.id)} 直接進了備餐表，店員不用再翻訊息抄單。`,
+   origin?`剛才 ${num(o.id)} 從 ${origin.time}、${origin.qty} 份改成 ${o.time}、${o.qty} 份，單號沒變。`:`客人臨時要改 ${o.time} 的訂單時，可以直接查 ${num(o.id)}。`,
+   `剛才 ${o.time} 這一批要準備 ${book.filter(x=>x.time===o.time).reduce((n,x)=>n+x.qty,0)*10} 顆鍋貼。`
+  ][issue]
+  return `<div class="slipHead"><strong>小時的建議</strong><b>${label}</b></div>
+  <h3>${title}</h3><p>${example}</p><p>${tip}</p>
+  <div class="slipFoot">${action('ask','換個困擾','plain')}<a class="primary" href="${document.querySelector('header .talk').href}" target="_blank" rel="noopener">填表聊聊我的店 ↗</a></div>
+  <div class="again">${action('back','回備餐表','plain')}${action('reset','重新體驗','plain')}</div>`
+ }
+ const cues={
+  menu:'試送一單，第二間的庫存也會跟著扣。',
+  book:'訂單已同步到第二間「庫存叫貨」。',
+  edit:'客人臨時改單，原單怎麼辦？',
+  ask:'換成你的店，哪一步最費心？',
+  result:'從你最想改善的地方開始。'
+ }
+ function render(focus=true){
+  root.dataset.step=mode
+  $('serviceTitle').dataset.cue=cues[mode]
+  root.innerHTML=mode==='book'?ledger():mode==='ask'?consult():mode==='result'?result():menu(mode==='edit')
+  if(mode==='menu'||mode==='edit')refreshMenu()
+  const mine=root.querySelector('.mine')
+  if(mine){
+   const list=root.querySelector('.ledger')
+   list.scrollTop=mine.offsetTop-list.clientHeight/2+mine.offsetHeight/2
+  }
+  if(focus){
+   root.tabIndex=-1
+   root.focus({preventScroll:true})
+   const studio=$('studio')
+   const excess=root.getBoundingClientRect().bottom-studio.getBoundingClientRect().bottom
+   if(excess>0)studio.scrollTop+=excess+4
+  }
+ }
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('[data-do]')
+  if(!b)return
+  const cmd=b.dataset.do
+  if(times.includes(cmd)){time=cmd;return refreshMenu()}
+  if(cmd==='more'||cmd==='less'){qty+=cmd==='more'?1:-1;return refreshMenu()}
+  if(cmd==='inventory'){pantry.showResult=true;go(2);return}
+  if(cmd==='submit'){
+   if(mode==='edit'){
+    const o=last()
+    o.previous={qty:o.qty,time:o.time}
+    Object.assign(o,{time,qty})
+   }else book.push({id:book.length+1,time,qty,item:'鮮蝦鍋貼'})
+   pantry.update(book.slice(2))
+   mode='book'
+  }else if(cmd==='edit'){
+   const o=last()
+   o.suggest=times[(times.indexOf(o.time)+1)%times.length]
+   time=o.suggest;qty=Math.min(10,o.qty+1);mode='edit'
+  }else if(cmd==='add'||cmd==='reset'){
+   if(cmd==='reset'){book=seed();pantry.update([])}
+   qty=1;time=times[1];mode='menu'
+  }else if(cmd==='ask')mode='ask'
+  else if(cmd.startsWith('issue')){issue=Number(cmd.slice(-1));mode='result'}
+  else mode='book'
+  render()
+ })
+ root.addEventListener('startOrderTour',()=>{
+  mode='menu';time=times[1];qty=1;render(false)
+ })
+ render(false)
+ return ()=>{
+  if(pantry.showTicket){mode='book';pantry.showTicket=false}
+  render(false)
+ }
+}
+
+// A session-only shop. No customer input is sent to LINE, Google or the form.
+const shopHours=['11:00–20:00','11:00–18:00','今天店休']
+const dumplingShop={hours:0}
+// Opening counts already reflect the two sample tickets in the lunch ledger.
+const pantry={
+ opening:[6,9],sold:0,last:null,revision:0,showResult:false,showTicket:false,
+ get available(){return Math.max(0,this.opening[1]-this.sold)},
+ get short(){return Math.max(0,this.sold-this.opening[1])},
+ get balance(){return this.short?'缺 '+this.short+' 包':'剩 '+this.available+' 包'},
+ required(target,sold=this.sold){return Math.max(0,target+sold-this.opening[1])},
+ update(orders){
+  const before=this.sold
+  this.sold=orders.reduce((sum,o)=>sum+o.qty,0)
+  const delta=this.sold-before
+  const order=orders.at(-1)
+  this.last=order?{id:'#'+String(order.id).padStart(3,'0'),delta,before}:null
+  this.revision++
+ },
+ get movement(){
+  const from=this.opening[1]-this.last.before
+  return this.last.delta===0?this.balance:(from<0?'缺 '+(-from):from)+' 包 → '+this.balance
+ },
+ get change(){
+  const n=this.last.delta
+  return n===0?'份數不變，未重扣':n>0?'扣 '+n*10+' 顆':'加回 '+(-n*10)+' 顆'
+ }
+}
+const experiences=new Map()
+function openExperience(k){
+ let entry=experiences.get(k)
+ if(!entry){
+  const root=document.createElement('div')
+  root.id=k===1?'orders':'service'+k
+  root.className='shopSlip'
+  root.setAttribute('aria-label','日日鍋貼店・'+data[k-1][1]+'體驗')
+  $('activity').replaceChildren(root)
+  const restore=k===1?setupOrders(root):setupService(root,k)
+  experiences.set(k,{root,restore})
+ }else{
+  $('activity').replaceChildren(entry.root)
+  entry.restore()
+ }
+}
+function setupService(root,k){
+ // Each section owns its working values, including unsent edits and the last result.
+ let page,issue,back,allAdvice=false
+ const btn=(id,label,cls='secondary')=>`<button type="button" data-task="${id}" class="${cls}">${label}</button>`
+ const plain=(id,label)=>btn(id,label,'plain')
+ const main=(id,label)=>btn(id,label,'primary')
+ const foot=(left,right)=>`<div class="slipFoot">${left}${right}</div>`
+ const head=(label,name='日日鍋貼店')=>`<div class="slipHead"><strong>${name}</strong><b>${label}</b></div>`
+ const links=(more='')=>`<div class="again">${more}${plain('reset','重新體驗')}</div>`
+ const finish=(next='',more='')=>foot(next,main('consult','看我的改善建議 →'))+links(more)
+ const options=(id,items,index)=>`<div class="pickup">${items.map((t,i)=>`<button data-task="${id}${i}" aria-pressed="${i===index}">${t}</button>`).join('')}</div>`
+ const note=t=>`<div class="notice" role="status">✓ ${t}</div>`
+ const table=(titles,rows,active=-1)=>`<table><thead><tr>${titles.map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===active?'mine':''}">${r.map(t=>'<td>'+t+'</td>').join('')}</tr>`).join('')}</tbody></table>`
+ const choose=(id,label)=>btn(id,label+'<span>→</span>','choice')
+ const screen=(cue,content)=>({cue,content})
+ function stock(){
+  const products=['招牌鍋貼','鮮蝦鍋貼']
+  let busy=false,seen=-1
+  const targets=()=>busy?[30,18]:[20,12]
+  const needs=()=>[Math.max(0,targets()[0]-pantry.opening[0]),pantry.required(targets()[1])]
+  const summary=()=>products.map((name,i)=>name+(needs()[i]?'補 '+needs()[i]+' 包':'庫存足夠')).join('，')
+  const tips=[
+   ['常常缺貨','把平日和週末分開備貨','先記兩週每天的用量，分別設定平日和週末的備貨量。叫貨前再扣掉現有庫存和已下單的數量。'],
+   ['叫太多放不下','先扣庫存，再列缺口','把品項和包裝單位固定在表裡。只列出不足的品項，庫存達標就不用再叫。'],
+   ['交班時容易漏叫','讓盤點和叫貨用同一張表','打烊的人填庫存，隔天負責叫貨的人只看待補清單。送出後記上時間和經手人，避免重複下單。']
+  ]
+  function view(){
+   const linked=pantry.last,counts=pantry.opening
+   if(page==='start')return screen(linked?'調整送單前庫存，訂單會自動扣回。':'打烊了，明天還要叫幾包？',head(linked?'送單前庫存':'打烊盤點')+
+    (linked?'<p>鮮蝦已訂 '+pantry.sold+' 份，會從下方包數扣除。</p>':'<p>拖動滑桿，填入冷凍庫剩下的包數。</p>')+
+    products.map((name,i)=>`<label class="inventory"><b>${name}</b><input type="range" min="0" max="32" value="${counts[i]}" data-count="${i}" aria-label="${name}盤點包數"><output>${counts[i]} 包</output></label>`).join('')+
+    foot('<small>平日目標<br>招牌 20 包・鮮蝦 12 包</small>',main('calculate','算出叫貨量 →'))+
+    (linked?'':plain('tryOrder','去第一間試點餐，看看庫存怎麼扣 →')))
+   const deep=page==='deep',goal=targets(),need=needs()
+   const total=need[0]+need[1]
+   const available=[counts[0],pantry.available]
+   const sync=linked?`<div class="syncBox" role="status"><b>第一間訂單 ${linked.id}・${pantry.change}</b>
+    <small>鮮蝦原有 ${counts[1]} 包，累計訂 ${pantry.sold} 份，${pantry.balance}</small></div>`:''
+   const math=pantry.short?`鮮蝦先補訂單缺口 ${pantry.short} 包，再備 ${goal[1]} 包`:need[1]?`鮮蝦目標 ${goal[1]} − 現有 ${available[1]} ＝ 補 ${need[1]} 包`:'鮮蝦已達備貨目標，這次免叫。'
+   return screen(linked?'訂單連動庫存，1 份扣 1 包（10 顆）。':'庫存足夠的品項，自動略過。',head('叫貨單・包數')+sync+
+    (deep?options('day',['平日','週末加量'],+busy):'')+
+    note(total?'兩款合計要補 '+total+' 包':'兩種都夠，這次不用叫貨')+
+    table(['品項','目標','現有','補貨'],products.map((p,i)=>[p,goal[i],available[i],need[i]||'免叫']),linked?1:-1)+
+    (linked?'<small class="history">'+math+'</small>':deep?'<small class="history">週末目標提高到招牌 30 包、鮮蝦 18 包。</small>':'')+
+    finish(deep?btn('start','重新盤點'):btn('deep','試算週末'),(linked?plain('tryOrder','回第一間看訂單'):plain('tryOrder','試點餐扣庫存'))+(deep?'':plain('start','修改庫存'))))
+  }
+  return {view,tips,example:()=>`剛才依${busy?'週末':'平日'}用量算出，${summary()}。`,enter(){
+   if(pantry.showResult||seen!==pantry.revision){
+    page=pantry.last?'book':'start'
+    busy=false;seen=pantry.revision;pantry.showResult=false
+   }
+  },input(el){
+   if(el.dataset.count===undefined)return
+   pantry.opening[el.dataset.count]=+el.value
+   el.nextElementSibling.textContent=el.value+' 包'
+  },act(cmd){
+   if(cmd==='tryOrder'){pantry.showTicket=Boolean(pantry.last);go(1);return}
+   if(cmd==='calculate'){page='book';busy=false}
+   if(cmd==='deep'){page='deep';busy=true}
+   if(cmd.startsWith('day'))busy=cmd==='day1'
+  }}
+ }
+ function shifts(){
+  let who='小安',was='小安',candidate='小晴'
+  const tips=[
+   ['臨時請假找不到人','先找出這段時間能代班的人','讓同事先填可上班時段。有人請假時，先排除已排班和無法出勤的人，再詢問符合的人。'],
+   ['群組裡都是舊班表','讓全店只看一份最新班表','把班表連結釘在群組，大家都從同一頁查看。換班後標出新舊人選，請接班人確認。'],
+   ['常把同事排到兩個崗位','先檢查時間重疊，再確認換班','每筆班別記下日期、起訖時間和崗位。新班和原班重疊時先提醒店長，避免現場少一個人。']
+  ]
+  function view(){
+   if(page==='lunch')return screen('先看看中午誰在顧外帶。',head('週五午餐')+
+    '<div class="request">客人反映　外帶等了 40 分鐘</div><p><b>12:00–13:00　午餐尖峰</b></p>'+
+    table(['崗位','值班人員'],[['煎台','小安'],['收銀、打包','阿哲'],['外帶取餐','阿哲兼顧']],2)+
+    foot(plain('start','看晚班'),main('staff','查誰能支援 →')))
+   if(page==='staff')return screen('先確認時間，再請人支援。',head('午餐支援')+
+    '<p>阿哲同時收銀、打包，還要交餐。</p>'+
+    table(['同事','12:00–13:00'],[['小安','煎台值班中'],['小晴','可支援外帶']],1)+
+    foot(plain('lunch','回午班'),main('cover','安排小晴支援 →')))
+   if(page==='covered')return screen('分開收銀和取餐，追蹤等候時間。',head('週五 12:00–13:00')+
+    note('午班已同步，外帶窗口由小晴支援')+
+    table(['崗位','原本','調整後'],[['煎台','小安','小安'],['收銀、打包','阿哲','阿哲'],['外帶取餐','阿哲','小晴']],2)+
+    '<small class="history">下次午餐記錄取餐等候時間，再看調整是否有效。</small>'+
+    finish(btn('start','看晚班'),plain('lunch','看原班表')))
+   if(page==='start')return screen('週五有人請假，誰能接晚班？',head('週五排班')+
+    '<div class="request">小安「週五臨時有事，晚班能找人代嗎？」</div><p><b>煎台晚班　17:00–21:00</b></p>'+
+    options('person',['小晴・可代','阿哲・有班'],candidate==='小晴'?0:1)+
+    (candidate==='阿哲'?'<p class="conflict" role="status">阿哲 18:00–21:00 在櫃檯，請改選小晴。</p>':'')+
+    foot('<small>目前值班　小安</small>',candidate==='阿哲'?main('pick','改選小晴'):main('assign','換給小晴 →')))
+   if(page==='deep')return screen('換班前，先排除時間衝突。',head('代班檢查')+
+    '<p>阿哲也想接煎台，兩個崗位會撞班嗎？</p>'+
+    table(['週五','崗位','時間'],[['阿哲','櫃檯','18:00–21:00'],['待檢查','煎台','17:00–21:00']],1)+
+    foot(plain('book','回班表'),main('check','檢查時段 →')))
+   const conflict=page==='conflict'
+   return screen('改一次，店長和同事同步看到。',head('週五・煎台晚班')+
+    (conflict?'<p class="conflict" role="status">阿哲有 3 小時撞班，保留原班表。</p>':note(was+' → '+who+'，兩份班表同步更新'))+
+    table(['查看的人','值班','時間'],[['店長',who,'17:00–21:00'],['員工',who,'17:00–21:00']],1)+
+    finish(conflict?btn('book','看班表'):btn('deep','試查撞班'),plain('swap','換給'+(who==='小安'?'小晴':'小安'))))
+  }
+  return {view,tips,example:()=>back==='covered'?'剛才把外帶交給小晴，阿哲就能專心收銀、打包。':`剛才把週五煎台從${was}換給${who}，店長和員工看到的都是${who}。`,act(cmd){
+   if(cmd==='lunch'||cmd==='staff')page=cmd
+   if(cmd==='cover')page='covered'
+   if(cmd==='person1')candidate='阿哲'
+   if(cmd==='person0'||cmd==='pick')candidate='小晴'
+   if(cmd==='assign'||cmd==='swap'){was=who;who=who==='小安'?'小晴':'小安';page='book'}
+   if(cmd==='check')page='conflict'
+  }}
+ }
+ function site(){
+  let tab=0,draft=dumplingShop.hours,previous=null
+  const tabs=['菜單','營業時間','怎麼走']
+  const tips=[
+   ['常被問價格','把菜單和價格放在同一頁','把招牌品項、每份顆數和價格列在一起，旁邊放點餐入口。調價時只要更新這一頁。'],
+   ['臨時店休很難通知','把今天的異動放在最上面','保留每週固定營業時間，另外標示今天提早打烊或臨時店休。讓 LINE 和網站共用同一份公告。'],
+   ['客人找不到店','在地址旁補上最後一段路','寫出附近地標、步行方向和取餐窗口的位置，再加上地圖連結，讓第一次來的客人也找得到。']
+  ]
+  function view(){
+   const hours=dumplingShop.hours
+   if(page==='deep')return screen('試當店長，改一次營業公告。',head('店長編輯')+
+    '<p>今天的外帶窗口開到幾點？</p>'+options('hour',['正常營業','提早打烊','臨時店休'],draft)+
+    '<div class="request">公告預覽　'+shopHours[draft]+'</div>'+
+    foot(plain('book','取消'),main('publish','更新店面預覽 →')))
+   const details=[
+    '<div class="menuPrices"><span>招牌鍋貼</span><b>10 顆　$70</b><span>鮮蝦鍋貼</span><b>10 顆　$90</b></div>',
+    '<p>週二至週日　11:00–20:00<br>週一固定公休</p>',
+    '<p>超能商店街 1 號，鐘樓旁。<br>認明紅色餐車，右側窗口取餐。</p>'
+   ]
+   const published=page==='published'
+   return screen('把客人常問的事放在一個網址。',head('店家網站')+
+    `<div class="storefront"><strong>現煎鍋貼・外帶自取</strong><span>${hours===2?'今天店休':'今日 '+shopHours[hours]}</span></div>`+
+    options('tab',tabs,page==='start'?-1:tab)+
+    (page==='start'?'<p>想先知道什麼？點上面任一項查查看。</p>':details[tab]+
+     (published?note('公告已更新，LINE 也會用新時間回覆。'):'')+
+     finish(published?btn('testLine','去 LINE 試問'):btn('deep','試改公告'),tab===0?plain('order','去點餐 →'):published?plain('deep','編輯公告'):'')))
+  }
+  return {view,tips,example:()=>previous!==null?`剛才把公告從「${shopHours[previous]}」改為「${shopHours[dumplingShop.hours]}」，客人能直接看到。`:`剛才只點一次「${tabs[tab]}」，就找到了日日鍋貼店的資訊。`,act(cmd){
+   if(cmd.startsWith('tab')){tab=+cmd.slice(-1);page='book'}
+   if(cmd==='deep')draft=tour.active()?dumplingShop.hours:(dumplingShop.hours===0?1:0)
+   if(cmd.startsWith('hour'))draft=+cmd.slice(-1)
+   if(cmd==='publish'){previous=dumplingShop.hours;dumplingShop.hours=draft;tab=1;page='published'}
+   if(cmd==='testLine'){pendingHours=!tour.active();go(5)}
+   if(cmd==='order')go(1)
+  }}
+ }
+ function line(){
+  let question=0,askedAt=dumplingShop.hours
+  const questions=['今天有開嗎？','能訂位嗎？','有外帶嗎？']
+  const tips=[
+   ['忙到來不及回','先讓常見問題有答案','整理客人最常問的三件事，設成對話選項。先回營業時間、訂位和外帶方式，其他問題再交給人。'],
+   ['店休還有人白跑','讓自動回覆讀取當天公告','先檢查當天的臨時異動，再回覆平常的營業時間。把網站和 LINE 的更新交給同一位店員。'],
+   ['特殊需求容易漏掉','把需要判斷的訊息交給店員','改單、客訴和大量訂購先標成待處理，附上前面的對話。店員確認後再回覆能否承接。']
+  ]
+  function view(){
+   const handoff=page==='deep'
+   const selected=page!=='start'
+   const answers=[
+    askedAt===2?'今天店休，請別白跑一趟。一般營業日是週二到週日。':'今天營業時間是 '+shopHours[askedAt]+'，週一固定公休。',
+    '可以！請留下日期、時間和人數，店員確認後才算訂位成功。',
+    askedAt===2?'今天店休，其他營業日可以線上點餐，來店取餐。':'可以！在點餐頁選好份數和取餐時間，到紅色餐車右側取餐。'
+   ]
+   const q=handoff?'明天中午能一次做 80 份嗎？':questions[question]
+   const answer=handoff?'大量訂單要先確認人手和備料，已列為待店員確認。':answers[question]
+   const bubbles=selected?`<div class="chatLog" role="status"><div class="outgoing">${q}</div><div class="incoming">${answer}</div></div>`:'<div class="chatLog"><div class="incoming">你好，我是日日鍋貼店的小幫手。想問什麼呢？</div></div>'
+   return screen('忙著煎鍋貼，也能先回客人。',head(handoff?'等店員接手':'LINE 自動回覆')+bubbles+
+    (handoff?'<small class="history">店員待辦　確認明天中午能否供應 80 份</small>':options('msg',questions,selected?question:-1))+
+    (selected?finish(handoff?btn('book','回對話'):btn('deep','試問大量訂購'),handoff?'':plain('site','去網站改公告')):'<small class="history">點一則訊息，試當來店前的客人。</small>'))
+  }
+  return {view,tips,example:()=>back==='deep'?'剛才的 80 份鍋貼需要店員確認，小幫手先把需求記下來。':`剛才客人問「${questions[question]}」，不用等店員打字就收到回覆。`,act(cmd){
+   if(cmd.startsWith('msg')){question=+cmd.slice(-1);askedAt=dumplingShop.hours;page='book'}
+   if(cmd==='site')go(4)
+  }}
+ }
+ function reviews(){
+  const batches=[
+   {items:[[5,'鍋貼外皮酥脆'],[2,'外帶等了四十分鐘'],[5,'鮮蝦很飽滿']],good:'酥脆外皮、鮮蝦內餡',problem:'外帶等了 40 分鐘',reply:'很抱歉讓您等了這麼久。我們會檢查當時的出餐順序，並提醒同事主動告知等候時間。',task:'核對午餐尖峰的預約量與出餐時間'},
+   {items:[[1,'回家才發現少一份'],[5,'店員很親切'],[4,'線上點餐很方便']],good:'服務親切、點餐方便',problem:'外帶少裝一份',reply:'很抱歉讓您少拿了一份。請私訊取餐時間和單號，我們會核對並協助處理。',task:'向打包同事確認出餐時是否逐項核對'},
+   {items:[[4,'店裡很乾淨'],[5,'招牌鍋貼好吃'],[2,'沾醬有點太鹹']],good:'環境整潔、招牌鍋貼',problem:'沾醬偏鹹',reply:'謝謝您提醒我們。很抱歉這次的鹹度不合口味，我們會再確認沾醬的調製比例。',task:'請廚房確認沾醬比例與量匙'}
+  ]
+  let i=0,draft='';const drafts=['','','']
+  const tips=[
+   ['沒空一則一則看','每天先看一份摘要','把每日新增評論整理成好評重點和優先處理事項，在打烊後送到 LINE。需要細節時再回原文確認。'],
+   ['怕漏掉負評','低星評論先交給值班主管','先標示一、二星評論，再按等候、漏餐、口味分類。由值班主管確認現場狀況，留下處理紀錄。'],
+   ['不知道怎麼回','先看草稿，再由店員確認','先回應客人的具體感受，再說明能查證的下一步。涉及訂單細節時改用私訊，確認後再公開回覆。']
+  ]
+  function view(){
+   const batch=batches[i],low=batch.items.find(([s])=>s<=2)
+   if(page==='start')return screen('評論太多，先處理哪一則？',head('Google 評論')+
+    '<div class="ratingList">'+batch.items.map(([n,t])=>`<div><span aria-label="${n} 星">${'★'.repeat(n)+'☆'.repeat(5-n)}</span>${t}</div>`).join('')+'</div>'+
+    foot(btn('more','換一批'),main('analyze','整理成 LINE 日報 →')))
+   if(page==='deep')return screen('先看原文，再調整回覆內容。',head('回覆草稿')+
+    '<p class="conflict">'+low[0]+' 星「'+low[1]+'」</p><textarea maxlength="180" rows="4" aria-label="編輯回覆草稿"></textarea><small>只保留在本頁，不會發布到 Google。</small>'+
+    foot(plain('book','回日報'),main('save','保留草稿')))
+   if(page==='saved')return screen('把負評轉成店員能處理的事。',head('店長待辦')+
+    note('草稿已留在本頁，尚未發布')+'<div class="draftText"></div><p><b>下一步</b>　'+batch.task+'</p>'+
+    finish(btn('deep','修改草稿'),plain('book','回日報')))
+   return screen('一眼看懂今天的好評和待辦。',head('LINE 日報・3 則')+
+    '<p><b>好評</b>　'+batch.good+'</p><p class="conflict"><b>優先處理</b>　'+low[0]+' 星・'+batch.problem+'</p><div class="request"><b>建議回覆</b>　'+batch.reply+'</div>'+
+    (i===0?'<button class="lunchLink" data-task="lunchLink">等候太久？檢查午班人力 →</button>':'')+
+    finish(btn('deep','編輯回覆'),plain('start','看原始評論')+plain('more','換一批')))
+  }
+  return {view,tips,example:()=>`剛才的 3 則評論裡，日報先標出了「${batches[i].problem}」，也附上了回覆草稿。`,after(){
+   const area=root.querySelector('textarea')
+   if(area){area.value=draft;root.querySelector('[data-task="save"]').disabled=!draft.trim()}
+   const box=root.querySelector('.draftText')
+   if(box)box.textContent=draft
+  },input(el){
+   if(el.tagName==='TEXTAREA'){draft=el.value;root.querySelector('[data-task="save"]').disabled=!draft.trim()}
+  },act(cmd){
+   if(cmd==='more'||cmd==='tourReview'){drafts[i]=draft;i=cmd==='more'?(i+1)%batches.length:0;draft=drafts[i];page='start'}
+   if(cmd==='lunchLink'){pendingLunch=true;go(3)}
+   if(cmd==='analyze')page='book'
+   if(cmd==='deep'&&!draft)draft=batches[i].reply
+   if(cmd==='save')page='saved'
+  }}
+ }
+ const factory=[null,null,stock,shifts,site,line,reviews][k]
+ let service=factory()
+ page='start'
+ function adviceOptions(){
+  if(k!==3||back!=='covered')return service.tips
+  const lunch=['外帶客人等太久','先試一週尖峰分工','記下取餐預約時間和實際交餐時間。挑最常延誤的一小時，安排專人交餐，再比較相同時段的等候時間。',service.example()]
+  if(!allAdvice)return [lunch,...service.tips.slice(1)]
+  return [
+   ['接單忙，沒空算庫存','從最常缺貨的品項開始','先設定每份要用多少原料，再把訂單數量換成用量。每天打烊核對一次實際庫存，依平日和週末分開算補貨量。','剛才兩份鮮蝦鍋貼一送單，庫存就少了兩包。'],
+   ['客人總在問同樣的事','先讓兩個地方共用一份公告','整理客人最常問的三個問題，讓網站和 LINE 讀取同一份答案。每次異動後，用客人的身分試問一次。','剛才網站改成「'+shopHours[dumplingShop.hours]+'」，LINE 就跟著更新了。'],
+   lunch
+  ]
+ }
+ root.addEventListener('allAdvice',()=>{allAdvice=true;back=page;page='ask';render()})
+ function consult(){
+  return screen('換成你的店，哪一步最費心？',head(plain('return','回體驗'),'小時幫你想辦法')+
+   '<h3>你店裡最常遇到什麼？</h3>'+adviceOptions().map(([label],i)=>choose('tip'+i,label)).join(''))
+ }
+ function result(){
+  const [label,title,tip,example]=adviceOptions()[issue]
+  return screen('從你最想改善的地方開始。',head(label,'小時的建議')+
+   '<h3>'+title+'</h3><p>'+ (example||service.example())+'</p><p>'+tip+'</p>'+
+   foot(plain('again','換個困擾'),`<a class="primary" target="_blank" rel="noopener" href="${document.querySelector('header .talk').href}">填表聊聊我的店 ↗</a>`)+links(plain('return','回體驗')))
+ }
+ function render(focus=true){
+  const output=page==='ask'?consult():page==='tip'?result():service.view()
+  root.dataset.step=page
+  $('serviceTitle').dataset.cue=output.cue
+  root.innerHTML=output.content
+  service.after?.()
+  if(focus){
+   root.tabIndex=-1
+   root.focus({preventScroll:true})
+   const studio=$('studio')
+   const excess=root.getBoundingClientRect().bottom-studio.getBoundingClientRect().bottom
+   if(excess>0)studio.scrollTop+=excess+5
+  }
+ }
+ root.addEventListener('input',e=>service.input?.(e.target))
+ root.addEventListener('click',e=>{
+  const cmd=e.target.closest('[data-task]')?.dataset.task
+  if(!cmd)return
+  if(cmd==='reset'){
+   if(k===4)dumplingShop.hours=0
+   if(k===2)pantry.opening=[6,9]
+   service=factory();page='start'
+  }else if(cmd==='consult'){allAdvice=false;back=page;page='ask'}
+  else if(cmd==='again')page='ask'
+  else if(cmd==='return')page=back
+  else if(cmd.startsWith('tip')){issue=+cmd.slice(-1);page='tip'}
+  else{
+   if(['start','book','deep'].includes(cmd))page=cmd
+   service.act(cmd)
+  }
+  render()
+ })
+ root.addEventListener('startServiceTour',()=>{
+  page='start'
+  if(k===6)service.act('tourReview')
+  render(false)
+ })
+ function restore(){
+  service.enter?.()
+  if(k===3&&pendingLunch){pendingLunch=false;page='lunch'}
+  if(k===5&&pendingHours){pendingHours=false;service.act('msg0')}
+  render(false)
+ }
+ restore()
+ return restore
+}
+let pendingHours=false,pendingLunch=false
+
+// Reuse the live order and stock controls. Navigation only advances after the action succeeds.
+const tour=(()=>{
+ let step=0,route=0,full=false,pending=null,resumeFilm=false,hour=1,jump=0
+ const body=document.body, speech=$('speech'),progress=$('lessonProgress')
+ const names=['接單與庫存','網站與回覆','評論與排班']
+ const active=()=>step!==0||!!pending
+ function start(which=0,all=false){
+  if(pending)return
+  if($('guidebox').open)$('guidebox').close()
+  clear()
+  route=which;full=all
+  hour=dumplingShop.hours===1?2:1
+  pending={k:[1,4,6][route],next:1}
+  if(current===pending.k)onShop(current)
+  else go(pending.k)
+ }
+ function onShop(k){
+  if(!pending){if(step)close(false);return}
+  if(pending.k!==k){filmEl.pause();return}
+  step=pending.next;pending=null
+  resumeFilm=!filmEl.paused
+  filmEl.pause()
+  if(step===1||k===5)$('activity').firstElementChild.dispatchEvent(new Event(k===1?'startOrderTour':'startServiceTour'))
+  body.classList.add('onTour')
+  draw()
+ }
+ function clear(){
+  for(const {root} of experiences.values()){
+   for(const el of root.querySelectorAll('[data-coach]')){
+    el.removeAttribute('data-coach')
+    el.removeAttribute('aria-describedby')
+   }
+   for(const el of root.querySelectorAll('[data-rest]')){
+    el.inert=false
+    el.removeAttribute('data-rest')
+   }
+  }
+ }
+ function close(continueMedia=true){
+  pending=null
+  if(!step)return
+  clear()
+  step=0
+  body.classList.remove('onTour')
+  body.removeAttribute('data-lesson')
+  if(continueMedia&&resumeFilm)filmEl.play().catch(syncVideo)
+  if(['#tour','#routes'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)
+  if(continueMedia)$('studio').scrollTop=0
+ }
+ function draw(){
+  clear()
+  const last=pantry.last
+  const need=goal=>pantry.required(goal)
+  const count=last?.delta
+  const left=pantry.short?'還缺 '+pantry.short+' 包才能出餐':'還有 '+pantry.available+' 包'
+  const stages=[[
+   null,
+   ['一起接第一筆單','老闆，客人要兩份鮮蝦鍋貼。點一下「＋」，幫我多加一份吧！','[data-do="more"]','加一份'],
+   ['約好取餐時間','兩份共 20 顆。客人說中午 12:50 來拿，幫我選好時間。','[data-do="12:50"]','選這裡'],
+   ['換你送單囉','數量和時間都對了！按下「試送一筆訂單」，看看店裡會收到什麼。','[data-do="submit"]','送出'],
+   ['訂單自己排好了',`${last?.id} 已排進 12:50。賣出 ${count} 份，庫存也扣了 ${count} 包。點綠色區塊，跟我去第二間！`,'[data-do="inventory"]','看庫存',2],
+   ['不用再拿計算機',`剛才的 ${last?.id} 扣了 ${count} 包，${left}。平日要備 12 包，${need(12)?'鮮蝦要補 '+need(12)+' 包':'鮮蝦不用補'}。試試週末呢？`,'[data-task="deep"]','試算'],
+   ['接單到叫貨，完成！',`週末目標提高到 18 包，鮮蝦${need(18)?'要補 '+need(18)+' 包':'仍然足夠'}。只要接一次單，就能算出還要叫多少貨。`,null,'']
+  ],[null,
+   ['客人出門前想確認時間','今天臨時要改營業時間。先看看客人在網站上會查到什麼。','[data-task="tab1"]','查時間'],
+   ['今天有異動','平常的營業時間照舊。換你當店長，替今天加一則公告。','[data-task="deep"]','改公告'],
+   ['今天怎麼開店？',hour===1?'今天提早到傍晚六點打烊，選「提早打烊」看看預覽。':'今天臨時休息一天，選「臨時店休」看看預覽。','[data-task="hour'+hour+'"]','選這裡'],
+   ['確認公告','預覽寫著「'+shopHours[hour]+'」。更新後，看看客人會收到什麼消息。','[data-task="publish"]','更新'],
+   ['只改一次就夠了嗎？','網站已更新。跟我去 LINE，試試不用再手動改一次回覆。','[data-task="testLine"]','去試問',5],
+   ['換你當客人','傳一句「今天有開嗎？」看看小幫手有沒有讀到剛才的公告。','[data-task="msg0"]','試問'],
+   ['網站和 LINE 同步了！','回覆裡也寫著「'+shopHours[hour]+'」。店員忙著煎鍋貼，客人出門前就能確認時間。']
+  ],[null,
+   ['忙完了，先看哪一則？','今天收到三則 Google 評論。試著整理成一份日報，找出最需要處理的事。','[data-task="analyze"]','整理'],
+   ['客人等了 40 分鐘','先別急著加人。去看午餐尖峰的班表，找找哪個環節可能忙不過來。','[data-task="lunchLink"]','看午班',3],
+   ['阿哲同時忙三件事','中午十二點到一點，阿哲要收銀、打包又要交餐。查查誰有空支援。','[data-task="staff"]','查人手'],
+   ['把取餐交給小晴','小晴這一小時有空。請她負責外帶取餐，讓阿哲專心收銀和打包。','[data-task="cover"]','安排'],
+   [full?'六間店都逛完了！':'午班分工排好了！',(full?'你讓訂單連動庫存、公告同步到 LINE，也從評論找到了排班改善方向。':'小晴支援外帶取餐，阿哲負責收銀和打包。')+'接下來記錄午餐等候時間，看看分工有沒有效。']
+  ]][route]
+  const data=stages[step],done=step===stages.length-1,more=done&&full&&route<2
+  jump=data[4]
+  body.dataset.lesson=step
+  $('lessonCount').textContent=(full?(route+1)+'/3 · ':'')+names[route]+'　'+step+' / '+(stages.length-1)
+  $('lessonTitle').textContent=data[0]
+  $('lessonText').textContent=data[1]
+  $('lessonFinish').hidden=!done
+  $('lessonContinue').hidden=!more
+  if(more)$('lessonContinue').textContent='接著看'+names[route+1]+' →'
+  $('lessonAgain').hidden=more
+  $('lessonExit').textContent=done?'自由探索':'退出導覽'
+  progress.innerHTML='<i></i>'.repeat(stages.length-1)
+  Array.from(progress.children).forEach((el,i)=>el.classList.toggle('passed',i<step))
+  const target=data[2]&&$('activity').querySelector(data[2])
+  if(!done&&!target){close();return}
+  for(const el of $('activity').querySelectorAll('button,input,a')){
+   if(el!==target){el.inert=true;el.dataset.rest=''}
+  }
+  if(target){
+   target.dataset.coach=data[3]
+   target.setAttribute('aria-describedby','lessonText')
+  }
+  $('studio').scrollTop=0
+  const focus=target||$(more?'lessonContinue':'lessonAdvice')
+  focus.focus({preventScroll:true})
+  if(!reduced.matches){
+   const mascot=$('lessonPet')
+   const hop=done||!!jump
+   mascot.animate(hop?[{transform:'translateY(0)'},{transform:'translateY(-22%) rotate(9deg)',offset:.36},{transform:'translateY(0)'},{transform:'translateY(-6%) rotate(-4deg)'},{transform:'none'}]:[{transform:'translateX(-14%) rotate(-7deg)'},{transform:'translateX(5%) rotate(5deg)'},{transform:'none'}],{duration:hop?760:460,easing:'ease-out'})
+   speech.animate([{opacity:.4,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240})
+  }
+  requestAnimationFrame(()=>{
+   if(!active())return
+   const box=$('studio').getBoundingClientRect(),tip=focus.getBoundingClientRect()
+   if(tip.bottom>box.bottom-10)$('studio').scrollTop+=tip.bottom-box.bottom+16
+  })
+ }
+ $('activity').addEventListener('click',e=>{
+  if(!active())return
+  const b=e.target.closest('[data-coach]')
+  if(!b)return
+  if(pending)return
+  if(jump){pending={k:jump,next:step+1};clear();return}
+  if(route===0){
+   if(step===1&&$('servings').textContent!=='2 份')return
+   if(step===2&&b.getAttribute('aria-pressed')!=='true')return
+   if(step===3&&$('orders').dataset.step!=='book')return
+   if(step===5&&$('service2').dataset.step!=='deep')return
+  }
+  step++;draw()
+ })
+ window.addEventListener('hashchange',()=>{
+  if(location.hash==='#tour'&&!active())start()
+  if(location.hash==='#routes'){close();guide()}
+ })
+ $('lessonExit').onclick=()=>{close();$('venue').focus({preventScroll:true})}
+ $('lessonAdvice').onclick=()=>{
+  close()
+  if(full&&route===2)$('service3').dispatchEvent(new Event('allAdvice'))
+  else $('activity').querySelector('[data-task="consult"]').click()
+ }
+ $('lessonAgain').onclick=()=>start(full?0:route,full)
+ $('lessonRoutes').onclick=()=>{close();guide()}
+ $('lessonContinue').onclick=()=>start(route+1,true)
+ const routeForShop=[null,0,0,2,1,1,2]
+ const labels=['接單 → 扣庫存','改公告 → LINE 回覆','看評論 → 排班']
+ function offer(k){
+  const index=routeForShop[k]
+  $('launchTour').textContent='小時帶我試試看　'+labels[index]
+  $('launchTour').onclick=()=>start(index)
+ }
+ document.querySelectorAll('#routes .route').forEach(b=>b.onclick=()=>start(+b.dataset.route))
+ $('tourAll').onclick=()=>start(0,true)
+ return {start,active,close,onShop,offer}
+})()
+
+const tips=['把訂單收進表格','算出該補幾包','同步最新班表','讓客人自己查','幫你回常見問題','整理評論重點']
+const greeting=$('bubble').textContent
+function hint(i){
+ activeStore=i;fx()
+ $('bubble').textContent=i<0?greeting:tips[i];$('helper').classList.toggle('look',i>=0)
+}
+$('oneShop').onclick=()=>guide(!$('routes').hidden)
+function guide(single=false){
+ $('choices').hidden=!single;$('suggest').hidden=true
+ $('routes').hidden=single
+ $('oneShop').textContent=single?'← 回導覽路線':'直接找服務'
+ $('guidebox').scrollTop=0
+ if(!$('guidebox').open)$('guidebox').showModal()
+}
+function recommend(j){
+ $('oneShop').textContent='← 回導覽路線';$('choices').hidden=true;const box=$('suggest');box.hidden=false
+ box.innerHTML='<h3>小時推薦　'+data[j][1]+'</h3><p>'+data[j][4]+'</p><button class="cta">'+prompts[j]+'</button><button onclick="guide(true)">換個問題</button>'
+ box.querySelector('.cta').onclick=()=>go(j+1)
+ box.querySelector('.cta').focus()
+}
+const prompts=['試著送出一筆訂單','算算要補多少貨','試試看換班','看看顧客怎麼查','試問店家一句話','試做一份評論日報']
+const stops=[],buildings=[]
+const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>clamp(x)**2*(3-2*clamp(x)),lerp=(a,b,t)=>a+(b-a)*t
+let raf=0,pos=0,last=0,fly,mouse=0,pan=0
+function returnHome(){
+ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
+ go(0)
+}
+function go(k){
+ if(k===0&&tour.active())tour.close(false)
+ if($('guidebox').open)$('guidebox').close()
+ k=Math.max(0,Math.min(k,6))
+ fly=reduced.matches?null:{from:pos,to:k,t:performance.now()}
+ scrollTo({top:stops[k].offsetTop,behavior:'instant'});wake()
+}
+function show(k){
+ if(k===current)return
+ current=k;broadcast(k);tour.onShop(k);
+ buildings.forEach((el,i)=>el.setAttribute('aria-label',data[i][2]+(k===i+1?(el.hasAttribute('data-still')?'，繼續旋轉':'，暫停旋轉'):'')))
+ if(!k){resumeWalk();fx()};let d=data[k-1]
+ document.body.classList.toggle('dark',!!k)
+ $('kicker').textContent=k?'0'+k+' ／ 06　店家服務':'日日省超能商店街'
+ $('heading').innerHTML=k?d[1]:'小店也能有<strong>超能力</strong>'
+ $('desc').textContent=k?d[4]:'把接單、排班和回覆訊息交給 AI'
+ $('action').textContent=k?prompts[k-1]:'找出適合我的服務 →'
+ $('action').onclick=()=>{if(!k)return guide();$('activity').querySelector('button:not(:disabled),input')?.focus()}
+ $('prev').textContent=k?'← '+(k===1?'商店街':data[k-2][2]):'請小時找服務'
+ $('prev').onclick=()=>k?go(k-1):guide()
+ $('count').textContent=k?'0'+k+' / 06':''
+ $('next').textContent=k===6?'回商店街 ↑':'下一站　'+data[k][2]+' ↓'
+ $('next').onclick=()=>go((k+1)%7)
+ if(!reduced.matches)$('copy').animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:320})
+}
+let lastSize='',walkTime=0,walkFrame=0,walking=false,walkX=0,resumeWalk=()=>{}
+function layout(w,h){
+ const vertical=w/h<1.22
+ const positions=vertical?[[.184,.667,.35],[.239,.895,.379],[.812,.67,.35],[.18,.45,.302],[.5,.45,.336],[.816,.45,.307]]:
+ [[.115,.856,.222],[.342,.907,.225],[.864,.878,.249],[.22,.504,.205],[.5,.506,.215],[.78,.504,.205]]
+ return positions.map(([x,y,size])=>[x*w,y*h,Math.min(size*w,h*(vertical?.224:y<.6?.332:.39))])
+}
+function paint(w,h){
+ lastSize=w+'x'+h
+ const cv=$('land'),dpi=Math.min(2,devicePixelRatio),vert=w/h<1.22
+ cv.width=w*dpi;cv.height=h*dpi;let c=cv.getContext('2d');c.scale(dpi,dpi)
+ let seed=4192;const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
+ const oval=(x,y,rx,ry,color)=>{c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fill()}
+ const grad=c.createLinearGradient(0,0,0,h*.47);grad.addColorStop(0,'#ffe3ae');grad.addColorStop(.54,'#fff4d9');grad.addColorStop(1,'#ffc58e');c.fillStyle=grad;c.fillRect(0,0,w,h)
+ for(let i=0;i<3;i++){c.fillStyle=['#efcc9b','#d2bc88','#9ca477'][i];c.beginPath();c.moveTo(0,h)
+ for(let x=0;x<=w+4;x+=4)c.lineTo(x,h*(.295+i*.046+Math.sin(x/w*16+i*2)*.029+Math.cos(x/w*28+i)*.013+rnd()*.006))
+ c.lineTo(w,h);c.fill()}
+ const edge=h*(vert?.411:.446),u=Math.min(w/1300,h/730)
+ function tree(x,y,k,pink){
+ oval(x+6*k,y,34*k,7*k,'#452a1230')
+ c.fillStyle='#774a2d';c.fillRect(x-3*k,y-52*k,6*k,52*k)
+ const leaves=pink?['#b95c47','#df8060','#f69d7e','#ffc79b']:['#526534','#73853e','#94a346','#c9be52']
+ for(let j=0;j<46;j++){let a=rnd()*6.28,r=Math.sqrt(rnd())*22*k;oval(x+Math.cos(a)*r,y-(35+j*.61)*k+Math.sin(a)*r,10*k,11*k,leaves[Math.floor(j/12)])}
+ }
+ for(let j=0;j<105;j++)tree(rnd()*w,edge+2,u*(.35+rnd()*.66),rnd()<.28)
+ const floor=c.createLinearGradient(0,edge,0,h);floor.addColorStop(0,'#e5b879');floor.addColorStop(.5,'#ffdfab');floor.addColorStop(1,'#e9b67e');c.fillStyle=floor;c.fillRect(0,edge,w,h-edge)
+ let n=0
+ for(let y=edge;y<h;){let r=7*u+17*u*(y-edge)/(h-edge);for(let x=-(n%2)*r*1.65;x<w;x+=r*3.3){c.fillStyle='rgba(165,92,26,'+rnd()*.08+')';c.fillRect(x,y,r*3.3,r);c.strokeStyle='#a560282a';c.strokeRect(x,y,r*3.3,r)}y+=r;n++}
+ c.lineJoin="round";const path=new Path2D();path.moveTo(w*.464,h*1.1);path.bezierCurveTo(w*.758,h*.776,w*.374,h*.737,w*.493,h*.565);path.lineTo(w*.50,edge)
+ const cross=new Path2D();cross.moveTo(-10,h*.526);cross.bezierCurveTo(w*.3,h*.594,w*.72,h*.485,w*1.1,h*.555)
+ for(let [p,a] of [[cross,57],[path,100]]){
+ for(let [r,col] of [[a+22,'#b18056'],[a+16,'#fff0ca'],[a,'#846f61'],[a-5,'#978577'],[3,'#fff1c9']]){c.setLineDash(r===3?[15*u,15*u]:[]);c.lineWidth=r*u;c.strokeStyle=col;c.stroke(p)}}
+ c.setLineDash([])
+ const fx=.5*w,fy=.544*h
+ for(let [r,col] of [[91,'#9b6742'],[87,'#ffedc7'],[81,'#d1a476'],[47,'#956440'],[43,'#fff1c6'],[35,'#69bcbc'],[29,'#81d7d0'],[12,'#c18742']])oval(fx,fy,r*u,r*u*.5,col)
+ for(let x of [.036,.407,.606,.952])tree(x*w,edge+24*u,1.02*u,x>.55)
+ for(let x of [.012,.977])tree(x*w,h*.615,1.45*u,x<.5)
+ for(let i=0;i<30000;i++){c.fillStyle=i%2?'#fff7df22':'#492b1414';c.fillRect(w*rnd(),edge+rnd()*h,1.1,1.1)}
+ const light=c.createRadialGradient(w*.18,h*.15,5,w*.18,h*.15,w*.5);light.addColorStop(0,'#fff7ce65');light.addColorStop(1,'#fff7ce00');c.fillStyle=light;c.fillRect(0,0,w,h)
+}
+function placeWalker(w,h,inside){
+ const v=w/h<1.22,t=v?.26+.097*walkX:.415+.221*walkX
+ const curve=(a,b,c,d)=>a*(1-t)**3+3*b*(1-t)**2*t+3*c*(1-t)*t*t+d*t**3
+ const x=w*curve(.464,.758,.374,.493),y=h*curve(1.1,.776,.737,.565)
+ const k=Math.min(w*(v?.00098:.00069),h*(v?.00074:.00085))*(1.09-t*.43)
+  $('helper').style.transform='translate('+(x-120*k)+'px,'+(y-265*k)+'px) scale('+k+')'
+}
+function makePart(timer,part){
+ const cv=document.createElement('canvas');cv.width=375;cv.height=460
+ const c=cv.getContext('2d');c.scale(375/285,460/350)
+ if(part==='body'){
+ const outline=new Path2D('M125 89 L130 70 C104 83 77 64 79 39 C80 5 124 -5 141 23 Q149 41 165 30 C192 9 234 34 220 67 C213 90 186 96 165 81 L161 95 C203 110 227 153 228 190 L233 198 L225 239 L218 246 Q200 286 162 293 Q84 312 39 259 L22 221 L12 214 L18 168 L24 162 Q48 94 125 89 Z M95 39 a17 18 0 1 0 34 0 a17 18 0 1 0 -34 0 M169 55 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0')
+ c.clip(outline,'evenodd')
+ const g=c.createLinearGradient(0,253,0,302);g.addColorStop(0,'#f5b300');g.addColorStop(1,'#974300');c.fillStyle=g;c.fillRect(0,220,260,90)
+ c.clip(new Path2D('M0 0 H285 V350 H99 L85 288 Q62 263 25 262 L0 260 Z'))
+ }else{
+ const left=part==='footA'
+ c.fillStyle='#703014';c.beginPath();c.roundRect(left?62:135,253,left?22:31,65,9);c.fill()
+ c.clip(new Path2D(left?'M7 284 Q16 258 42 265 Q75 272 84 289 L76 305 C73 338 53 340 24 320 Q1 301 7 284Z':'M121 336 Q118 305 139 302 Q193 292 197 331 L196 342 Q165 350 122 340Z'))
+ }
+ c.drawImage(timer,388,10,375,460,0,0,285,350)
+ const img=new Image();img.alt='';img.src=cv.toDataURL();img.className=part;return img
+}
+// Reuse the original cutouts without inheriting the street walker's transforms.
+function shopTimers(walker){
+ function figure(){
+  const el=document.createElement('span')
+  el.className='little-timer'
+  el.setAttribute('aria-hidden','true')
+  for(const part of walker.children)el.append(part.cloneNode())
+  return el
+ }
+ const guide=figure(),roof=figure()
+ $('lessonPet').append(figure())
+ $('ask').firstChild.replaceWith(guide)
+ roof.id='rooftopTimer'
+ document.body.append(roof)
+ const tv=$('tv'),studio=$('studio')
+ let left=0,width=0,top=0,height=0,distance=0,elapsed=0,last=0,frame=0
+ function measure(){
+  if(studio.hidden||[...studio.getAnimations(),...tv.getAnimations()].some(a=>a.playState==='running')){
+   roof.classList.remove('on')
+   return
+  }
+  const box=tv.getBoundingClientRect()
+  const logo=document.querySelector('.brand').getBoundingClientRect()
+  const home=$('homeLink').getBoundingClientRect()
+  height=Math.min(62,box.width*.118,box.top-(innerWidth<=800?58:6))
+  const nearHeader=box.top-height<document.querySelector('header').offsetHeight-5
+  left=Math.max(box.left+box.width*.12,nearHeader?logo.right+6:0)
+  const end=Math.min(box.right-box.width*.12,nearHeader?home.left-6:innerWidth)
+  width=end-left-height*.81
+  top=box.top+height*.018
+  roof.style.height=Math.max(0,height)+'px'
+  roof.classList.toggle('on',height>=32&&width>height*2&&!reduced.matches)
+ }
+ function pose(el,phase,lean){
+  const [a,b,body]=el.children
+  const swing=Math.sin(phase),lift=Math.cos(phase)
+  const up=Math.max(0,lift),down=Math.max(0,-lift)
+  a.style.transform='translate('+(-swing*12)+'%,'+(3.4-up*9)+'%) rotate('+(-swing*13+up*6)+'deg)'
+  b.style.transform='translate('+(swing*12)+'%,'+(-down*9)+'%) rotate('+(swing*12-down*6)+'deg)'
+  body.style.transform='translateY('+(-Math.abs(lift)*3)+'%) rotate('+(3.2*swing+lean)+'deg)'
+ }
+ function step(t){
+  frame=0
+  if(studio.hidden||document.hidden||reduced.matches||$('guidebox').open){last=0;return}
+  frame=requestAnimationFrame(step)
+  if(last&&t-last<30)return
+  const dt=last?Math.min(t-last,64):0
+  last=t;elapsed+=dt
+  pose(guide,elapsed*.0064,0)
+  if(!roof.classList.contains('on'))return
+  distance+=dt*height*.00058
+  const p=(distance/width+1.35)%2
+  const x=left+width*(1-Math.abs(1-p))
+  const lean=Math.max(-1,Math.min(1,Math.sin(p*Math.PI)*5))
+  roof.style.transform='translate3d('+x+'px,'+top+'px,0)'
+  pose(roof,elapsed*.0075,2.8*lean)
+ }
+ function resume(){
+  measure()
+  if(reduced.matches){
+   for(const part of guide.children)part.style.transform=''
+  }else if(!frame&&!studio.hidden)frame=requestAnimationFrame(step)
+ }
+ const observer=new ResizeObserver(resume)
+ for(const node of [tv,studio,$('station'),$('experience')])observer.observe(node)
+ studio.addEventListener('scroll',measure,{passive:true})
+ window.addEventListener('resize',resume)
+ document.addEventListener('visibilitychange',resume)
+ reduced.addEventListener('change',resume)
+ $('guidebox').addEventListener('close',resume)
+ studio.addEventListener('animationend',measure)
+ tv.addEventListener('settled',measure)
+ resume()
+}
+function initWalk(){
+ const el=$('helper'),walker=$('walker'),[l,r,body]=walker.children
+ let last=0,paused=false
+ function step(t){
+ walkFrame=0
+ if(current!==0||document.hidden||reduced.matches||paused||document.querySelector('dialog[open]')){last=0;return}
+ if(t-last<31){walkFrame=requestAnimationFrame(step);return}
+ walkTime+=last?Math.min(55,t-last):0;last=t
+ const phase=walkTime/188,pace=walkTime/2050
+ walkX=Math.sin(pace)
+ const dir=Math.cos(pace)<0?1:-1,stride=Math.sin(phase)
+ walker.style.transform='skewX('+(3*Math.cos(pace))+'deg)'
+ body.style.transform='translateY('+(-Math.abs(stride)*2)+'px) rotate('+stride*3+'deg)'
+ l.style.transform='translate('+(-stride*6)+'px,'+(5-Math.max(0,stride)*7)+'px) rotate('+(-stride*9)+'deg)'
+ r.style.transform='translate('+stride*8+'px,'+(-Math.max(0,-stride)*7)+'px) rotate('+stride*9+'deg)'
+ placeWalker(innerWidth,innerHeight,0)
+ walkFrame=requestAnimationFrame(step)
+ }
+ function resume(){paused=el.matches(':focus-visible,:hover');if(!walkFrame&&!paused)walkFrame=requestAnimationFrame(step)}
+ resumeWalk=resume;el.onpointerenter=el.onfocus=()=>{paused=true};el.onpointerleave=el.onblur=resume
+ for(let d of document.querySelectorAll('dialog'))d.addEventListener('close',resume)
+ addEventListener('scroll',resume);document.addEventListener('visibilitychange',resume);reduced.addEventListener('change',resume)
+ resume()
+}
+
+function wake(){if(!raf)raf=requestAnimationFrame(frame)}
+function frame(t){
+ raf=0
+ const W=innerWidth,H=innerHeight,m=W<=800&&H>=W,dt=Math.min(60,t-last);last=t
+ const target=6*clamp(scrollY/(document.documentElement.scrollHeight-H))
+ if(fly&&Math.abs(fly.to-target)>.07)fly=null
+ let jump=fly,phase=0
+ if(jump){phase=ease((t-jump.t)/850);pos=lerp(jump.from,jump.to,phase);if(phase>=1)fly=null}
+ else pos=reduced.matches?Math.round(target):lerp(pos,target,1-Math.exp(-dt/86))
+ if(!jump&&Math.abs(pos-target)<.002)pos=target
+ pan=lerp(pan,mouse,.12)
+ const p=pos,a=Math.floor(p),b=Math.min(a+1,6)
+ const f=jump?phase:ease(p-a),first=jump?Math.round(jump.from):a,second=jump?jump.to:b
+ show(f<.5?first:second)
+ const homeScale=Math.min(W*(m?.00098:.00059),H*(m?.00053:.00094))
+ const size=m?Math.min(W*.92,H*.49):Math.min(W*.54,H*.84)
+ const camera=k=>{
+ if(!k)return [500,200,homeScale,W*(m?.50:.667),H*(m?.635:.485),1]
+ const [x,y,w]=coords[data[k-1][0]]
+ return [x,y,size/w,W*(m?.50:.684),H*(m?.35:.49)+size*.454,.51]
+ }
+ const A=camera(first),B=camera(second),[cx,cy,scale,sx,sy,tilt]=A.map((v,j)=>lerp(v,B[j],f))
+ const travel=Math.sin(f*Math.PI),s=scale*(1-travel*(first&&second?.44:.13)),inside=lerp(+!!first,+!!second,f)
+ const sky=$('back'),night=ease((p-2)/4)
+ sky.firstChild.style.left=(-9-5*night)+"%";sky.style.opacity=inside;sky.style.filter='brightness('+(1.15-.76*night)+') saturate(1.25)'
+ $('veil').style.opacity=inside
+ $('progress').style.width=p/6*100+'%'
+ if(lastSize!==W+'x'+H)paint(W,H)
+ $('land').style.opacity=1-inside
+ $("ground").style.opacity=inside*(1-inside*.54);const baseX=sx-cx*s+pan*9,baseY=sy-cy*s*tilt+travel*H*.04
+ $('ground').style.transform='translate('+baseX+'px,'+baseY+'px) scale('+s+','+s*tilt+')'
+ $('ground').style.filter='brightness('+(1-.52*night)+') drop-shadow(0 12px 10px #6d421c55)'
+ placeWalker(W,H,inside)
+ $('helper').style.opacity=1-ease(inside*3)
+ $('helper').style.visibility=inside>.3?'hidden':'visible'
+ buildings.forEach((el,j)=>{
+ const [x,z,w]=coords[data[j][0]],focus=lerp(+(first===j+1),+(second===j+1),f)
+ const depth=1+(z-cy)*.00056*inside
+ const [left,bottom,width]=layout(W,H)[data[j][0]],k=width/360
+ const sizeS=lerp(k,s*w*depth/360,inside),X=lerp(left+pan*z*.016,baseX+x*s+pan*(z-cy)*.035,inside),Y=lerp(bottom,baseY+z*s*tilt,inside)
+ el.lastChild.style.fontSize=lerp(Math.max(11,Math.min(W*.0125,18))/k,21,inside)+'px' 
+ el.style.transform='translate('+(X-sizeS*180)+'px,'+(Y-sizeS*320)+'px) scale('+sizeS+')'
+ const other=inside-focus
+ el.style.opacity=1-ease(other);el.style.zIndex=Math.round(z+focus*1000)
+ el.style.filter='blur('+(other*1.65)+'px) brightness('+(1-other*.35)+')'
+ el.style.pointerEvents=other>.25?'none':'auto';el.tabIndex=other>.25?-1:0
+ el.lastChild.style.opacity=1-inside
+ })
+ if(fly||!reduced.matches&&(pos!==target||Math.abs(mouse-pan)>.005))wake()
+}
+function start([town,timer,story]){
+
+ $('back').append(story)
+ $('ask').insertAdjacentHTML('afterbegin','<img alt="" src="'+sprite(timer,388,10,375,460,true).toDataURL()+'">')
+ const walker=document.createElement('span');walker.id='walker'
+ for(const part of ['footA','footB','body']){walker.append(makePart(timer,part))}
+ $('helper').append(walker);initWalk();document.querySelector('.intro').prepend($('ask').firstChild.cloneNode());shopTimers(walker)
+ for(let i=0;i<=6;i++){let e=document.createElement('div');e.className='stop';document.body.append(e);stops.push(e)}
+ data.forEach(([i,title,name,need,value,color,bg],j)=>{
+ const src=sprite(town,i%3*512,i<3?0:471,512,i<3?426:486).toDataURL()
+ const image='<img alt="" draggable="false" src="'+src+'">'
+ const el=document.createElement('button');el.className='house';el.innerHTML=image+'<i aria-hidden="true">'+['＋1 新訂單','補貨清單','班表更新','今日菜單','收到新訊息','★★★★★'][j]+'</i><span>'+name+'</span>'
+ el.onpointermove=e=>{if(!current&&!reduced.matches){const box=el.getBoundingClientRect();el.style.setProperty('--turn',((e.clientX-box.left)/box.width-.5)*9+'deg')}}
+ el.onpointerenter=el.onfocus=()=>hint(j);el.onpointerleave=el.onblur=()=>hint(-1)
+ el.toggleAttribute('data-still',reduced.matches)
+ el.onclick=()=>{
+  if(current!==j+1)return go(j+1)
+  if(!el.classList.contains('modeled'))return $('action').click()
+  const paused=el.toggleAttribute('data-still')
+  el.setAttribute('aria-label',name+(paused?'，繼續旋轉':'，暫停旋轉'))
+ };$('stage').append(el);buildings.push(el)
+ const route=[0,3,5].indexOf(j)
+ if(route>=0)document.querySelector('[data-route="'+route+'"]').insertAdjacentHTML('afterbegin',image)
+ $('choices').insertAdjacentHTML('beforeend','<button onclick="recommend('+j+')">'+image+need+'</button>')
+ })
+ addEventListener('scroll',wake);addEventListener('resize',wake)
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!reduced.matches){mouse=e.clientX/innerWidth*2-1;wake()}})
+ addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.isComposing||e.repeat)return
+ if(e.key==='Escape'&&!document.fullscreenElement){e.preventDefault();returnHome();return}
+ if(tour.active()||e.target.closest('video,input,textarea,select'))return;if(['ArrowLeft','ArrowRight'].includes(e.key))go(current+(e.key==='ArrowLeft'?-1:1))})
+ wake()
+ const entry=['','#orders','#stockroom','#schedule','#cafe','#line','#cinema'].indexOf(location.hash)
+ if(location.hash==='#routes')guide()
+ else if(location.hash==='#tour')tour.start()
+ else if(entry>0)go(entry)
+}
+Promise.all(['shops.png','timer.png','street.png'].map(async s=>{const img=new Image();img.src=s;await img.decode();return img})).then(start)
+channels[0].source='videos/orders.mp4'
+channels[2].source='videos/schedule.mp4'
+channels[4].source='videos/line.mp4'
+channels[5].source='videos/review-demo.mp4'
+</script></html>
