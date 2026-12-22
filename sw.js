@@ -1,0 +1,27 @@
+const prefix='ririsheng-street-',version=prefix+'f0047afca05c'
+const home=new URL('./',self.registration.scope).href
+const assets=['shops.png','timer.png','street.png','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']
+const urls=assets.map(name=>new URL(name,home).href)
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(version)
+ await cache.addAll([home,...urls].map(url=>new Request(url,{cache:'reload'})))
+ await self.skipWaiting()
+})()))
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==version)await caches.delete(key)
+ await self.clients.claim()
+})()))
+self.addEventListener('fetch',event=>{
+ const req=event.request,url=new URL(req.url)
+ if(req.method!=='GET'||!req.url.startsWith(home))return
+ const entry=req.mode==='navigate'&&['','index.html'].includes(url.pathname.slice(new URL(home).pathname.length))
+ if(!entry&&!urls.includes(req.url))return
+ event.respondWith((async()=>{
+  const cache=await caches.open(version)
+  if(entry){
+   try{const response=await fetch(req);if(response.ok)return response}catch{}
+   return (await cache.match(home))||Response.error()
+  }
+  return (await cache.match(req))||fetch(req)
+ })())
+})
