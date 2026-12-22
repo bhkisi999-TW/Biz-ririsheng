@@ -1,4 +1,4 @@
-const prefix='ririsheng-street-',version=prefix+'f0047afca05c'
+const prefix='ririsheng-street-',version=prefix+'82d1ee34a2e2'
 const home=new URL('./',self.registration.scope).href
 const assets=['shops.png','timer.png','street.png','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']
 const urls=assets.map(name=>new URL(name,home).href)
