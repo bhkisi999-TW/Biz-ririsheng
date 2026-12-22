@@ -106,9 +106,7 @@ body:not(.dark) footer #next{color:white;background:#bf410d}
 #report .alert{color:#a93412;font-weight:bold}#activity .example{margin:0}
 @media(max-width:820px) and (orientation:portrait){#studio:not([hidden]){inset:61px 4% 55px;display:flex;flex-direction:column;gap:14px;align-items:stretch;justify-content:safe center}#station{margin:0 auto;max-width:480px}#skins{gap:4px;margin-top:16px}#skins button,.tools button:not(.cta){font-size:13px;padding:6px 8px}.tools{margin-top:7px}#serviceTitle{font-size:24px;margin-bottom:4px}#activity p{font-size:14px;margin-bottom:6px}#report{padding:8px 12px}#report div{padding:3px 0}#tv[data-skin="5"]:before{inset:1px;background-size:15px 11px}#studio{overscroll-behavior:contain}}
 #lights{width:100%;height:100%}
-#timebox{left:65%;bottom:11%}
 @media(max-width:820px) and (orientation:portrait){
-#timebox{left:auto;right:4%;bottom:17%}
 #skins{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:14px}
 #skins button{padding:5px 2px}
 #studio:not([hidden]){gap:9px;inset:58px 4% 54px}
@@ -128,9 +126,6 @@ body:not(.dark) footer #next{color:white;background:#bf410d}
 body:not(.dark) .house:is(:hover,:focus-visible) i{animation:pop .32s ease-out,lift 1.65s .32s infinite ease-in-out}
 @keyframes lift{50%{translate:-50% -10px}}
 }
-.dark #timebox{display:none}
-#timebox{display:flex;align-items:center;gap:8px;position:absolute;bottom:12%;left:67%;z-index:4;background:#fff9e4ee;padding:6px 13px;border-radius:30px;box-shadow:0 4px 14px #43190033;font-size:14px;color:#5e3716}
-#timebox b{font-size:20px;line-height:1.25}#land{transition:filter 1.2s}
 .dusk:not(.dark) #land{filter:brightness(.49) saturate(1.15) hue-rotate(174deg)}
 .dusk:not(.dark){color:#ffedbe}.dusk:not(.dark) strong{color:#ffce58}
 .dusk:not(.dark) .house img{filter:drop-shadow(0 9px 12px #000b) drop-shadow(0 0 10px #ffa622bb) saturate(1.16)}
@@ -142,7 +137,6 @@ body:not(.dark) .house:is(:hover,:focus-visible) i{display:block;position:absolu
 @keyframes pop{from{transform:translateY(18px) scale(.6);opacity:0}}
 #lights{position:absolute;inset:0;pointer-events:none}.dark #lights{display:none}
 #walker{pointer-events:none}
-@media(max-width:820px) and (orientation:portrait){#timebox{left:auto;right:2%;bottom:10.5%;font-size:clamp(11px,3.25vw,13px);padding:6px 1.4vw;gap:2px}}
 #venue{position:relative;display:block;width:min(45svh,95%);height:32svh;background:radial-gradient(ellipse,#ffb44d55,transparent 71%);border:0;padding:0;margin:0 auto 5px;container-type:size}
 #venue .model,#stillShop{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 6px 5px #0006)}
 #venue .model{opacity:0}
@@ -518,7 +512,86 @@ body:not(.dark) .house:is(:hover,:focus-visible) i{display:block;position:absolu
  #studio.orderShop #launchTour{font-size:clamp(12px,3.5vw,14px)}
 }
 
+#land{transition:filter 1.65s}
+#skyTint{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s}
+#skyTint:before,#skyTint:after{content:'';position:absolute;inset:0}
+#skyTint:before{background:radial-gradient(circle at 67% 28%,#fff7b9 0 2.6%,#ffca6477 2.8%,transparent 17%),linear-gradient(#955486ed,#fe7952bb 21%,#ffb55366 36%,#a5442322 62%,#8a303744)}
+#skyTint:after{opacity:0;background:linear-gradient(#04152fee,#152851aa 25%,#37286020 48%,#14173777);transition:opacity 1.6s}
+.sunset:not(.dark) #land{filter:sepia(.32) saturate(1.45) brightness(.91)}
+.sunset:not(.dark) #skyTint,.dusk:not(.dark) #skyTint,.dusk #skyTint:after{opacity:1}
+.dusk #skyTint:before{opacity:0;transition:opacity 1.6s}
+body.sunset:not(.dark) header,body.sunset:not(.dark) #copy{color:#fff9de;text-shadow:0 2px 5px #71291d}
+body.sunset:not(.dark) #heading strong{color:#fff1a8}
+body:not(.dark) .house.visited span:before{content:'✓';color:#fff;background:#116454;border-radius:50%;display:inline-grid;place-items:center;width:1.3em;height:1.3em;font-size:.83em;margin-right:.28em}
+.dusk:not(.dark) .house img{transition-delay:var(--ignite)}
+.dusk:not(.dark) .house:hover img{transition-delay:0s}
+#walker .key{display:none}
+#walker.winding .body{clip-path:polygon(0 23%,45% 23%,60% 28%,100% 28%,100% 100%,0 100%);transform:none!important}
+#walker.winding .key{display:block;clip-path:polygon(0 0,100% 0,100% 28%,60% 28%,45% 23%,0 23%);transform-origin:51% 23%;animation:windClock 1.35s ease-in-out}
+#walker.winding{animation:hopClock 1.35s ease-in-out}
+@keyframes windClock{0%,100%{transform:none}12%{transform:rotate(-12deg)}45%{transform:rotateY(360deg)}78%{transform:rotateY(720deg)}90%{transform:rotate(8deg)}}
+@keyframes hopClock{0%,100%{translate:0 0}20%{translate:0 3%}55%{translate:0 -12%}78%{translate:0 0}90%{translate:0 -3%}}
+@media(prefers-reduced-motion:reduce){#land,#skyTint,#skyTint:after,.dusk #skyTint:before,.dusk:not(.dark) .house img{transition:none}}
+
+#overview{width:min(95vw,1080px,139svh);padding:0 0 14px;background:transparent;max-height:98svh;overflow:auto;color:#fff6dc}
+#overview::backdrop{background:#051c20e6;backdrop-filter:blur(5px)}
+#overview .cinemaBar,#overview .movieBar{display:flex;align-items:center;gap:12px}
+#overview .cinemaBar{justify-content:space-between;margin:0 1% 8px}
+#overview h2{font-size:clamp(18px,2.3vw,27px);margin:0;letter-spacing:.03em}
+#overview .leave{color:#fff8e5;border:1px solid #fff6;border-radius:28px;font-size:14px;min-height:42px}
+#overview .cabinet{--rim:#ffd786;border:3px solid var(--rim);background:linear-gradient(148deg,#8c4323,#441f14 63%,#773718);padding:clamp(14px,2.2vw,27px) clamp(12px,2vw,24px) 10px;border-radius:27px;box-shadow:inset 0 3px 5px #fff5,inset 0 -6px 9px #1f130d,0 6px 0 #20110e;position:relative}
+#overview .cabinet:before{content:'';position:absolute;inset:3px 3% auto;height:14px;background:radial-gradient(circle,#fffde9 2px,#ffc448 3px,transparent 7px) center/24px 14px;filter:drop-shadow(0 0 4px #ffac00)}
+#overview .tube{border-radius:6%/10%;margin:7px 4px 0}
+#overview video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+#overview .movieBar{margin:14px 4px 0;gap:clamp(8px,2vw,24px)}
+#overview .dial{flex-direction:row;width:auto;min-height:40px;gap:9px;font-size:14px}
+#overview .dial i{width:clamp(25px,3vw,36px)}
+#overview .grille{height:14px;border-radius:4px}
+#overview .movieBar b{color:#ffe19e;letter-spacing:.13em}
+#afterMovie{background:#fff9e9;color:#123634;border-radius:22px;text-align:center;padding:24px;max-width:480px;margin:auto}
+#afterMovie img{width:82px}
+#afterMovie p{margin:12px 0}
+#afterMovie button,#adviceList button{border-radius:24px;font-size:16px}
+#afterMovie .primary,#movieAdvice{background:#ffcf59;color:#32200c}
+#afterMovie .secondary{display:block;margin:6px auto 0;text-decoration:underline}
+#adviceList{margin-top:16px}
+#adviceList button{display:block;width:100%;margin:7px 0;background:#ffedc4}
+#adviceList a{display:inline-block;border-radius:28px;background:#145348;color:white;padding:11px 17px}
+#watch{align-items:center;gap:.45em;font-size:clamp(13px,1.2vw,17px)}
+@media(max-width:520px){
+ #watch{font-size:clamp(11px,3.4vw,14px);padding:5px 0}
+ #overview .movieBar{margin-top:10px}
+ #overview .movieBar b{font-size:12px}
+ #overview .dial{font-size:12px;gap:6px}
+ #overview .cabinet:before{height:10px;top:1px}
+ #overview .leave{font-size:12px;padding:6px 10px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ body:not(.dark) #watch{display:flex;position:fixed;right:3%;top:16%;font-size:12px;background:#fff6e5;color:#153531;padding:5px 9px;border-radius:22px}
+ #overview{width:min(94vw,126svh)}
+ #overview .cinemaBar{margin-bottom:2px}
+ #overview .leave{padding:4px 12px;min-height:32px}
+ #overview .cabinet{padding:5px 12px;border-radius:15px}
+ #overview .cabinet:before{display:none}
+ #overview .movieBar{margin-top:7px}
+ #overview .dial{min-height:30px}
+ #overview .dial i{width:22px}
+}
+html:has(#overview[open]){overflow:hidden}
+#overview video{max-height:none}
+#overview{width:min(95vw,1080px,calc((100svh - 185px)*1.85))}
+@media(max-height:540px) and (orientation:landscape){
+ #overview{width:min(94vw,calc((100svh - 120px)*1.85))}
+}
+@media(min-width:1001px) and (max-width:1160px){
+ header #watch{font-size:12px;padding-inline:0}
+ header .talk{font-size:15px;padding-inline:11px}
+}
+
 header button,header a{white-space:nowrap}
+/* The fixed footer overlaps the street. Only its controls should intercept clicks. */
+body:not(.dark) footer{pointer-events:none}
+body:not(.dark) footer button{pointer-events:auto}
 body:not(.dark) #copy{max-width:none}
 body:not(.dark) #copy #heading,body:not(.dark) #copy #desc{margin-inline:auto;max-width:none;text-align:center}
 @media(max-width:360px){
@@ -529,14 +602,11 @@ body:not(.dark) #copy #heading,body:not(.dark) #copy #desc{margin-inline:auto;ma
  body:not(.dark) footer button{font-size:12px;padding-inline:9px}
 }
 @media(min-aspect-ratio:122/100){
- #timebox{left:65%;bottom:4%;transform:translateX(-50%);font-size:13px;padding:5px 10px}
 }
 @media(max-aspect-ratio:122/100) and (min-width:821px){
- #timebox{left:auto;right:5%;bottom:12%}
  body:not(.dark) #copy{top:9svh}
 }
 @media(max-height:540px) and (orientation:landscape){
- #timebox{left:70%;bottom:2%;font-size:12px;padding:3px 6px}
  #studio.orderShop:not([hidden]){top:56px;bottom:51px;align-items:safe center;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
  #studio.orderShop #launchTour{font-size:13px;padding:6px}
  body:not(.onTour) #studio.orderShop #experience{row-gap:5px;padding-bottom:10px}
@@ -555,7 +625,6 @@ body:not(.dark) #copy #heading,body:not(.dark) #copy #desc{margin-inline:auto;ma
  header .brand{font-size:16px}
  header .brand svg{width:27px}
  header .talk{font-size:12px}
- #timebox{left:67%}
 }
 @media(prefers-reduced-motion:reduce){#studio:not([hidden]){animation:none}}
 </style><meta name="theme-color" content="#103832">
@@ -569,10 +638,30 @@ if('serviceWorker' in navigator && location.port!=='8746'){
 }
 </script>
 
-<header><button class="brand" onclick="go(0)"><svg viewBox="0 0 60 56" fill="currentColor"><path d="M4 26h36v26H4zM42 32l17-8v30l-17-8z"/><g fill="none" stroke="currentColor" stroke-width="5"><circle cx="12" cy="14" r="9"/><circle cx="34" cy="12" r="10"/></g><circle cx="22" cy="39" r="10" fill="#ffcc69"/><path d="M16 35l6 5 5-8" stroke="#073635" stroke-width="3" fill="none"/></svg>日日省</button><button id="homeLink" onclick="returnHome()">← 回商店街 <kbd>Esc</kbd></button><button id="watch" onclick="play()">▶　看示範影片</button><button id="ask" onclick="guide()">小時帶路</button><a class="talk" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfde3WwBqOxO-SoNaqPaFI5xVfV05bSPQnIUSeBG7UyF5P_Bw/viewform">免費聊聊 ↗</a></header>
-<div id="view"><canvas id="land"></canvas><div id="back"></div><canvas id="lights"></canvas><button id="timebox"><b>☾</b> 點亮夜景</button><div id="stage"><canvas id="ground" width="1800" height="1116"></canvas><button id="helper" onclick="guide()" aria-label="老闆好，我是小時！最近開店有什麼困擾？點我選導覽路線" aria-haspopup="dialog"><span id="bubble">老闆好，我是小時！
+<header><button class="brand" onclick="go(0)"><svg viewBox="0 0 60 56" fill="currentColor"><path d="M4 26h36v26H4zM42 32l17-8v30l-17-8z"/><g fill="none" stroke="currentColor" stroke-width="5"><circle cx="12" cy="14" r="9"/><circle cx="34" cy="12" r="10"/></g><circle cx="22" cy="39" r="10" fill="#ffcc69"/><path d="M16 35l6 5 5-8" stroke="#073635" stroke-width="3" fill="none"/></svg>日日省</button><button id="homeLink" onclick="returnHome()">← 回商店街 <kbd>Esc</kbd></button><button id="watch" onclick="play()">▶ 30 秒認識日日省</button><button id="ask" onclick="guide()">小時帶路</button><a class="talk" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfde3WwBqOxO-SoNaqPaFI5xVfV05bSPQnIUSeBG7UyF5P_Bw/viewform">免費聊聊 ↗</a></header>
+<div id="view"><canvas id="land"></canvas><div id="skyTint"></div><div id="back"></div><canvas id="lights"></canvas><div id="stage"><canvas id="ground" width="1800" height="1116"></canvas><button id="helper" onclick="guide()" aria-label="老闆好，我是小時！最近開店有什麼困擾？點我選導覽路線" aria-haspopup="dialog"><span id="bubble">老闆好，我是小時！
 最近開店有什麼困擾？</span></button></div><div id="veil"></div><article id="copy"><div id="kicker"></div><h1 id="heading"></h1><p id="desc"></p><button id="action" class="cta"></button></article></div>
 <footer><div id="progress"></div><button id="prev"></button><b id="count"></b><button id="next"></button></footer>
+<dialog id="overview" aria-labelledby="brandTitle">
+ <div class="cinemaBar"><h2 id="brandTitle">日日省｜你只看結果</h2><button class="leave" autofocus onclick="overview.close()">回商店街　×</button></div>
+ <div class="cabinet" id="cabinet">
+  <div class="tube"><video id="brandFilm" controls playsinline preload="none" aria-label="30 秒認識日日省"></video></div>
+  <div class="movieBar">
+   <button class="dial" id="brandSound"><i aria-hidden="true"></i><span>靜音</span></button>
+   <button class="dial" id="brandSwitch"><i aria-hidden="true"></i><span>暫停</span></button>
+   <div class="grille"></div><b>日日省</b>
+  </div>
+ </div>
+ <div id="afterMovie" hidden>
+  <h2 id="moviePrompt"></h2>
+  <div id="movieActions"><p>讓小時帶你到日日鍋貼店試試！</p>
+   <button id="takeTour" class="primary">讓小時帶我體驗 →</button>
+   <button id="movieAdvice" hidden>看我的改善建議</button>
+   <button class="secondary" onclick="overview.close()">回商店街自由逛逛</button>
+   <button onclick="play()">↻ 再看一次</button></div>
+  <div id="adviceList" hidden></div>
+ </div>
+</dialog>
 <dialog id="guidebox" aria-labelledby="guideTitle">
 <button class="x" aria-label="關閉" onclick="this.parentElement.close()">×</button>
 <div class="intro"><div><strong>老闆好！我是小時</strong><h2 id="guideTitle">最近開店有什麼困擾？</h2><p>選一個，我帶你到日日鍋貼店試試！</p></div></div>
@@ -661,7 +750,7 @@ function selectModel(k,tv){
   return sh
  }
  async function load(){
-  const res=await fetch(path+'?v=1797945911287662000')
+  const res=await fetch(path+'?v=1797948989599501000')
   if(!res.ok)throw Error(path+' '+res.status)
   const raw=await res.arrayBuffer(),size=new DataView(raw).getUint32(12,true)
   const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,20,size)))
@@ -872,7 +961,77 @@ function broadcast(k){
  if(ch.poster)filmEl.poster=ch.poster;else filmEl.removeAttribute('poster')
  filmEl.currentTime=0;filmEl.muted=true;syncVideo();filmEl.play().catch(syncVideo)
 }
-function play(){go(6)}
+const overview=$('overview'),brandFilm=$('brandFilm')
+function syncBrand(){
+ const audible=!brandFilm.muted&&brandFilm.volume>0
+ $('brandSound').classList.toggle('on',audible)
+ $('brandSwitch').classList.toggle('on',!brandFilm.paused)
+ $('brandSound').lastElementChild.textContent=audible?'靜音':'開啟聲音'
+ $('brandSwitch').lastElementChild.textContent=brandFilm.paused?'播放':'暫停'
+}
+function play(){
+ $('afterMovie').hidden=true
+ $('cabinet').hidden=false
+ if(!overview.open)overview.showModal()
+ overview.scrollTop=0
+ if(!brandFilm.src)brandFilm.src='videos/result.mp4'
+ brandFilm.currentTime=0
+ brandFilm.play().catch(syncBrand)
+}
+function finishMovie(advice=false){
+ brandFilm.pause()
+ $('cabinet').hidden=true
+ $('afterMovie').hidden=false
+ $('movieActions').hidden=advice
+ $('adviceList').hidden=!advice
+ $('movieAdvice').hidden=!document.body.classList.contains('complete')
+ if(!overview.open)overview.showModal()
+ overview.scrollTop=0
+ if(advice){
+  $('moviePrompt').textContent='老闆，最想先改善哪件事？'
+  const list=$('adviceList')
+  list.replaceChildren()
+  for(const [label,title,tip] of overviewTips){
+   const choice=document.createElement('button')
+   choice.textContent=label+' →'
+   choice.onclick=()=>{
+    $('moviePrompt').textContent=title
+    const detail=document.createElement('p'),link=document.querySelector('header .talk').cloneNode(false)
+    detail.textContent=tip
+    link.textContent='填表聊聊我的店 ↗'
+    const back=document.createElement('button')
+    back.textContent='換個困擾';back.onclick=()=>finishMovie(true)
+    list.replaceChildren(detail,link,back);link.focus()
+   }
+   list.append(choice)
+  }
+  list.firstChild.focus()
+ }else{
+  $('moviePrompt').textContent='老闆，這些事也讓你忙不過來嗎？'
+  $('takeTour').focus()
+ }
+}
+$('brandSwitch').onclick=()=>brandFilm.paused?brandFilm.play().catch(syncBrand):brandFilm.pause()
+$('brandSound').onclick=()=>{
+ if(!brandFilm.volume)brandFilm.volume=1
+ else brandFilm.muted=!brandFilm.muted
+ syncBrand()
+}
+for(const ev of ['play','pause','volumechange'])brandFilm.addEventListener(ev,syncBrand)
+brandFilm.onended=()=>{if(overview.open)finishMovie()}
+overview.onclose=()=>brandFilm.pause()
+$('takeTour').onclick=()=>{overview.close();guide()}
+$('movieAdvice').onclick=()=>finishMovie(true)
+function revealRecap(){
+ document.body.classList.add('complete')
+ $('watch').textContent='▶ 30 秒回顧日日省'
+ if(!current)showHomeAdvice()
+}
+function showHomeAdvice(){
+ $('prev').textContent='看我的改善建議'
+ $('prev').onclick=()=>finishMovie(true)
+}
+
 const lights=$('lights'),pen=lights.getContext('2d')
 let activeStore=-1,fxFrame=0
 function shopEffect(j,x,y,w,t){
@@ -932,14 +1091,10 @@ function animateStreet(t){
  const f=(t/1300+j/9)%1
  dot(w*.5+Math.sin(j*4)*u*25*f,h*.544-34*u*4*f*(1-f),2*u,'#fffce6')
  }
+ streetDay.fireworks(t,w,h)
  if(!fixed)fxFrame=requestAnimationFrame(animateStreet)
 }
 function fx(){if(!fxFrame)fxFrame=requestAnimationFrame(animateStreet)}
-$('timebox').onclick=()=>{
- const state=document.body.classList.toggle('dusk')
- $('timebox').innerHTML=state?'<b>☀</b> 切回白天':'<b>☾</b> 點亮夜景'
- fx()
-}
 document.addEventListener('visibilitychange',fx)
 function ground(){
  const c=$('ground').getContext('2d');c.scale(1.8,1.8)
@@ -1131,6 +1286,11 @@ function setupOrders(root){
  }
 }
 
+const overviewTips=[
+ ['接單忙，沒空算庫存','從最常缺貨的品項開始','先設定每份要用多少原料，再把訂單數量換成用量。每天打烊核對一次實際庫存，依平日和週末分開算補貨量。'],
+ ['客人總在問同樣的事','先讓兩個地方共用一份公告','整理客人最常問的三個問題，讓網站和 LINE 讀取同一份答案。每次異動後，用客人的身分試問一次。'],
+ ['外帶客人等太久','先試一週尖峰分工','記下取餐預約時間和實際交餐時間。挑最常延誤的一小時，安排專人交餐，再比較相同時段的等候時間。']
+]
 // A session-only shop. No customer input is sent to LINE, Google or the form.
 const shopHours=['11:00–20:00','11:00–18:00','今天店休']
 const dumplingShop={hours:0}
@@ -1393,11 +1553,11 @@ function setupService(root,k){
  page='start'
  function adviceOptions(){
   if(k!==3||back!=='covered')return service.tips
-  const lunch=['外帶客人等太久','先試一週尖峰分工','記下取餐預約時間和實際交餐時間。挑最常延誤的一小時，安排專人交餐，再比較相同時段的等候時間。',service.example()]
+  const lunch=[...overviewTips[2],service.example()]
   if(!allAdvice)return [lunch,...service.tips.slice(1)]
   return [
-   ['接單忙，沒空算庫存','從最常缺貨的品項開始','先設定每份要用多少原料，再把訂單數量換成用量。每天打烊核對一次實際庫存，依平日和週末分開算補貨量。','剛才兩份鮮蝦鍋貼一送單，庫存就少了兩包。'],
-   ['客人總在問同樣的事','先讓兩個地方共用一份公告','整理客人最常問的三個問題，讓網站和 LINE 讀取同一份答案。每次異動後，用客人的身分試問一次。','剛才網站改成「'+shopHours[dumplingShop.hours]+'」，LINE 就跟著更新了。'],
+   [...overviewTips[0],'剛才兩份鮮蝦鍋貼一送單，庫存就少了兩包。'],
+   [...overviewTips[1],'剛才網站改成「'+shopHours[dumplingShop.hours]+'」，LINE 就跟著更新了。'],
    lunch
   ]
  }
@@ -1616,9 +1776,102 @@ const tour=(()=>{
 
 const tips=['把訂單收進表格','算出該補幾包','同步最新班表','讓客人自己查','幫你回常見問題','整理評論重點']
 const greeting=$('bubble').textContent
+// One visit per shop, per page load. Scrolling past a shop doesn't count.
+const streetDay=(()=>{
+ const seen=new Set()
+ let target=0,stage=0,stay,arrival,change,ending,burst=-1,announcement=''
+ const greetings=['','黃昏到了！\n再逛兩間就點燈','商店街亮燈了！\n再逛兩間有驚喜','恭喜逛完六間！\n送你一場煙火']
+ function visit(k){
+  if(!k||seen.has(k))return
+  seen.add(k)
+  buildings[k-1].classList.add('visited')
+ }
+ function message(){
+  if(announcement)return announcement
+  if(activeStore>=0)return tips[activeStore]
+  return [greeting,'再逛一間店，\n陪我看夕陽吧！','天色好美！\n再逛兩間就點燈','再逛一間店，\n一起點亮街燈！','夜晚的商店街！\n再逛兩間有驚喜','只差最後一間，\n猜猜有什麼驚喜？','六間都逛完了！\n點我再帶你逛'][seen.size]
+ }
+ function refresh(){
+  $('bubble').textContent=message()
+  $('helper').setAttribute('aria-label',message().replace('\n','')+'，點我選導覽路線')
+ }
+ function wind(){
+  if(current!==0||document.hidden)return
+  const level=Math.floor(seen.size/2)
+  if(level<=stage){if(level===3)revealRecap();return}
+  announcement=greetings[level]
+  refresh()
+  const fixed=reduced.matches
+  if(!fixed)$('walker').classList.add('winding')
+  change=setTimeout(()=>{
+   if(current)return
+   stage=level
+   document.body.classList.toggle('sunset',level===1)
+   document.body.classList.toggle('dusk',level>=2)
+   if(level===3)burst=performance.now()+(fixed?0:350)
+   fx()
+  },fixed?0:740)
+  ending=setTimeout(()=>{announcement='';burst=-1;refresh();fx();if(level===3)revealRecap()},6200)
+ }
+ function enter(k){
+  clearTimeout(stay);clearTimeout(arrival);clearTimeout(change);clearTimeout(ending)
+  $('walker').classList.remove('winding')
+  burst=-1;announcement=''
+  if(k){
+   if(k===target)visit(k)
+   else stay=setTimeout(()=>{if(current===k&&!document.hidden)visit(k)},1200)
+  }else{
+   activeStore=-1;$('helper').classList.remove('look')
+   refresh()
+   arrival=setTimeout(wind,reduced.matches?0:500)
+  }
+  target=0
+ }
+ function fireworks(t,w,h){
+  if(burst<0)return
+  const fixed=reduced.matches,age=fixed?700:t-burst
+  const tall=w/h<1.22,unit=Math.min(w,h)
+  pen.save()
+  pen.globalCompositeOperation='lighter'
+  pen.lineCap='round'
+  for(let j=0;j<8;j++){
+   const ms=fixed?(j<2?690:-1):age-j*490
+   if(ms<0||ms>1780)continue
+   const x=w*[.16,.84,.32,.69,.10,.88,.26,.74][j],y=h*(tall?.233:.155)+(j%3-1)*unit*.023
+   const radius=unit*(tall?.128:.116)*(1+j%3*.13)
+   const hue=['#ffbf53','#fb7c98','#67dfff','#ffe6a2'][j%4]
+   if(ms<340){
+    const f=ms/340
+    pen.strokeStyle='#ffe7ab';pen.lineWidth=2
+    pen.beginPath();pen.moveTo(x,y+radius*(1-f)*1.5);pen.lineTo(x,y+radius*(1-f)*1.5+14);pen.stroke()
+    continue
+   }
+   const f=(ms-340)/1440
+   for(let i=0;i<64;i++){
+    const seed=Math.abs(Math.sin((i+1)*17.17+j*3.42)*43758.5453)%1
+    const a=i*2.39996+j,r=radius*(.23+.77*Math.sqrt(seed))
+    const point=q=>[x+Math.cos(a)*r*(1-(1-q)**3),y+Math.sin(a)*r*(1-(1-q)**3)+radius*.65*q*q]
+    pen.strokeStyle=i%3?hue:'#fff0bb'
+    pen.globalAlpha=(1-f*f)*(.78+.22*Math.cos(i+f*29))
+    pen.lineWidth=Math.max(1.2,unit*.003)*(i%3?1:.7)
+    const [x1,y1]=point(f)
+    pen.globalAlpha*=.55
+    pen.beginPath();pen.moveTo(...point(Math.max(0,f-.18)));pen.lineTo(x1,y1);pen.stroke()
+    pen.globalAlpha=Math.min(1,pen.globalAlpha*2.6)
+    pen.fillStyle=pen.strokeStyle
+    pen.beginPath();pen.arc(x1,y1,Math.max(1,unit*.0026)*(1-f*.65),0,Math.PI*2);pen.fill()
+   }
+  }
+  pen.restore()
+ }
+ $('activity').addEventListener('click',()=>visit(current),true)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!current&&!announcement)wind()})
+ return {enter,refresh,fireworks,aim:k=>{target=k}}
+})()
+
 function hint(i){
  activeStore=i;fx()
- $('bubble').textContent=i<0?greeting:tips[i];$('helper').classList.toggle('look',i>=0)
+ streetDay.refresh();$('helper').classList.toggle('look',i>=0)
 }
 $('oneShop').onclick=()=>guide(!$('routes').hidden)
 function guide(single=false){
@@ -1646,12 +1899,13 @@ function go(k){
  if(k===0&&tour.active())tour.close(false)
  if($('guidebox').open)$('guidebox').close()
  k=Math.max(0,Math.min(k,6))
+ streetDay.aim(k)
  fly=reduced.matches?null:{from:pos,to:k,t:performance.now()}
  scrollTo({top:stops[k].offsetTop,behavior:'instant'});wake()
 }
 function show(k){
  if(k===current)return
- current=k;broadcast(k);tour.onShop(k);
+ current=k;streetDay.enter(k);broadcast(k);tour.onShop(k);
  buildings.forEach((el,i)=>el.setAttribute('aria-label',data[i][2]+(k===i+1?(el.hasAttribute('data-still')?'，繼續旋轉':'，暫停旋轉'):'')))
  if(!k){resumeWalk();fx()};let d=data[k-1]
  document.body.classList.toggle('dark',!!k)
@@ -1662,6 +1916,7 @@ function show(k){
  $('action').onclick=()=>{if(!k)return guide();$('activity').querySelector('button:not(:disabled),input')?.focus()}
  $('prev').textContent=k?'← '+(k===1?'商店街':data[k-2][2]):'請小時找服務'
  $('prev').onclick=()=>k?go(k-1):guide()
+ if(!k&&document.body.classList.contains('complete'))showHomeAdvice()
  $('count').textContent=k?'0'+k+' / 06':''
  $('next').textContent=k===6?'回商店街 ↑':'下一站　'+data[k][2]+' ↓'
  $('next').onclick=()=>go((k+1)%7)
@@ -1810,6 +2065,7 @@ function initWalk(){
  function step(t){
  walkFrame=0
  if(current!==0||document.hidden||reduced.matches||paused||document.querySelector('dialog[open]')){last=0;return}
+ if(walker.classList.contains('winding')){last=0;walkFrame=requestAnimationFrame(step);return}
  if(t-last<31){walkFrame=requestAnimationFrame(step);return}
  walkTime+=last?Math.min(55,t-last):0;last=t
  const phase=walkTime/188,pace=walkTime/2050
@@ -1883,14 +2139,18 @@ function start([town,timer,story]){
 
  $('back').append(story)
  $('ask').insertAdjacentHTML('afterbegin','<img alt="" src="'+sprite(timer,388,10,375,460,true).toDataURL()+'">')
+ $('afterMovie').prepend($('ask').firstChild.cloneNode())
  const walker=document.createElement('span');walker.id='walker'
  for(const part of ['footA','footB','body']){walker.append(makePart(timer,part))}
  $('helper').append(walker);initWalk();document.querySelector('.intro').prepend($('ask').firstChild.cloneNode());shopTimers(walker)
+ const key=walker.lastChild.cloneNode();key.className='key';walker.append(key)
+ walker.addEventListener('animationend',e=>{if(e.animationName==='hopClock')walker.classList.remove('winding')})
  for(let i=0;i<=6;i++){let e=document.createElement('div');e.className='stop';document.body.append(e);stops.push(e)}
  data.forEach(([i,title,name,need,value,color,bg],j)=>{
  const src=sprite(town,i%3*512,i<3?0:471,512,i<3?426:486).toDataURL()
  const image='<img alt="" draggable="false" src="'+src+'">'
  const el=document.createElement('button');el.className='house';el.innerHTML=image+'<i aria-hidden="true">'+['＋1 新訂單','補貨清單','班表更新','今日菜單','收到新訊息','★★★★★'][j]+'</i><span>'+name+'</span>'
+ el.style.setProperty('--ignite',j*145+'ms')
  el.onpointermove=e=>{if(!current&&!reduced.matches){const box=el.getBoundingClientRect();el.style.setProperty('--turn',((e.clientX-box.left)/box.width-.5)*9+'deg')}}
  el.onpointerenter=el.onfocus=()=>hint(j);el.onpointerleave=el.onblur=()=>hint(-1)
  el.toggleAttribute('data-still',reduced.matches)
@@ -1917,6 +2177,7 @@ function start([town,timer,story]){
 }
 Promise.all(['shops.png','timer.png','street.png'].map(async s=>{const img=new Image();img.src=s;await img.decode();return img})).then(start)
 channels[0].source='videos/orders.mp4'
+channels[1].source='videos/stock.mp4'
 channels[2].source='videos/schedule.mp4'
 channels[4].source='videos/line.mp4'
 channels[5].source='videos/review-demo.mp4'
