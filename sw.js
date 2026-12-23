@@ -1,6 +1,6 @@
-const prefix='ririsheng-street-',version=prefix+'82d1ee34a2e2'
+const prefix='ririsheng-street-',version=prefix+'11fd194bfc7e'
 const home=new URL('./',self.registration.scope).href
-const assets=['shops.png','timer.png','street.png','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']
+const assets=['shops.png','timer.png','street.png','manifest.webmanifest','icon-16.png?v=02','icon-32.png?v=02','icon-48.png?v=02','icon-180.png?v=02','icon-192.png?v=02','icon-512.png?v=02']
 const urls=assets.map(name=>new URL(name,home).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
