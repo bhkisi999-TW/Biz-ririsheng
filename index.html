@@ -627,6 +627,92 @@ body:not(.dark) #copy #heading,body:not(.dark) #copy #desc{margin-inline:auto;ma
  header .talk{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){#studio:not([hidden]){animation:none}}
+#scene,#milestone,#trail{display:none}
+#lessonFinish #directNext,#lessonFinish #lessonContinue:not([hidden])~#lessonAdvice{background:#af371c;color:white}
+#lessonFinish #lessonContinue{background:#ffe4a0;color:#743611}
+#sceneActions{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px}
+#sceneActions #skipScene{margin-left:auto;background:#ffcf59;color:#33200b;font-weight:800;box-shadow:0 3px #ba772c}
+#leaveScene{color:white;background:#103831ed;border:1px solid #fff8;border-radius:30px;font-size:14px;padding:8px 16px}
+@media(max-width:480px){
+ #sceneActions #skipScene,#leaveScene{font-size:13px;padding:10px 12px}
+ .travelling #scene{padding-bottom:9px}
+}
+@media(max-height:480px) and (orientation:landscape){#leaveScene{font-size:12px;padding:4px 12px}}
+.travelling #view{transform-origin:0 0;pointer-events:none}
+.travelling{touch-action:none}
+.travelling :is(header,footer,#copy),.travelling:not(.pullingBack) #studio{visibility:hidden!important}
+.travelling #scene{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:3svh 4vw;cursor:default}
+#sceneTitle{display:grid;text-align:center;gap:4px;color:#fff8df;background:#092e32ed;border-radius:24px;padding:12px 32px;box-shadow:0 4px 0 #a77739;opacity:0;transition:opacity .25s}
+.wideShot #sceneTitle{opacity:1}
+#sceneText{font-size:clamp(20px,2.25vw,38px);line-height:1.25}
+#sceneNext{color:#ffda89;font-size:clamp(13px,1.15vw,18px)}
+#skipScene{align-self:flex-end;border-radius:30px;background:#0a3034ef;color:#fff5d8;border:1px solid #ffd885;font-size:14px;padding:8px 20px}
+.travelling #skyTint,.travelling #skyTint:after,.travelling #skyTint:before,.travelling #land{transition-duration:.95s!important}
+.travelling #stage .house img{transition-duration:.35s;transition-delay:var(--ignite)}
+.travelling .house i{display:none!important}
+body.broadcast #back{transition:filter .95s}
+body.broadcast[data-time="1"] #veil{background:linear-gradient(140deg,#ac492e77,#59284055 45%,#101d30cd),radial-gradient(ellipse at 25% 40%,#ed831744,#301327c9 80%)}
+body.broadcast:is([data-time="2"],[data-time="3"]) #veil{background:radial-gradient(ellipse at 25% 60%,#334a8366,#071331f2 78%)}
+body.broadcast:not(.onTour) #trail,.onTour #lessonTrail{display:flex}
+#trail,#lessonTrail{gap:7px;align-items:center;justify-content:center;font-size:13px;white-space:nowrap}
+#trail{display:none}
+#lessonTrail{margin-bottom:-7px}
+#trail i,#lessonTrail i{width:clamp(12px,2vw,32px);height:2px;background:#ffffff56}
+:is(#trail,#lessonTrail) span{opacity:.45;filter:grayscale(1);font-size:17px}
+:is(#trail,#lessonTrail) .reached{opacity:1;filter:none;color:#ffda76;background-color:#ffda76}
+:is(#trail,#lessonTrail) span.reached{background:transparent}
+#trail b,#lessonTrail b{color:#ffe197}
+body.broadcast:not(.onTour) #count{display:none}
+body.broadcast:not(.onTour) #milestone:not([hidden]){display:flex;position:fixed;top:1.5svh;left:50%;transform:translateX(-50%);z-index:15;align-items:center;gap:8px;background:#fff7e1;color:#123d37;border-radius:40px;padding:5px 10px;box-shadow:0 4px #bd8a46,0 8px 16px #0003;font-size:14px}
+#milestone img{width:32px}
+#milestone button{font-size:14px;padding:7px 10px;white-space:nowrap}
+#seeStreet{background:#ffcd55;border-radius:24px}
+#milestone b{white-space:nowrap}
+@media(max-width:1160px){
+ body.broadcast:not(.onTour):has(#milestone:not([hidden])) header{visibility:hidden}
+}
+@media(max-width:760px){
+ #trail,#lessonTrail{font-size:11px;gap:3px}
+ #trail i,#lessonTrail i{width:7px}
+ #trail span,#lessonTrail span{font-size:13px}
+ .dark footer{gap:3px;padding-inline:2vw}
+ .dark footer button{padding-inline:2px;max-width:30vw;line-height:1.25}
+ #milestone img{width:23px}
+ body.broadcast:not(.onTour) #milestone:not([hidden]){font-size:12px;gap:3px;padding:5px 7px;top:6px}
+ #milestone button{font-size:12px;padding:8px 6px}
+ #lessonTrail{margin-bottom:0;grid-column:1/-1}
+ #sceneTitle{padding:9px 22px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #sceneTitle{display:flex;align-items:center;gap:12px;padding:5px 12px}
+ #sceneText{font-size:16px}
+ #skipScene{font-size:12px;padding:4px 12px}
+}
+@media(prefers-reduced-motion:reduce){.travelling *{transition:none!important;animation:none!important}}
+
+.travelling #skipScene:focus:not(:focus-visible){outline:none}
+.travelling #view{will-change:transform}
+.travelling:not(.wideShot) :is(#helper,.house span){visibility:hidden!important}
+.travelling.wideShot #helper{animation:arriveHour .4s ease-out}
+@keyframes arriveHour{from{opacity:0}to{opacity:1}}
+.travelling #scene{background:linear-gradient(#05131955,transparent 14%,transparent 84%,#05131944)}
+body.travelling #sceneTitle{pointer-events:none}
+body.complete:not(.dark) footer #prev{background:#ffce59;color:#392807}
+@media(max-width:380px){
+ #trail i{width:4px}
+ #trail{gap:2px}
+ #trail span{font-size:11px}
+ .dark footer button{font-size:11px}
+}
+.sceneReady #scene{pointer-events:none}
+.sceneReady #sceneActions button,.sceneReady #helper,.sceneReady #stage .house{pointer-events:auto}
+.sceneReady #stage .house{cursor:pointer}
+.sceneReady #sceneActions #skipScene{outline:2px solid #fff6d2;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .sceneReady #skipScene{animation:pointToNext .68s ease-in-out 2}
+ @keyframes pointToNext{50%{transform:translateY(-5px);box-shadow:0 4px #ba772c,0 0 22px #ffd972}}
+}
+
 </style><meta name="theme-color" content="#103832">
 <meta name="apple-mobile-web-app-title" content="日日省">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -643,7 +729,9 @@ if('serviceWorker' in navigator && location.port!=='8746'){
 <header><button class="brand" onclick="go(0)"><svg viewBox="0 0 60 56" fill="currentColor"><path d="M4 26h36v26H4zM42 32l17-8v30l-17-8z"/><g fill="none" stroke="currentColor" stroke-width="5"><circle cx="12" cy="14" r="9"/><circle cx="34" cy="12" r="10"/></g><circle cx="22" cy="39" r="10" fill="#ffcc69"/><path d="M16 35l6 5 5-8" stroke="#073635" stroke-width="3" fill="none"/></svg>日日省</button><button id="homeLink" onclick="returnHome()">← 回商店街 <kbd>Esc</kbd></button><button id="watch" onclick="play()">▶ 30 秒認識日日省</button><button id="ask" onclick="guide()">小時帶路</button><a class="talk" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfde3WwBqOxO-SoNaqPaFI5xVfV05bSPQnIUSeBG7UyF5P_Bw/viewform">免費聊聊 ↗</a></header>
 <div id="view"><canvas id="land"></canvas><div id="skyTint"></div><div id="back"></div><canvas id="lights"></canvas><div id="stage"><canvas id="ground" width="1800" height="1116"></canvas><button id="helper" onclick="guide()" aria-label="老闆好，我是小時！最近開店有什麼困擾？點我選導覽路線" aria-haspopup="dialog"><span id="bubble">老闆好，我是小時！
 最近開店有什麼困擾？</span></button></div><div id="veil"></div><article id="copy"><div id="kicker"></div><h1 id="heading"></h1><p id="desc"></p><button id="action" class="cta"></button></article></div>
-<footer><div id="progress"></div><button id="prev"></button><b id="count"></b><button id="next"></button></footer>
+<footer><div id="progress"></div><button id="prev"></button><b id="count"></b><span id="trail"></span><button id="next"></button></footer>
+<div id="scene"><div id="sceneTitle" role="status"><b id="sceneText"></b><span id="sceneNext"></span></div><div id="sceneActions"><button id="leaveScene">自由逛逛</button><button id="skipScene">繼續逛 →</button></div></div>
+<aside id="milestone" hidden><b id="invite" role="status"></b><button id="seeStreet">回去看看</button><button id="keepShopping">繼續逛店</button></aside>
 <dialog id="overview" aria-labelledby="brandTitle">
  <div class="cinemaBar"><h2 id="brandTitle">日日省｜你只看結果</h2><button class="leave" autofocus onclick="overview.close()">回商店街　×</button></div>
  <div class="cabinet" id="cabinet">
@@ -679,8 +767,8 @@ if('serviceWorker' in navigator && location.port!=='8746'){
 <aside id="lesson" aria-label="小時導覽">
  <div id="lessonBar"><span id="lessonCount"></span><button id="lessonExit">退出導覽</button></div>
  <div id="lessonProgress" aria-hidden="true"></div>
- <div id="speech"><div aria-live="polite" aria-atomic="true"><h2 id="lessonTitle"></h2><p id="lessonText"></p></div>
- <div id="lessonFinish" hidden><button id="lessonContinue" hidden></button><button id="lessonAdvice">看我的改善建議 →</button><button id="lessonAgain">再玩一次</button><button id="lessonRoutes">換條路線</button></div></div>
+ <div id="lessonTrail"></div><div id="speech"><div aria-live="polite" aria-atomic="true"><h2 id="lessonTitle"></h2><p id="lessonText"></p></div>
+ <div id="lessonFinish" hidden><button id="lessonContinue" hidden></button><button id="directNext" hidden>直接下一站 →</button><button id="lessonAdvice">看我的改善建議 →</button><button id="lessonAgain">再玩一次</button><button id="lessonRoutes">換條路線</button></div></div>
  <div id="lessonPet" aria-hidden="true"></div>
 </aside>
 <div id="station">
@@ -752,7 +840,7 @@ function selectModel(k,tv){
   return sh
  }
  async function load(){
-  const res=await fetch(path+'?v=1797948989599501000')
+  const res=await fetch(path+'?v=1797991478109538000')
   if(!res.ok)throw Error(path+' '+res.status)
   const raw=await res.arrayBuffer(),size=new DataView(raw).getUint32(12,true)
   const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,20,size)))
@@ -1632,6 +1720,7 @@ const tour=(()=>{
   if(pending)return
   if($('guidebox').open)$('guidebox').close()
   clear()
+  if(all&&which===0)streetDay.reset()
   route=which;full=all
   hour=dumplingShop.hours===1?2:1
   pending={k:[1,4,6][route],next:1}
@@ -1707,9 +1796,11 @@ const tour=(()=>{
   $('lessonTitle').textContent=data[0]
   $('lessonText').textContent=data[1]
   $('lessonFinish').hidden=!done
-  $('lessonContinue').hidden=!more
-  if(more)$('lessonContinue').textContent='接著看'+names[route+1]+' →'
-  $('lessonAgain').hidden=more
+  $('lessonContinue').hidden=!(done&&full)
+  $('directNext').hidden=!more
+  $('lessonAdvice').hidden=full&&route<2
+  if(full&&done)journey.offer(route+1,()=>start(route+1,true))
+  $('lessonAgain').hidden=full
   $('lessonExit').textContent=done?'自由探索':'退出導覽'
   progress.innerHTML='<i></i>'.repeat(stages.length-1)
   Array.from(progress.children).forEach((el,i)=>el.classList.toggle('passed',i<step))
@@ -1723,7 +1814,7 @@ const tour=(()=>{
    target.setAttribute('aria-describedby','lessonText')
   }
   $('studio').scrollTop=0
-  const focus=target||$(more?'lessonContinue':'lessonAdvice')
+  const focus=target||$(full?'lessonContinue':'lessonAdvice')
   focus.focus({preventScroll:true})
   if(!reduced.matches){
    const mascot=$('lessonPet')
@@ -1763,7 +1854,7 @@ const tour=(()=>{
  }
  $('lessonAgain').onclick=()=>start(full?0:route,full)
  $('lessonRoutes').onclick=()=>{close();guide()}
- $('lessonContinue').onclick=()=>start(route+1,true)
+
  const routeForShop=[null,0,0,2,1,1,2]
  const labels=['接單 → 扣庫存','改公告 → LINE 回覆','看評論 → 排班']
  function offer(k){
@@ -1783,21 +1874,86 @@ const streetDay=(()=>{
  const seen=new Set()
  let target=0,stage=0,stay,arrival,change,ending,burst=-1,announcement=''
  const greetings=['','黃昏到了！\n再逛兩間就點燈','商店街亮燈了！\n再逛兩間有驚喜','恭喜逛完六間！\n送你一場煙火']
+ let inviteTimer,expire
+ function progress(){
+  const n=seen.size,level=Math.floor(n/2)
+  document.body.dataset.time=level
+  const track=['☀️','🌇','🌙','🎆'].map((icon,i)=>{
+   const cls=i<=level?' class="reached"':''
+   return (i?'<i'+cls+'></i>':'')+'<span'+cls+'>'+icon+'</span>'
+  }).join('')
+  for(const id of ['trail','lessonTrail']){
+   $(id).innerHTML='<b>已逛 '+n+'/6</b>'+track
+   $(id).setAttribute('aria-label','已逛 '+n+' 間，共 6 間，'+['兩間看夕陽','四間看夜景','六間看煙火','全程完成'][level])
+  }
+  wake()
+ }
+ function reset(){
+  seen.clear()
+  buildings.forEach(el=>el.classList.remove('visited'))
+  settle(0)
+  document.body.classList.remove('complete')
+  dismiss()
+  $('watch').textContent='▶ 30 秒認識日日省'
+  progress()
+ }
+ function dismiss(){
+  clearTimeout(inviteTimer);clearTimeout(expire)
+  $('milestone').hidden=true
+ }
+ $('seeStreet').onclick=()=>{dismiss();returnHome()}
+ $('keepShopping').onclick=dismiss
  function visit(k){
   if(!k||seen.has(k))return
   seen.add(k)
   buildings[k-1].classList.add('visited')
+  progress()
+  if(seen.size%2===0&&!tour.active()){
+   inviteTimer=setTimeout(()=>{
+    if(current!==k||tour.active())return
+    $('invite').textContent=['','夕陽出來囉！','商店街亮燈了！','一起看煙火吧！'][seen.size/2]
+    $('milestone').hidden=false
+    expire=setTimeout(dismiss,7000)
+   },950)
+  }
  }
  function message(){
+  if(document.body.classList.contains('sceneReady'))return '點右下角「繼續逛」\n跟我去'+(stage===1?'形象網站':'評論整理')+'！'
   if(announcement)return announcement
   if(activeStore>=0)return tips[activeStore]
-  return [greeting,'再逛一間店，\n陪我看夕陽吧！','天色好美！\n再逛兩間就點燈','再逛一間店，\n一起點亮街燈！','夜晚的商店街！\n再逛兩間有驚喜','只差最後一間，\n猜猜有什麼驚喜？','六間都逛完了！\n點我再帶你逛'][seen.size]
+  return [greeting,'再逛一間店，\n陪我看夕陽吧！','再逛兩間店，\n看街燈亮起！','再逛一間店，\n一起點亮街燈！','再逛兩間店，\n送你一場煙火！','只差最後一間，\n猜猜有什麼驚喜？','六間都逛完了！\n點我再帶你逛'][seen.size]
  }
  function refresh(){
   $('bubble').textContent=message()
-  $('helper').setAttribute('aria-label',message().replace('\n','')+'，點我選導覽路線')
+  const ready=document.body.classList.contains('sceneReady')
+  $('helper').setAttribute('aria-label',message().replace('\n','')+(ready?'，也可以點我繼續':'，點我選導覽路線'))
+  $('helper').setAttribute('aria-haspopup',ready?'false':'dialog')
+ }
+ function light(level){
+  stage=level
+  document.body.classList.toggle('sunset',level===1)
+  document.body.classList.toggle('dusk',level>=2)
+ }
+ function settle(level){
+  clearTimeout(arrival);clearTimeout(change);clearTimeout(ending)
+  light(level)
+  announcement='';burst=-1
+  $('walker').classList.remove('winding')
+  if(level===3)revealRecap()
+  refresh();fx()
+ }
+ function perform(level){
+  announcement=['','老闆，快看！\n太陽下山了！','天黑了！\n大家都開燈了！','六間都逛完了！\n送你一場煙火'][level]
+  refresh()
+  if(!reduced.matches)$('walker').classList.add('winding')
+  change=setTimeout(()=>{
+   light(level)
+   if(level===3)burst=performance.now()
+   fx()
+  },reduced.matches?0:380)
  }
  function wind(){
+  if(journey.active())return
   if(current!==0||document.hidden)return
   const level=Math.floor(seen.size/2)
   if(level<=stage){if(level===3)revealRecap();return}
@@ -1807,15 +1963,14 @@ const streetDay=(()=>{
   if(!fixed)$('walker').classList.add('winding')
   change=setTimeout(()=>{
    if(current)return
-   stage=level
-   document.body.classList.toggle('sunset',level===1)
-   document.body.classList.toggle('dusk',level>=2)
+   light(level)
    if(level===3)burst=performance.now()+(fixed?0:350)
    fx()
   },fixed?0:740)
   ending=setTimeout(()=>{announcement='';burst=-1;refresh();fx();if(level===3)revealRecap()},6200)
  }
  function enter(k){
+  dismiss()
   clearTimeout(stay);clearTimeout(arrival);clearTimeout(change);clearTimeout(ending)
   $('walker').classList.remove('winding')
   burst=-1;announcement=''
@@ -1825,7 +1980,7 @@ const streetDay=(()=>{
   }else{
    activeStore=-1;$('helper').classList.remove('look')
    refresh()
-   arrival=setTimeout(wind,reduced.matches?0:500)
+   if(!journey.active())arrival=setTimeout(wind,reduced.matches?0:500)
   }
   target=0
  }
@@ -1837,7 +1992,7 @@ const streetDay=(()=>{
   pen.globalCompositeOperation='lighter'
   pen.lineCap='round'
   for(let j=0;j<8;j++){
-   const ms=fixed?(j<2?690:-1):age-j*490
+   const ms=fixed?(j<2?690:-1):age-j*(journey.active()?245:490)
    if(ms<0||ms>1780)continue
    const x=w*[.16,.84,.32,.69,.10,.88,.26,.74][j],y=h*(tall?.233:.155)+(j%3-1)*unit*.023
    const radius=unit*(tall?.128:.116)*(1+j%3*.13)
@@ -1868,7 +2023,129 @@ const streetDay=(()=>{
  }
  $('activity').addEventListener('click',()=>visit(current),true)
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!current&&!announcement)wind()})
- return {enter,refresh,fireworks,aim:k=>{target=k}}
+ return {enter,refresh,fireworks,perform,settle,reset,count:()=>seen.size,aim:k=>{target=k}}
+})()
+
+// Full tours use the same street and shops as free exploration.
+const journey=(()=>{
+ const body=document.body,view=$('view'),skip=$('skipScene')
+ let timer,film,scene=null,leaving
+ const destinations=['','形象網站','評論整理']
+ function offer(level,next){
+  $('lessonContinue').onclick=()=>begin(level,next)
+  $('lessonContinue').textContent=['','看夕陽彩蛋','看亮燈彩蛋','看煙火彩蛋'][level]
+  if(level<3){
+   $('directNext').onclick=next
+   $('directNext').textContent='直接去'+destinations[level]+' →'
+  }
+ }
+ function zoom(k,out){
+  if(reduced.matches)return
+  const w=innerWidth,h=innerHeight
+  const [x,y,size]=layout(w,h)[data[k-1][0]]
+  const scale=Math.max(2.8,Math.min(w*.84,h*.91)/size)
+  const offset=(len,center)=>Math.min(0,Math.max(len*(1-scale),len/2-center*scale))
+  const near='translate('+offset(w,x)+'px,'+offset(h,y-size*.43)+'px) scale('+scale+')'
+  film=view.animate([{transform:near},{transform:'translate(0,0) scale(1)'}],
+   {duration:out?760:620,direction:out?'normal':'reverse',easing:'cubic-bezier(.45,0,.22,1)',fill:'both'})
+ }
+ function begin(level,next){
+  if(scene)return
+  const source=current
+  scene={level,next}
+  $('leaveScene').hidden=level===3
+  skip.textContent=level===3?'略過煙火':'繼續逛・'+destinations[level]+' →'
+  body.classList.add('travelling')
+  $('sceneText').textContent=['','夕陽落下','街燈亮起','六間店都逛完了！'][level]
+  $('sceneNext').textContent=['','已逛 2 間・再逛兩間看街燈亮起','已逛 4 間・再逛兩間看煙火','小時送你的煙火'][level]
+  skip.focus({preventScroll:true})
+  if(reduced.matches)return pullBack(source,level)
+  body.classList.add('pullingBack')
+  leaving=$('studio').animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.86) translateY(4%)'}],{duration:230,easing:'ease-in',fill:'both'})
+  timer=setTimeout(()=>pullBack(source,level),220)
+ }
+ function pullBack(source,level){
+  body.classList.remove('pullingBack')
+  leaving?.cancel()
+  // Render the map at its actual coordinates before the camera moves.
+  go(0)
+  pos=0
+  show(0)
+  zoom(source,true)
+  timer=setTimeout(()=>{
+   body.classList.add('wideShot')
+   streetDay.perform(level)
+   timer=setTimeout(()=>{
+    if(level===3){finish();return}
+    scene.ready=true
+    body.classList.add('sceneReady')
+    $('sceneNext').textContent='點店家自由逛，或跟小時繼續導覽'
+    streetDay.settle(level)
+   },reduced.matches?0:level===3?4000:1800)
+  },reduced.matches?0:550)
+ }
+ function proceed(){
+  if(!scene||scene.moving)return
+  if(!scene.ready||reduced.matches){finish();return}
+  scene.moving=true
+  body.classList.remove('sceneReady')
+  film?.cancel()
+  body.classList.remove('wideShot')
+  zoom(scene.level===1?4:6,false)
+  timer=setTimeout(finish,615)
+ }
+ function finish(exit=false){
+  if(!scene)return
+  clearTimeout(timer)
+  const {level,next}=scene
+  if(body.classList.contains('pullingBack')){
+   leaving?.cancel()
+   body.classList.remove('pullingBack')
+   go(0);pos=0;show(0)
+  }
+  film?.cancel();film=null
+  body.classList.remove('sceneReady','wideShot')
+  streetDay.settle(level)
+  if(!exit&&level<3){
+   next()
+   pos=level===1?4:6
+   show(pos)
+  }
+  scene=null
+  body.classList.remove('travelling')
+  if(level===3&&!exit){
+   $('next').textContent='▶ 30 秒品牌回顧'
+   $('next').onclick=play
+   $('prev').focus({preventScroll:true})
+  }
+  wake()
+ }
+ // Only intercept the next guided stop. Other shops keep their usual click handler.
+ view.addEventListener('click',e=>{
+  if(!scene?.ready||scene.moving)return
+  const shop=e.target.closest('.house')
+  if(e.target.closest('#helper')||shop===buildings[scene.level===1?3:5]){
+   e.stopPropagation()
+   proceed()
+  }else if(shop)finish(true)
+ },true)
+ skip.onclick=proceed
+ $('leaveScene').onclick=()=>finish(true)
+
+ addEventListener('keydown',e=>{
+  if(!scene)return
+  if(e.key==='Tab'&&!scene.ready){
+   e.preventDefault()
+   const other=$('leaveScene')
+   if(document.activeElement===skip&&!other.hidden)other.focus()
+   else skip.focus()
+   return
+  }
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish(true)}
+  else if(['ArrowDown','ArrowUp','PageUp','PageDown','Home','End'].includes(e.key))e.preventDefault()
+ },true)
+ addEventListener('wheel',e=>{if(scene)e.preventDefault()},{passive:false})
+ return {offer,active:()=>!!scene}
 })()
 
 function hint(i){
@@ -1902,7 +2179,7 @@ function go(k){
  if($('guidebox').open)$('guidebox').close()
  k=Math.max(0,Math.min(k,6))
  streetDay.aim(k)
- fly=reduced.matches?null:{from:pos,to:k,t:performance.now()}
+ fly=reduced.matches||journey.active()?null:{from:pos,to:k,t:performance.now()}
  scrollTo({top:stops[k].offsetTop,behavior:'instant'});wake()
 }
 function show(k){
@@ -2110,10 +2387,10 @@ function frame(t){
  }
  const A=camera(first),B=camera(second),[cx,cy,scale,sx,sy,tilt]=A.map((v,j)=>lerp(v,B[j],f))
  const travel=Math.sin(f*Math.PI),s=scale*(1-travel*(first&&second?.44:.13)),inside=lerp(+!!first,+!!second,f)
- const sky=$('back'),night=ease((p-2)/4)
+ const sky=$('back'),night=Math.min(1,Number(document.body.dataset.time||0)/2)
  sky.firstChild.style.left=(-9-5*night)+"%";sky.style.opacity=inside;sky.style.filter='brightness('+(1.15-.76*night)+') saturate(1.25)'
  $('veil').style.opacity=inside
- $('progress').style.width=p/6*100+'%'
+ $('progress').style.width=current?streetDay.count()/6*100+'%':'0%'
  if(lastSize!==W+'x'+H)paint(W,H)
  $('land').style.opacity=1-inside
  $("ground").style.opacity=inside*(1-inside*.54);const baseX=sx-cx*s+pan*9,baseY=sy-cy*s*tilt+travel*H*.04
@@ -2141,6 +2418,7 @@ function start([town,timer,story]){
 
  $('back').append(story)
  $('ask').insertAdjacentHTML('afterbegin','<img alt="" src="'+sprite(timer,388,10,375,460,true).toDataURL()+'">')
+ $('milestone').prepend($('ask').firstChild.cloneNode())
  $('afterMovie').prepend($('ask').firstChild.cloneNode())
  const walker=document.createElement('span');walker.id='walker'
  for(const part of ['footA','footB','body']){walker.append(makePart(timer,part))}
