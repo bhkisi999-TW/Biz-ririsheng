@@ -1,6 +1,6 @@
-const prefix='ririsheng-street-',version=prefix+'5d168fee03a6'
+const prefix='ririsheng-street-',version=prefix+'mobile-20261224a'
 const home=new URL('./',self.registration.scope).href
-const assets=['shops.png','timer.png','street.png','manifest.webmanifest','icon-16.png?v=02','icon-32.png?v=02','icon-48.png?v=02','icon-180.png?v=02','icon-192.png?v=02','icon-512.png?v=02']
+const assets=['art/back.webp','art/body.webp','art/footA.webp','art/footB.webp','art/line.jpg','art/orders.jpg','art/pet.webp','art/result.jpg','art/review-demo.jpg','art/schedule.jpg','art/shop1.webp','art/shop2.webp','art/shop3.webp','art/shop4.webp','art/shop5.webp','art/shop6.webp','art/stock.jpg','art/website.jpg','manifest.webmanifest','icon-16.png?v=02','icon-32.png?v=02','icon-48.png?v=02','icon-180.png?v=02','icon-192.png?v=02','icon-512.png?v=02']
 const urls=assets.map(name=>new URL(name,home).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)

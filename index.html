@@ -1,4 +1,21 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>日日省｜超能商店街</title>
+<link rel="canonical" href="https://bhkisi999-tw.github.io/Biz-ririsheng/">
+<meta name="description" content="接單、扣庫存、排班、回覆訊息，哪些事可以省下來？跟著小時逛六間店，親手試試小店自動化。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="日日省">
+<meta property="og:url" content="https://bhkisi999-tw.github.io/Biz-ririsheng/">
+<meta property="og:title" content="日日省｜小店也能有超能力">
+<meta property="og:description" content="接單、扣庫存、排班、回覆訊息，哪些事可以省下來？跟著小時逛六間店，親手試試小店自動化。">
+<meta property="og:image" content="https://bhkisi999-tw.github.io/Biz-ririsheng/share-street.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="小時帶你逛日日省超能商店街，體驗六種小店服務">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="日日省｜小店也能有超能力">
+<meta name="twitter:description" content="接單、扣庫存、排班、回覆訊息，哪些事可以省下來？跟著小時逛六間店，親手試試小店自動化。">
+<meta name="twitter:image" content="https://bhkisi999-tw.github.io/Biz-ririsheng/share-street.jpg">
 <style>
 *{box-sizing:border-box}html{scroll-snap-type:y mandatory;scroll-padding-top:74px}body{margin:0;color:#0a3332;font:17px/1.55 "PingFang TC",sans-serif;background:#fff6e6}button,a{font:inherit;color:inherit;font-weight:700;border:0;background:none;cursor:pointer;text-decoration:none;touch-action:manipulation;padding:10px 14px}button:hover,a:hover{filter:brightness(.9);text-decoration:underline}button:focus-visible,a:focus-visible{outline:3px solid #ef6324}
 header,footer{display:flex;align-items:center;padding:0 4vw;position:fixed;left:0;right:0;z-index:10;background:#fff8eefa;gap:10px}header{height:74px;top:0;border-bottom:1px solid #7147111c}footer{height:62px;bottom:0;border-top:1px solid #71471125;justify-content:space-between}.brand,#ask{display:flex;align-items:center;gap:8px}.brand{margin-right:auto;font-size:26px;font-weight:900;padding:0}.brand svg{width:47px}#ask img{height:43px}#ask{padding:0 12px 0 0}#ask:hover img{transform:rotate(-10deg)}.talk{border:1px solid;border-radius:40px;padding:7px 17px}
@@ -713,6 +730,54 @@ body.complete:not(.dark) footer #prev{background:#ffce59;color:#392807}
  @keyframes pointToNext{50%{transform:translateY(-5px);box-shadow:0 4px #ba772c,0 0 22px #ffd972}}
 }
 
+#mobileTabs{display:none}
+#venue.preview3d:after{content:"↻ 3D";position:absolute;right:0;bottom:0;background:#103832;color:#ffe39b;font:bold 12px/1.6 sans-serif;padding:0 7px;border-radius:14px;border:1px solid #ffcf68}
+@media(max-width:1024px),(pointer:coarse){
+ #ground{display:none}
+ #back img{filter:none}
+ #stage .house,#stage .house img{filter:none!important}
+ #studio #station,#studio #experience{min-width:0}
+ #studio #venue{position:relative}
+}
+@media(max-width:1024px) and (orientation:portrait),(max-width:760px) and (max-height:500px){
+ body:not(.onTour) #studio.orderShop:not([hidden]){display:flex;flex-direction:column;align-items:stretch;justify-content:safe center;inset:65px 4% calc(58px + env(safe-area-inset-bottom));gap:clamp(12px,2.5svh,26px);max-width:570px;margin:auto;overflow:auto;padding:6px 0 14px}
+ body:not(.onTour) #studio.orderShop>*{flex:none}
+ body:not(.onTour) #mobileTabs{display:flex;background:#061d23a8;border:1px solid #fff5;gap:4px;padding:4px;border-radius:30px;align-self:center;width:min(100%,410px)}
+ #mobileTabs button{flex:1;border-radius:24px;font-size:15px;min-height:42px;padding:5px;color:#fff4dc}
+ #mobileTabs button[aria-pressed=true]{background:#ffdc78;color:#392810}
+ body:not(.onTour) #studio.orderShop:not(.showFilm) #station,body:not(.onTour) #studio.orderShop.showFilm #experience{display:none}
+ body:not(.onTour) #studio.orderShop.showFilm #station{display:block;width:100%;margin:auto;max-width:none}
+ body:not(.onTour) #studio.orderShop #tv{width:100%}
+ body:not(.onTour) #studio.orderShop #skins{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:15px auto}
+ body:not(.onTour) #studio.orderShop #skins button{font-size:14px;min-height:40px}
+ body:not(.onTour) #studio.orderShop #experience{width:100%;margin:auto;row-gap:12px;grid-template-columns:minmax(0,1fr) 31%}
+ body:not(.onTour) #studio.orderShop #venue{height:clamp(75px,14svh,155px);width:100%}
+ body:not(.onTour) #studio.orderShop #serviceTitle{font-size:clamp(20px,5.7vw,28px)}
+ body:not(.onTour) #studio.orderShop #serviceTitle:after{font-size:14px;line-height:1.5}
+ body:not(.onTour) #studio.orderShop #launchTour{min-height:44px;font-size:clamp(13px,3.7vw,17px)}
+ body:not(.onTour) #activity .shopSlip{font-size:clamp(14px,3.9vw,18px)}
+ body:not(.onTour) #activity button{min-height:40px}
+ footer{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:360px){
+ header #watch{font-size:11px}
+ header .brand{font-size:16px}
+ header .talk{padding-inline:5px}
+}
+#playPoster:not([hidden]){position:absolute;inset:0;z-index:4;width:100%;height:100%;background:radial-gradient(circle,#103832e6 26px,transparent 27px);font-size:21px;color:#ffda76}
+@media(max-width:1024px) and (orientation:portrait),(max-width:760px) and (max-height:500px){
+ body:not(.onTour) #studio.orderShop #experience,body:not(.onTour) #studio.orderShop.showFilm #station{margin:0 auto}
+}
+@media(min-width:700px) and (max-width:1024px) and (orientation:portrait){
+ body:not(.onTour) #studio.orderShop:not([hidden]){max-width:680px}
+ body:not(.onTour) #studio.orderShop #experience{row-gap:20px}
+ body:not(.onTour) #studio.orderShop #venue{height:180px}
+ body:not(.onTour) #studio.orderShop #serviceTitle{font-size:32px}
+ body:not(.onTour) #studio.orderShop #serviceTitle:after{font-size:18px}
+ body:not(.onTour) #activity .shopSlip{font-size:19px;padding:6px 24px 20px}
+ body:not(.onTour) #activity button,body:not(.onTour) #studio.orderShop #launchTour{min-height:50px;font-size:17px}
+}
+
 </style><meta name="theme-color" content="#103832">
 <meta name="apple-mobile-web-app-title" content="日日省">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -771,9 +836,10 @@ if('serviceWorker' in navigator && location.port!=='8746'){
  <div id="lessonFinish" hidden><button id="lessonContinue" hidden></button><button id="directNext" hidden>直接下一站 →</button><button id="lessonAdvice">看我的改善建議 →</button><button id="lessonAgain">再玩一次</button><button id="lessonRoutes">換條路線</button></div></div>
  <div id="lessonPet" aria-hidden="true"></div>
 </aside>
+<div id="mobileTabs" role="group" aria-label="選擇體驗方式"><button id="tryTab" aria-pressed="true">動手試試</button><button id="filmTab" aria-pressed="false">▶ 看服務影片</button></div>
 <div id="station">
 <div id="tv" data-skin="5">
-<div class="tube"><video id="film" loop muted playsinline controls preload="none"></video></div>
+<div class="tube"><button id="playPoster" aria-label="播放服務影片" hidden>▶</button><video id="film" loop muted playsinline controls preload="none"></video></div>
 <div class="panel">
 <button id="sound" class="dial"><i aria-hidden="true"></i><span>開啟聲音</span></button>
 <button id="switch" class="dial"><i aria-hidden="true"></i><span>暫停</span></button>
@@ -795,11 +861,20 @@ function skin(i){
    .onfinish=()=>$('tv').dispatchEvent(new Event('settled'))
  }
 }
+const compact=matchMedia('(max-width: 1024px), (pointer: coarse)')
 const filmEl=$('film'),names=['美式餐車','工業鐵灰','翻頁桌鐘','胡桃木','薄荷綠','金色戲院']
 const channels=names.map((label,index)=>({label,skin:index,source:'',poster:''}))
 names.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>skin(i);$('skins').append(b)})
-$('sound').onclick=()=>{filmEl.muted=!filmEl.muted;syncVideo();if(filmEl.paused)filmEl.play().catch(syncVideo)}
-$('switch').onclick=()=>filmEl.paused?filmEl.play().catch(syncVideo):filmEl.pause()
+function playService(){
+ if(!current)return
+ if(!filmEl.hasAttribute('src'))filmEl.src=channels[current-1].source
+ $('playPoster').hidden=true
+ filmEl.controls=true
+ filmEl.play().catch(syncVideo)
+}
+$('playPoster').onclick=playService
+$('sound').onclick=()=>{filmEl.muted=!filmEl.muted;syncVideo();if(filmEl.paused)playService()}
+$('switch').onclick=()=>filmEl.paused?playService():filmEl.pause()
 function syncVideo(){
  filmEl.loop=filmEl.muted
  $('sound').classList.toggle('on',!filmEl.muted)
@@ -810,7 +885,8 @@ function syncVideo(){
 for(const ev of ['play','pause','ended','volumechange'])filmEl.addEventListener(ev,syncVideo)
 // Small renderer for this model's indexed, uncompressed glTF primitives.
 const models=new Map()
-function selectModel(k,tv){
+function selectModel(k,tv,requested=false){
+ $('venue').classList.remove('preview3d')
  for(const [id,item] of models){
   item.canvas.hidden=id!==k
   item.venue.classList.remove('modeled')
@@ -821,9 +897,22 @@ function selectModel(k,tv){
   $('stillShop').src=buildings[k-1].querySelector('img').src
   $('stillShop').hidden=false
  }
+ if(compact.matches&&tv&&!requested){
+  for(const item of models.values())item.canvas.hidden=true
+  venue.classList.add('preview3d')
+  venue.title='點一下看 3D 小屋';venue.setAttribute('aria-label',venue.title)
+  return
+ }
  if(models.has(k)){
   models.get(k).wake()
   return
+ }
+ if(compact.matches){
+  for(const [id,old] of models){
+   old.dispose?.()
+   old.canvas.remove()
+   models.delete(id)
+  }
  }
  const canvas=document.createElement('canvas')
  canvas.className='model'
@@ -833,14 +922,18 @@ function selectModel(k,tv){
  models.set(k,item)
  const path=k===6?'cinema.glb':'shop'+k+'.glb'
  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true})
- if(!gl)return
+ if(!gl){
+  models.delete(k);canvas.remove()
+  venue.title='此裝置無法顯示 3D 小屋';venue.setAttribute('aria-label',venue.title)
+  return
+ }
  const shader=(type,source)=>{
   const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh)
   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh))
   return sh
  }
  async function load(){
-  const res=await fetch(path+'?v=1797991478109538000')
+  const res=await fetch(path+'?v=1797991478109538000',{signal:cancel.signal})
   if(!res.ok)throw Error(path+' '+res.status)
   const raw=await res.arrayBuffer(),size=new DataView(raw).getUint32(12,true)
   const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,20,size)))
@@ -956,7 +1049,7 @@ function selectModel(k,tv){
    const mat=doc.materials[p.material],pbr=mat.pbrMetallicRoughness
    return {vao,count:doc.accessors[p.indices].count,color:pbr.baseColorFactor.slice(0,3).map(v=>v**(1/2.2)),rough:pbr.roughnessFactor,metal:pbr.metallicFactor,glow:mat.emissiveFactor[0],texture:textures[pbr.baseColorTexture?.index]}
   }))
-  const depth=gl.createTexture(),fbo=gl.createFramebuffer(),resShadow=canvas.clientWidth<155?512:1024
+  const depth=gl.createTexture(),fbo=gl.createFramebuffer(),resShadow=compact.matches?256:canvas.clientWidth<155?512:1024
   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,depth)
   gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,resShadow,resShadow,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null)
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
@@ -983,7 +1076,8 @@ function selectModel(k,tv){
   function render(t){
    frame=0
    if(document.hidden||current!==k||canvas.hidden||!canvas.clientWidth){last=0;return}
-   const ratio=Math.min(2.6,window.devicePixelRatio*1.5)
+   if(compact.matches&&last&&t-last<40){wake();return}
+   const ratio=compact.matches?1.5:Math.min(2.6,window.devicePixelRatio*1.5)
    const w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio)
    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
    gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
@@ -1006,14 +1100,24 @@ function selectModel(k,tv){
    if(!still)wake()
   }
   function wake(){if(!frame)frame=requestAnimationFrame(render)}
-  item.wake=wake;new ResizeObserver(wake).observe(canvas)
-  new MutationObserver(wake).observe(venue,{attributes:true,attributeFilter:['data-still','hidden']})
+  if(cancel.signal.aborted)return
+  item.wake=wake;const resizeModel=new ResizeObserver(wake);resizeModel.observe(canvas)
+  const observeModel=new MutationObserver(wake);observeModel.observe(venue,{attributes:true,attributeFilter:['data-still','hidden']})
   document.addEventListener('visibilitychange',wake)
+  cancel.signal.addEventListener('abort',()=>{
+   resizeModel.disconnect();observeModel.disconnect();document.removeEventListener('visibilitychange',wake);cancelAnimationFrame(frame)
+  })
   wake()
  }
  canvas.addEventListener('webglcontextlost',e=>{if(current===k){venue.classList.remove('modeled');if(tv)$('stillShop').hidden=false}canvas.style.opacity=0})
  
- load().catch(console.error)
+ const cancel=new AbortController()
+ item.dispose=()=>{cancel.abort();gl.getExtension('WEBGL_lose_context')?.loseContext()}
+ load().catch(error=>{
+  if(cancel.signal.aborted)return
+  console.warn(error);item.dispose();models.delete(k);canvas.remove()
+  if(current===k&&tv){$('stillShop').hidden=false;venue.classList.add('preview3d')}
+ })
 }
 function pauseRide(still){
  const venue=$('venue')
@@ -1023,15 +1127,30 @@ function pauseRide(still){
 }
 pauseRide(reduced.matches)
 reduced.addEventListener('change',()=>pauseRide(reduced.matches))
-$('venue').onclick=()=>pauseRide(!$('venue').hasAttribute('data-still'))
+$('venue').onclick=()=>{
+ if($('venue').classList.contains('preview3d')){pauseRide(false);selectModel(current,true,true)}
+ else pauseRide(!$('venue').hasAttribute('data-still'))
+}
+function setPanel(video){
+ $('studio').classList.toggle('showFilm',video)
+ $('tryTab').setAttribute('aria-pressed',!video)
+ $('filmTab').setAttribute('aria-pressed',video)
+ $('studio').scrollTop=0
+ if(!video)filmEl.pause()
+}
+$('tryTab').onclick=()=>setPanel(false)
+$('filmTab').onclick=()=>{setPanel(true);playService()}
 function broadcast(k){
  const ch=channels[k-1],showTV=!!ch
  document.body.classList.toggle('broadcast',showTV)
  $('studio').classList.toggle('orderShop',showTV)
  if(showTV)tour.offer(k)
- $('studio').hidden=!showTV;filmEl.pause()
+ $('studio').hidden=!showTV;setPanel(false)
  selectModel(k,showTV)
- if(!showTV)return
+ if(!showTV){
+  if(compact.matches&&filmEl.hasAttribute('src')){filmEl.removeAttribute('src');filmEl.load()}
+  return
+ }
  $('venue').hidden=false
  $('studio').scrollTop=0;$('serviceTitle').textContent=data[k-1][1];skin(ch.skin)
  openExperience(k)
@@ -1047,9 +1166,16 @@ function broadcast(k){
   filmEl.load()
   return
  }
- if(filmEl.dataset.channel!==String(k)){filmEl.src=ch.source;filmEl.dataset.channel=k}
- if(ch.poster)filmEl.poster=ch.poster;else filmEl.removeAttribute('poster')
- filmEl.currentTime=0;filmEl.muted=true;syncVideo();filmEl.play().catch(syncVideo)
+ filmEl.dataset.channel=k
+ $('playPoster').hidden=!compact.matches
+ if(compact.matches){
+  filmEl.controls=false
+  if(filmEl.hasAttribute('src')){filmEl.removeAttribute('src');filmEl.load()}
+ }else filmEl.src=ch.source
+ filmEl.poster=ch.source.replace('videos/','art/').replace('.mp4','.jpg')
+ filmEl.muted=true
+ if(compact.matches){syncVideo()}
+ else{filmEl.currentTime=0;syncVideo();playService()}
 }
 const overview=$('overview'),brandFilm=$('brandFilm')
 function syncBrand(){
@@ -1123,7 +1249,7 @@ function showHomeAdvice(){
 }
 
 const lights=$('lights'),pen=lights.getContext('2d')
-let activeStore=-1,fxFrame=0
+let lastLight=0,activeStore=-1,fxFrame=0
 function shopEffect(j,x,y,w,t){
  const f=(t%1900)/1900
  pen.save();pen.translate(x,y);pen.scale(w/300,w/300)
@@ -1154,7 +1280,9 @@ function shopEffect(j,x,y,w,t){
 }
 function animateStreet(t){
  fxFrame=0;if(current||document.hidden)return
- const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2),night=document.body.classList.contains('dusk')
+ const w=innerWidth,h=innerHeight,d=compact.matches?1:Math.min(devicePixelRatio,2),night=document.body.classList.contains('dusk')
+ if(compact.matches&&t-lastLight<48){fx();return}
+ lastLight=t
  if(lights.width!==Math.round(w*d)||lights.height!==Math.round(h*d)){lights.width=w*d;lights.height=h*d}
  pen.setTransform(d,0,0,d,0,0);pen.clearRect(0,0,w,h)
  const fixed=reduced.matches
@@ -1182,7 +1310,7 @@ function animateStreet(t){
  dot(w*.5+Math.sin(j*4)*u*25*f,h*.544-34*u*4*f*(1-f),2*u,'#fffce6')
  }
  streetDay.fireworks(t,w,h)
- if(!fixed)fxFrame=requestAnimationFrame(animateStreet)
+ if(!fixed&&(!compact.matches||night||activeStore>=0))fxFrame=requestAnimationFrame(animateStreet)
 }
 function fx(){if(!fxFrame)fxFrame=requestAnimationFrame(animateStreet)}
 document.addEventListener('visibilitychange',fx)
@@ -1206,23 +1334,9 @@ function ground(){
  for(let i=0;i<10;i++)dot(x+Math.cos(i*2.4)*i*2,y-21+Math.sin(i*2.4)*i*1.4,4,4,['#ff9d95','#fff3bb','#ec6251'][i%3])
  }
 }
-ground()
+if(!compact.matches)ground()
+else{ $('ground').width=1;$('ground').height=1 }
 const coords=[[163,278,270],[242,574,312],[825,295,285],[209,23,242],[508,31,304],[788,24,246]]
-function sprite(img,x,y,w,h,isPet=false){
- const cv=document.createElement('canvas');cv.width=w;cv.height=h;const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,x,y,w,h,0,0,w,h)
- const pixels=ctx.getImageData(0,0,w,h),d=pixels.data,q=[]
- function check(n){if(n<0||n>=w*h)return;const i=n*4;if(!d[i+3])return
- if(d[i]>211&&d[i+1]> (isPet?178:182)&&d[i+2]>(isPet?130:150)&&d[i]-d[i+1]<52){d[i+3]=0;q.push(n)}}
- for(let i=0;i<w;i++){check(i);check(i+w*(h-1))}
- for(let i=0;i<h;i++){check(i*w);check(i*w+w-1)}
- while(q.length){let n=q.pop();check(n-1);check(n+1);check(n+w);check(n-w)}
- ctx.putImageData(pixels,0,0)
- if(isPet){ctx.save();ctx.beginPath();ctx.arc(166,246,130,0,7);ctx.clip();ctx.drawImage(img,x,y,w,h,0,0,w,h);ctx.restore()}else{
- ctx.save();ctx.beginPath();ctx.rect(62,170,379,h-226);if(x===512&&y>0)ctx.rect(85,115,320,284);if(x===512&&y===0){ctx.roundRect(100,77,295,115,36);ctx.moveTo(208,96);ctx.lineTo(246,22);ctx.lineTo(365,20);ctx.lineTo(332,95);ctx.closePath()}
- ctx.clip();ctx.drawImage(img,x,y,w,h,0,0,w,h);ctx.restore()
- }
- return cv
-}
 const data=[
 [1,'網站＋線上訂單','線上訂單','訂單散在訊息裡，還要一筆筆抄？','客人從網站點餐，品項、數量和取餐時間會自動排進同一張訂單表。','#ffc18c','#fff4e1'],
 [2,'庫存與叫貨表','庫存叫貨','打烊後還在算明天要叫多少貨？','輸入剩下的數量，試算表會依備貨目標算出要補幾包。','#b6d4d3','#f9f5e8'],
@@ -1734,7 +1848,7 @@ const tour=(()=>{
   resumeFilm=!filmEl.paused
   filmEl.pause()
   if(step===1||k===5)$('activity').firstElementChild.dispatchEvent(new Event(k===1?'startOrderTour':'startServiceTour'))
-  body.classList.add('onTour')
+  setPanel(false);body.classList.add('onTour')
   draw()
  }
  function clear(){
@@ -1756,7 +1870,7 @@ const tour=(()=>{
   step=0
   body.classList.remove('onTour')
   body.removeAttribute('data-lesson')
-  if(continueMedia&&resumeFilm)filmEl.play().catch(syncVideo)
+  if(continueMedia&&resumeFilm)playService()
   if(['#tour','#routes'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)
   if(continueMedia)$('studio').scrollTop=0
  }
@@ -2210,7 +2324,7 @@ function layout(w,h){
 }
 function paint(w,h){
  lastSize=w+'x'+h
- const cv=$('land'),dpi=Math.min(2,devicePixelRatio),vert=w/h<1.22
+ const cv=$('land'),dpi=compact.matches?1.25:Math.min(2,devicePixelRatio),vert=w/h<1.22
  cv.width=w*dpi;cv.height=h*dpi;let c=cv.getContext('2d');c.scale(dpi,dpi)
  let seed=4192;const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
  const oval=(x,y,rx,ry,color)=>{c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fill()}
@@ -2238,7 +2352,7 @@ function paint(w,h){
  for(let [r,col] of [[91,'#9b6742'],[87,'#ffedc7'],[81,'#d1a476'],[47,'#956440'],[43,'#fff1c6'],[35,'#69bcbc'],[29,'#81d7d0'],[12,'#c18742']])oval(fx,fy,r*u,r*u*.5,col)
  for(let x of [.036,.407,.606,.952])tree(x*w,edge+24*u,1.02*u,x>.55)
  for(let x of [.012,.977])tree(x*w,h*.615,1.45*u,x<.5)
- for(let i=0;i<30000;i++){c.fillStyle=i%2?'#fff7df22':'#492b1414';c.fillRect(w*rnd(),edge+rnd()*h,1.1,1.1)}
+ for(let i=0;i<(compact.matches?4500:30000);i++){c.fillStyle=i%2?'#fff7df22':'#492b1414';c.fillRect(w*rnd(),edge+rnd()*h,1.1,1.1)}
  const light=c.createRadialGradient(w*.18,h*.15,5,w*.18,h*.15,w*.5);light.addColorStop(0,'#fff7ce65');light.addColorStop(1,'#fff7ce00');c.fillStyle=light;c.fillRect(0,0,w,h)
 }
 function placeWalker(w,h,inside){
@@ -2248,21 +2362,8 @@ function placeWalker(w,h,inside){
  const k=Math.min(w*(v?.00098:.00069),h*(v?.00074:.00085))*(1.09-t*.43)
   $('helper').style.transform='translate('+(x-120*k)+'px,'+(y-265*k)+'px) scale('+k+')'
 }
-function makePart(timer,part){
- const cv=document.createElement('canvas');cv.width=375;cv.height=460
- const c=cv.getContext('2d');c.scale(375/285,460/350)
- if(part==='body'){
- const outline=new Path2D('M125 89 L130 70 C104 83 77 64 79 39 C80 5 124 -5 141 23 Q149 41 165 30 C192 9 234 34 220 67 C213 90 186 96 165 81 L161 95 C203 110 227 153 228 190 L233 198 L225 239 L218 246 Q200 286 162 293 Q84 312 39 259 L22 221 L12 214 L18 168 L24 162 Q48 94 125 89 Z M95 39 a17 18 0 1 0 34 0 a17 18 0 1 0 -34 0 M169 55 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0')
- c.clip(outline,'evenodd')
- const g=c.createLinearGradient(0,253,0,302);g.addColorStop(0,'#f5b300');g.addColorStop(1,'#974300');c.fillStyle=g;c.fillRect(0,220,260,90)
- c.clip(new Path2D('M0 0 H285 V350 H99 L85 288 Q62 263 25 262 L0 260 Z'))
- }else{
- const left=part==='footA'
- c.fillStyle='#703014';c.beginPath();c.roundRect(left?62:135,253,left?22:31,65,9);c.fill()
- c.clip(new Path2D(left?'M7 284 Q16 258 42 265 Q75 272 84 289 L76 305 C73 338 53 340 24 320 Q1 301 7 284Z':'M121 336 Q118 305 139 302 Q193 292 197 331 L196 342 Q165 350 122 340Z'))
- }
- c.drawImage(timer,388,10,375,460,0,0,285,350)
- const img=new Image();img.alt='';img.src=cv.toDataURL();img.className=part;return img
+function makePart(part){
+ const img=new Image();img.alt='';img.src='art/'+part+'.webp';img.className=part;return img
 }
 // Reuse the original cutouts without inheriting the street walker's transforms.
 function shopTimers(walker){
@@ -2345,7 +2446,7 @@ function initWalk(){
  walkFrame=0
  if(current!==0||document.hidden||reduced.matches||paused||document.querySelector('dialog[open]')){last=0;return}
  if(walker.classList.contains('winding')){last=0;walkFrame=requestAnimationFrame(step);return}
- if(t-last<31){walkFrame=requestAnimationFrame(step);return}
+ if(t-last<(compact.matches?48:31)){walkFrame=requestAnimationFrame(step);return}
  walkTime+=last?Math.min(55,t-last):0;last=t
  const phase=walkTime/188,pace=walkTime/2050
  walkX=Math.sin(pace)
@@ -2368,7 +2469,7 @@ function wake(){if(!raf)raf=requestAnimationFrame(frame)}
 function frame(t){
  raf=0
  const W=innerWidth,H=innerHeight,m=W<=800&&H>=W,dt=Math.min(60,t-last);last=t
- const target=6*clamp(scrollY/(document.documentElement.scrollHeight-H))
+ const target=6*clamp(scrollY/Math.max(1,stops[6].offsetTop))
  if(fly&&Math.abs(fly.to-target)>.07)fly=null
  let jump=fly,phase=0
  if(jump){phase=ease((t-jump.t)/850);pos=lerp(jump.from,jump.to,phase);if(phase>=1)fly=null}
@@ -2391,7 +2492,7 @@ function frame(t){
  sky.firstChild.style.left=(-9-5*night)+"%";sky.style.opacity=inside;sky.style.filter='brightness('+(1.15-.76*night)+') saturate(1.25)'
  $('veil').style.opacity=inside
  $('progress').style.width=current?streetDay.count()/6*100+'%':'0%'
- if(lastSize!==W+'x'+H)paint(W,H)
+ if(lastSize!==W+'x'+H){paint(W,H);fx()}
  $('land').style.opacity=1-inside
  $("ground").style.opacity=inside*(1-inside*.54);const baseX=sx-cx*s+pan*9,baseY=sy-cy*s*tilt+travel*H*.04
  $('ground').style.transform='translate('+baseX+'px,'+baseY+'px) scale('+s+','+s*tilt+')'
@@ -2404,7 +2505,7 @@ function frame(t){
  const depth=1+(z-cy)*.00056*inside
  const [left,bottom,width]=layout(W,H)[data[j][0]],k=width/360
  const sizeS=lerp(k,s*w*depth/360,inside),X=lerp(left+pan*z*.016,baseX+x*s+pan*(z-cy)*.035,inside),Y=lerp(bottom,baseY+z*s*tilt,inside)
- el.lastChild.style.fontSize=lerp(Math.max(11,Math.min(W*.0125,18))/k,21,inside)+'px' 
+ el.lastChild.style.fontSize=lerp(Math.max(compact.matches?13:11,Math.min(W*.0125,18))/k,21,inside)+'px'
  el.style.transform='translate('+(X-sizeS*180)+'px,'+(Y-sizeS*320)+'px) scale('+sizeS+')'
  const other=inside-focus
  el.style.opacity=1-ease(other);el.style.zIndex=Math.round(z+focus*1000)
@@ -2414,20 +2515,21 @@ function frame(t){
  })
  if(fly||!reduced.matches&&(pos!==target||Math.abs(mouse-pan)>.005))wake()
 }
-function start([town,timer,story]){
+function start(){
+ const story=new Image();story.alt='';story.src='art/back.webp'
 
  $('back').append(story)
- $('ask').insertAdjacentHTML('afterbegin','<img alt="" src="'+sprite(timer,388,10,375,460,true).toDataURL()+'">')
+ $('ask').insertAdjacentHTML('afterbegin','<img alt="" src="art/pet.webp">')
  $('milestone').prepend($('ask').firstChild.cloneNode())
  $('afterMovie').prepend($('ask').firstChild.cloneNode())
  const walker=document.createElement('span');walker.id='walker'
- for(const part of ['footA','footB','body']){walker.append(makePart(timer,part))}
+ for(const part of ['footA','footB','body']){walker.append(makePart(part))}
  $('helper').append(walker);initWalk();document.querySelector('.intro').prepend($('ask').firstChild.cloneNode());shopTimers(walker)
  const key=walker.lastChild.cloneNode();key.className='key';walker.append(key)
  walker.addEventListener('animationend',e=>{if(e.animationName==='hopClock')walker.classList.remove('winding')})
  for(let i=0;i<=6;i++){let e=document.createElement('div');e.className='stop';document.body.append(e);stops.push(e)}
  data.forEach(([i,title,name,need,value,color,bg],j)=>{
- const src=sprite(town,i%3*512,i<3?0:471,512,i<3?426:486).toDataURL()
+ const src='art/shop'+(j+1)+'.webp'
  const image='<img alt="" draggable="false" src="'+src+'">'
  const el=document.createElement('button');el.className='house';el.innerHTML=image+'<i aria-hidden="true">'+['＋1 新訂單','補貨清單','班表更新','今日菜單','收到新訊息','★★★★★'][j]+'</i><span>'+name+'</span>'
  el.style.setProperty('--ignite',j*145+'ms')
@@ -2455,11 +2557,11 @@ function start([town,timer,story]){
  else if(location.hash==='#tour')tour.start()
  else if(entry>0)go(entry)
 }
-Promise.all(['shops.png','timer.png','street.png'].map(async s=>{const img=new Image();img.src=s;await img.decode();return img})).then(start)
 channels[0].source='videos/orders.mp4'
 channels[1].source='videos/stock.mp4'
 channels[2].source='videos/schedule.mp4'
 channels[3].source='videos/website.mp4'
 channels[4].source='videos/line.mp4'
 channels[5].source='videos/review-demo.mp4'
+start()
 </script></html>
